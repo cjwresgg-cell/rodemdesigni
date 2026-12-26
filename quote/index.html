@@ -57,6 +57,10 @@ h1,h2,h3,p{ margin:0; }
 .brand-logo{ height:17px; width:auto; display:block; flex:none; }
 .brand-t{ font-size:16px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; }
 .top-acts{ margin-left:auto; display:flex; align-items:center; gap:8px; }
+a.brand{ text-decoration:none; color:inherit; }
+a.brand:hover .brand-t{ color:var(--key); }
+.top-acts a.homebtn{ text-decoration:none; flex:none; }
+.top-acts a.homebtn .hb-ar{ font-weight:800; }
 .cnt{ display:inline-flex; min-width:19px; height:19px; align-items:center; justify-content:center; background:var(--key-soft); color:var(--key);
   border-radius:999px; font-size:11.5px; font-weight:800; padding:0 5px; font-variant-numeric:tabular-nums; }
 .btn.primary .cnt{ background:rgba(255,255,255,.24); color:#fff; }
@@ -392,13 +396,14 @@ details.fold[open] > summary .fold-ico{ transform:rotate(180deg); }
 
 /* ---------- 폰 ---------- */
 @media (max-width:1019px){
-  .topbar{ padding:calc(8px + env(safe-area-inset-top)) 14px 6px; gap:8px; }
-  .brand-logo{ height:15px; }
+  .topbar{ padding:calc(8px + env(safe-area-inset-top)) 14px 6px; gap:7px; }
+  a.brand{ overflow:hidden; }
+  .brand-logo{ height:14px; max-width:100%; object-fit:contain; object-position:left center; }
   .brand-t{ display:none; }
   .top-acts .printtop{ display:none; }
-  .top-acts{ flex:none; }
-  .archbtn, .savetop{ flex:none; }
-  .top-acts .btn.sub{ height:36px; font-size:12.5px; padding:0 10px; }
+  .top-acts{ flex:none; gap:6px; }
+  .archbtn, .savetop, a.homebtn{ flex:none; }
+  .top-acts .btn.sub{ height:36px; font-size:12px; padding:0 9px; }
   .top-acts .btn.primary{ height:36px; font-size:12.5px; padding:0 11px; }
   .top-acts .btn .glyph{ display:none; }
   .mbar{ position:sticky; top:0; z-index:35; background:var(--ground); padding:4px 12px 8px; flex-direction:column; align-items:stretch; gap:6px; }
@@ -566,11 +571,14 @@ details.fold[open] > summary .fold-ico{ transform:rotate(180deg); }
 </style>
 <style id="slipCss">
 /* ============================================================
-   32절(128×182mm) 문서 — 거래명세표 · 간이영수증 (미니멀 클린 · 딥틸 1색)
-   + A4 가로 2장 (절취선) · 원형 직인 · 도장 이미지
+   32절(128×182mm) 문서 — 거래명세표 · 간이영수증
+   「한국 전통 표준 격자형 + 디자인회사 감각」
+   · 공급자(보관)용 = 크림슨 레드 #B3263A / 은은한 로즈 틴트 #FDF3F4
+   · 공급받는자용    = 로열 블루 #164B8A / 은은한 아이스 블루 틴트 #F2F6FC
+   + A4 가로 2장 (✂ 절취선) · 원형 직인(color) · 도장 이미지(localStorage)
    ============================================================ */
 
-/* 원형 직인 (기본 벡터) — 견적서(.q-a4)·32절(.slip)·도장 슬롯 공용 */
+/* 원형 직인 (기본 벡터, 딥틸) — 견적서(.q-a4) · 도장 슬롯 미리보기 공용 */
 .stamp{ width:14.6mm; height:14.6mm; border:.9pt solid #015677; border-radius:50%; position:relative;
   transform:rotate(-6deg); display:flex; flex-direction:column; align-items:center; justify-content:center;
   color:#015677; line-height:1.3; flex:none; }
@@ -582,136 +590,216 @@ details.fold[open] > summary .fold-ico{ transform:rotate(180deg); }
 .q-a4 .stamp.has-img::before, .slip .stamp.has-img::before, .stamp.has-img::before{ display:none !important; }
 .stamp.has-img img{ display:block; width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; }
 
-/* ---------- 32절 슬립 ---------- */
+/* ---------- 32절 슬립 (거래명세표 · 영수증) 공통 ---------- */
 .slip{
-  --teal:#015677; --teal2:#2C7C99; --ink:#1B2A33; --gray:#5E6E77; --lgray:#8B9AA3;
-  --line:#DCE4E8; --line2:#C9D5DB; --tint:#F2F7F9; --tintline:#D5E2E8;
+  --ink:#1A1D22; --gray:#5C6470; --lgray:#8A9099;
+  --serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo',Batang,'Apple SD Gothic Neo',serif;
   width:128mm; height:182mm; background:#fff; color:var(--ink); position:relative; overflow:hidden;
-  padding:0 0 9.4mm; font-family:Pretendard, 'Noto Sans CJK KR', 'Apple SD Gothic Neo', sans-serif;
+  padding:0; font-family:Pretendard, 'Noto Sans CJK KR', 'Apple SD Gothic Neo', sans-serif;
   line-height:1.25; letter-spacing:0; font-size:7pt;
   word-break:keep-all; overflow-wrap:break-word; color-scheme:light;
   -webkit-print-color-adjust:exact; print-color-adjust:exact;
 }
+.slip.co-red{ --ac:#B3263A; --ac-d:#881728; --ac-l:#E4B2BA; --tint:#FDF3F4; --tint2:#F7E0E4; --gline:#D6A7AE; --gold:#AD8638; }
+.slip.co-blue{ --ac:#164B8A; --ac-d:#0E3361; --ac-l:#B3C6E1; --tint:#F2F6FC; --tint2:#E1EAF7; --gline:#A8BCD7; --gold:#AD8638; }
 .slip, .slip *{ box-sizing:border-box; }
-.slip .in{ width:100%; padding:6.6mm 7mm 0; display:flex; flex-direction:column; min-height:calc(182mm - 9.4mm); }
-.slip .grow{ flex:1 1 0; min-height:0; }
-.slip .tblwrap{ flex:1 0 auto; display:flex; flex-direction:column; margin-top:2.2mm; min-height:0; }
-.slip .tblwrap .s-tbl{ flex:1 1 auto; height:auto; margin-top:0; }
-.slip .pvh{ color:#9FB0B8; font-weight:500; }
+.slip .pvh{ color:#9AA3AD; font-weight:500; }
 .slip h2{ margin:0; }
+.slip .in{ position:relative; z-index:1; width:100%; min-height:182mm; padding:5.1mm 5.9mm 5.3mm; display:flex; flex-direction:column; }
 
-/* 머리글 */
-.slip .s-hd{ display:flex; justify-content:space-between; align-items:flex-start; gap:4mm; }
-.slip .s-logo{ height:4.2mm; width:auto; display:block; }
-.slip .s-tag{ margin-top:.9mm; font-size:3.7pt; letter-spacing:.09em; color:var(--lgray); white-space:nowrap; }
-.slip .s-title{ text-align:right; flex:none; }
-.slip .s-kind{ display:inline-block; font-size:5.5pt; font-weight:700; color:var(--teal); border:.5pt solid var(--teal);
-  border-radius:.9mm; padding:.4mm 1.5mm .5mm; letter-spacing:.03em; margin-bottom:.9mm; line-height:1.2; }
-.slip .s-title h2{ font-size:15pt; line-height:1; font-weight:900; color:var(--teal); letter-spacing:.09em; }
-.slip .s-title .en{ margin-top:.8mm; font-size:3.9pt; letter-spacing:.3em; color:var(--lgray); }
-.slip .s-rule{ border-top:.9pt solid var(--teal); margin-top:1.8mm; }
-.slip .s-daterow{ display:flex; justify-content:space-between; align-items:baseline; margin-top:2.0mm; font-size:6.4pt; color:var(--gray); }
-.slip .s-daterow b{ font-size:7.9pt; color:var(--ink); font-weight:700; margin-left:1mm; }
-.slip .s-daterow .dr-r{ font-size:5.6pt; color:var(--gray); }
+/* 이중 실선 외곽 테두리 + 모서리 금장 다이아 */
+.slip .frame{ position:absolute; inset:2.5mm; border:.95pt solid var(--ac); pointer-events:none; z-index:0; }
+.slip .frame::before{ content:""; position:absolute; inset:.8mm; border:.32pt solid var(--ac); }
+.slip .frame i.c{ position:absolute; width:1.75mm; height:1.75mm; background:linear-gradient(135deg, #E3C27A 0%, var(--gold) 55%, #8C6A26 100%);
+  transform:rotate(45deg); box-shadow:0 0 0 .32mm #fff; }
+.slip .frame i.tl{ left:-.88mm; top:-.88mm; }
+.slip .frame i.tr{ right:-.88mm; top:-.88mm; }
+.slip .frame i.bl{ left:-.88mm; bottom:-.88mm; }
+.slip .frame i.br{ right:-.88mm; bottom:-.88mm; }
 
-/* 공급자 · 공급받는자 박스 */
-.slip .s-box{ display:flex; align-items:stretch; margin-top:1.8mm; border:.5pt solid var(--line2); border-radius:1.5mm; overflow:hidden; position:relative; background:#fff; }
-.slip .s-box .bl{ width:12mm; flex:none; background:var(--tint); border-right:.5pt solid var(--line2); color:var(--teal);
-  font-size:5.9pt; font-weight:700; letter-spacing:.01em; display:flex; align-items:center; justify-content:center; padding:0 1mm; text-align:center; line-height:1.2; }
-.slip .s-box .bc{ flex:1; min-width:0; display:grid; grid-template-columns:1.3fr 1.05fr .72fr; column-gap:2mm; row-gap:1.05mm;
-  align-content:center; padding:1.5mm 2mm 1.55mm; }
-.slip .s-box.buyer .bc{ grid-template-columns:1.28fr 1.05fr .82fr; }
-.slip .s-box.has-stamp .bc{ padding-right:13mm; }
-.slip .f{ display:flex; align-items:baseline; gap:1mm; min-width:0; }
-.slip .f i{ font-style:normal; font-size:4.9pt; color:var(--gray); flex:none; white-space:nowrap; }
-.slip .f b{ font-size:6.05pt; font-weight:700; color:var(--ink); line-height:1.3; }
-.slip .f b.blank{ display:block; flex:1; height:2.5mm; border-bottom:.45pt dotted #B7C4CB; }
-.slip .f.full{ grid-column:1 / -1; }
-.slip .f.span2{ grid-column:span 2; }
+/* ---------- 머리글 ---------- */
+.slip .s-hd{ display:flex; flex-direction:column; }
+.slip .hd-top{ display:flex; align-items:center; justify-content:space-between; gap:3mm; }
+.slip .s-brand{ display:flex; align-items:center; gap:2.1mm; min-width:0; }
+.slip .emb{ width:8.8mm; height:8.8mm; flex:none; border-radius:1.05mm; position:relative;
+  background:linear-gradient(150deg, var(--ac) 0%, var(--ac-d) 100%); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-family:var(--serif); font-weight:900; font-size:5.2pt; line-height:1.08; letter-spacing:.02em;
+  box-shadow:inset 0 0 0 .42mm rgba(255,255,255,.16), inset 0 0 0 .68mm rgba(255,255,255,.62), 0 0 0 .26mm var(--gold); }
+.slip .emb i{ font-style:normal; display:block; }
+.slip .brandtx b{ display:block; font-size:8.5pt; font-weight:800; letter-spacing:.03em; color:var(--ac-d); line-height:1.12; }
+.slip .brandtx em{ display:block; font-style:normal; font-size:3.55pt; letter-spacing:.3em; color:var(--gold); margin-top:.55mm; font-weight:700; }
+.slip .hd-tags{ display:flex; align-items:center; gap:1.5mm; flex:none; }
+.slip .s-kind{ display:inline-block; background:linear-gradient(180deg, var(--ac) 0%, var(--ac-d) 100%); color:#fff;
+  font-size:5.9pt; font-weight:800; letter-spacing:.15em; padding:1.0mm 2.3mm 1.1mm; border-radius:.85mm; line-height:1.1;
+  box-shadow:inset 0 0 0 .3pt rgba(255,255,255,.55); white-space:nowrap; }
+.slip .bill-badge{ display:inline-block; background:#fff; color:var(--ac); border:.6pt solid var(--ac);
+  font-size:5.6pt; font-weight:900; letter-spacing:.16em; padding:.85mm 1.9mm .95mm; border-radius:.85mm; line-height:1.1; white-space:nowrap;
+  box-shadow:0 0 0 .3mm var(--tint2); }
 
-/* 직인 자리 (슬립) */
-.slip .stamp{ position:absolute; right:2.4mm; top:50%; width:11.9mm; height:11.9mm; margin-top:-5.95mm;
-  border:.85pt solid var(--teal); border-radius:50%; transform:rotate(-6deg);
-  display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--teal); line-height:1.28; }
-.slip .stamp::before{ content:""; position:absolute; inset:.8mm; border:.32pt solid var(--teal); border-radius:50%; }
-.slip .stamp .s1{ font-size:3.9pt; font-weight:700; }
-.slip .stamp .s2{ font-size:3.25pt; }
-.slip .stamp .s3{ font-size:3.25pt; }
-.slip .stamp.has-img{ transform:rotate(-4deg); }
+/* 타이틀 — 우아한 트래킹 + 양쪽 금장 ◇ 궤선 */
+.slip .s-ttl{ display:flex; align-items:center; gap:2.4mm; margin-top:1.55mm; }
+.slip .s-ttl .orn{ flex:1; height:.5pt; position:relative;
+  background:linear-gradient(90deg, rgba(0,0,0,0), var(--ac-l) 22%, var(--ac) 100%); }
+.slip .s-ttl .orn:last-child{ transform:scaleX(-1); }
+.slip .s-ttl .orn::after{ content:""; position:absolute; right:-.15mm; top:50%; width:1.45mm; height:1.45mm;
+  background:var(--gold); transform:translateY(-50%) rotate(45deg); box-shadow:0 0 0 .22mm #fff; }
+.slip .s-ttl .tcell{ flex:none; text-align:center; padding:0 1.2mm; }
+.slip .s-ttl h2{ font-family:var(--serif); font-size:19pt; font-weight:900; letter-spacing:.3em; margin-right:-.3em;
+  color:var(--ac-d); line-height:1.02; white-space:nowrap; }
+.slip .s-ttl .en{ margin-top:.6mm; font-size:3.55pt; letter-spacing:.42em; margin-right:-.42em; color:var(--gold); font-weight:700; }
+.slip .s-ttl.rcpt h2{ font-size:21pt; letter-spacing:.42em; margin-right:-.42em; }
 
-/* 품목 표 */
-.slip .s-tbl{ width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; margin-top:2.2mm; }
-.slip .s-tbl th{ background:var(--teal); color:#fff; font-size:5.7pt; font-weight:700; padding:1.35mm .4mm; letter-spacing:.01em; text-align:center; }
-.slip .s-tbl th:first-child{ border-radius:1.4mm 0 0 1.4mm; }
-.slip .s-tbl th:last-child{ border-radius:0 1.4mm 1.4mm 0; }
-.slip .s-tbl td{ border-bottom:.5pt solid var(--line); padding:1.1mm .8mm; font-size:6.1pt; height:5.5mm; vertical-align:middle; }
-.slip .s-tbl td.l{ text-align:left; } .slip .s-tbl td.c{ text-align:center; }
-.slip .s-tbl td.r{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.slip .s-tbl td.nm{ font-weight:700; }
-.slip .s-tbl td.spec{ color:var(--gray); font-size:5.5pt; }
-.slip .s-tbl td.nm .sp{ display:block; font-weight:400; font-size:5.3pt; color:var(--gray); margin-top:.3mm; line-height:1.3; }
-.slip .s-tbl tr.fill td{ height:5.5mm; }
-.slip .s-tbl tr.sum td{ border-bottom:none; border-top:.9pt solid var(--teal); background:var(--tint); font-weight:700; font-size:6.2pt; height:5.9mm; }
-.slip .s-tbl tr.sum td.tot{ color:var(--teal); font-weight:900; font-size:7.1pt; }
-.slip .s-tbl tr.sum td.lbl{ letter-spacing:.02em; }
+/* 거래일 띠 */
+.slip .s-meta{ display:flex; align-items:center; gap:1.5mm; margin-top:1.4mm; padding:1.05mm 2.1mm 1.1mm;
+  border-top:.7pt solid var(--ac); border-bottom:.35pt solid var(--ac-l);
+  background:linear-gradient(90deg, var(--tint) 0%, rgba(255,255,255,0) 94%); }
+.slip .s-meta .ml{ font-size:4.7pt; font-weight:800; color:var(--ac); letter-spacing:.18em; white-space:nowrap; }
+.slip .s-meta .mv{ font-size:7.3pt; font-weight:700; color:var(--ink); letter-spacing:.01em; white-space:nowrap; }
+.slip .s-meta .ms{ flex:1; }
+.slip .s-meta .mr{ font-size:5pt; font-weight:700; color:var(--ac); letter-spacing:.05em; padding:.25mm 1.6mm .3mm;
+  border:.4pt solid var(--ac-l); border-radius:99px; background:#fff; white-space:nowrap; }
 
-/* 합계금액 밴드 (거래명세표) */
-.slip .s-total{ display:flex; align-items:center; gap:2.4mm; margin-top:2.2mm; background:var(--tint); border-left:1.1mm solid var(--teal); border-radius:1.4mm; padding:1.6mm 2.6mm 1.75mm; }
-.slip .s-total .tl{ flex:1; min-width:0; }
-.slip .s-total .lb{ font-size:5.6pt; font-weight:700; color:var(--teal); letter-spacing:.05em; }
-.slip .s-total .lb em{ font-style:normal; font-weight:600; font-size:4.9pt; color:var(--gray); margin-left:1.4mm; letter-spacing:0; }
-.slip .s-total .w{ font-size:8.7pt; font-weight:800; margin-top:.35mm; letter-spacing:.01em; line-height:1.3; }
-.slip .s-total .amt{ font-size:12.8pt; font-weight:900; color:var(--teal); white-space:nowrap; letter-spacing:-.01em; }
+/* ---------- 공급자 / 공급받는자 정보 격자 표 ---------- */
+.slip .g-tbl{ width:100%; border-collapse:collapse; table-layout:fixed; margin-top:1.4mm; background:#fff; border:.62pt solid var(--ac); }
+.slip .g-tbl th, .slip .g-tbl td{ border:.42pt solid var(--gline); vertical-align:middle; }
+.slip .g-tbl th.vh{ background:linear-gradient(180deg, var(--ac) 0%, var(--ac-d) 100%); color:#fff; font-size:6.1pt; font-weight:800;
+  writing-mode:vertical-rl; text-orientation:upright; letter-spacing:.22em; padding:.8mm 0; text-align:center; line-height:1; }
+.slip .g-tbl th.vh.long{ font-size:5.25pt; letter-spacing:.08em; }
+.slip .g-tbl th.kl{ background:var(--tint); color:var(--ac-d); font-size:4.4pt; font-weight:700; letter-spacing:.01em;
+  text-align:center; white-space:nowrap; padding:1.05mm .3mm 1.1mm; height:5.15mm; }
+.slip .g-tbl td.kv{ font-size:5.95pt; font-weight:600; color:var(--ink); padding:1.0mm .7mm 1.05mm 1.25mm; height:5.15mm; line-height:1.22; }
+.slip .g-tbl td.kv.empty::before{ content:""; display:block; width:88%; height:2.25mm; border-bottom:.42pt dotted var(--gline); }
+.slip .g-tbl td.stamp-cell{ position:relative; padding:0; text-align:center; vertical-align:middle;
+  background:radial-gradient(circle at 50% 44%, var(--tint) 0%, #fff 78%); }
+.slip .g-tbl .st-lb{ display:block; font-size:3.5pt; font-weight:700; color:var(--ac); letter-spacing:.2em; margin-top:.35mm; line-height:1; }
 
-/* 비고 · 인수자 (거래명세표) */
-.slip .s-bt{ display:flex; gap:2mm; margin-top:2.2mm; align-items:stretch; }
-.slip .s-note{ flex:1; min-width:0; border:.5pt solid var(--line2); border-radius:1.4mm; padding:1.35mm 2mm 1.5mm; min-height:11.5mm; }
-.slip .s-note .nl, .slip .s-sign .nl{ display:block; font-size:5pt; font-weight:700; color:var(--teal); letter-spacing:.05em; }
-.slip .s-note .nt{ margin-top:.7mm; font-size:5.9pt; line-height:1.42; color:var(--ink); white-space:pre-wrap; }
-.slip .s-sign{ width:41mm; flex:none; border:.5pt solid var(--line2); border-radius:1.4mm; padding:1.35mm 2mm 1.5mm; display:flex; flex-direction:column; justify-content:space-between; }
-.slip .s-sign .sv{ display:flex; align-items:flex-end; gap:1.3mm; margin-top:1.2mm; }
-.slip .s-sign .sv b{ flex:1; border-bottom:.5pt solid var(--ink); min-height:3.2mm; font-size:6.2pt; font-weight:700; padding:0 1mm .3mm; text-align:center; white-space:nowrap; overflow:hidden; }
-.slip .s-sign .sv em{ font-style:normal; font-size:5.4pt; color:var(--gray); flex:none; }
+/* 슬립 안 원형 직인 — 서류 색상(크림슨/로열블루)에 맞춤 */
+.slip .stamp{ width:11.2mm; height:11.2mm; margin:.55mm auto 0; border:.85pt solid var(--ac); border-radius:50%; position:relative;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--ac); line-height:1.25;
+  transform:rotate(-6deg); background:rgba(255,255,255,.55); }
+.slip .stamp::before{ content:""; position:absolute; inset:.72mm; border:.32pt solid var(--ac); border-radius:50%; }
+.slip .stamp .s1{ font-size:3.05pt; font-weight:800; letter-spacing:-.02em; }
+.slip .stamp .s2{ font-size:2.85pt; }
+.slip .stamp .s3{ font-size:2.8pt; }
+.slip .stamp.has-img{ transform:rotate(-4deg); margin-top:.55mm; }
 
-/* 영수증 — 금액 박스 */
-.slip .r-amt{ margin-top:2.2mm; background:var(--tint); border:.5pt solid var(--tintline); border-left:1.1mm solid var(--teal); border-radius:1.6mm; padding:2.0mm 2.6mm 1.9mm; }
-.slip .r-amt .r-top{ display:flex; justify-content:space-between; align-items:center; }
-.slip .r-amt .lb{ font-size:5.8pt; font-weight:700; color:var(--teal); letter-spacing:.06em; }
-.slip .r-amt .chip{ font-size:5.2pt; font-weight:700; color:var(--teal); border:.5pt solid var(--teal); border-radius:99px; padding:.35mm 1.7mm .45mm; line-height:1.15; }
-.slip .r-amt .r-mid{ display:flex; justify-content:space-between; align-items:baseline; gap:2mm; margin-top:1.1mm; }
-.slip .r-amt .w{ font-size:9.6pt; font-weight:800; letter-spacing:.01em; }
-.slip .r-amt .amt{ font-size:14pt; font-weight:900; color:var(--teal); white-space:nowrap; line-height:1; }
-.slip .r-amt .r-sub{ margin-top:1.0mm; font-size:5.2pt; color:var(--gray); }
-.slip .r-sec{ display:flex; align-items:baseline; gap:1.5mm; margin-top:2.8mm; }
-.slip .r-sec b{ font-size:6.2pt; font-weight:700; color:var(--teal); letter-spacing:.06em; border-left:1mm solid var(--teal); padding-left:1.6mm; line-height:1.1; }
-.slip .r-sec em{ font-style:normal; font-size:4pt; letter-spacing:.24em; color:var(--lgray); }
-.slip .r-claim{ margin-top:2.8mm; text-align:center; font-size:8.4pt; font-weight:700; letter-spacing:.1em; color:var(--ink); }
-.slip .r-claim.bill{ color:var(--teal); }
-.slip .r-acct{ margin-top:1.9mm; background:var(--tint); border:.5pt solid var(--tintline); border-radius:1.4mm; padding:1.4mm 2.2mm 1.5mm; display:flex; align-items:center; gap:2mm; }
-.slip .r-acct .al{ font-size:5.2pt; font-weight:700; color:var(--teal); letter-spacing:.05em; flex:none; border-right:.5pt solid var(--line2); padding-right:2mm; }
-.slip .r-acct .ab{ flex:1; min-width:0; display:flex; align-items:baseline; gap:1.8mm; flex-wrap:wrap; font-size:6.4pt; }
-.slip .r-acct .ab b{ font-weight:800; }
-.slip .r-acct .ab span{ color:var(--gray); font-size:5.8pt; }
-.slip .r-end{ margin-top:1.9mm; text-align:center; display:flex; flex-direction:column; gap:.9mm; }
+/* ---------- 품목 격자 표 ---------- */
+.slip .tblwrap{ flex:1 1 auto; display:flex; flex-direction:column; margin-top:1.4mm; min-height:0; }
+.slip .s-tbl{ width:100%; table-layout:fixed; border-collapse:collapse; flex:1 1 auto; height:auto; background:#fff; border:.62pt solid var(--ac); }
+.slip .s-tbl thead th{ background:linear-gradient(180deg, var(--ac) 0%, var(--ac-d) 100%); color:#fff; font-size:5.45pt; font-weight:800;
+  letter-spacing:.06em; text-align:center; padding:1.32mm .25mm; vertical-align:middle; white-space:nowrap;
+  border-right:.35pt solid rgba(255,255,255,.32); }
+.slip .s-tbl thead th:last-child{ border-right:0; }
+.slip .s-tbl tbody td{ border:.42pt solid var(--gline); padding:.65mm .8mm; font-size:5.85pt; height:4.95mm; vertical-align:middle; background:#fff; }
+.slip .s-tbl td.l{ text-align:left; } .slip .s-tbl td.c{ text-align:center; } .slip .s-tbl td.r{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.slip .s-tbl td.nm{ font-weight:700; line-height:1.2; }
+.slip .s-tbl td.spec{ color:var(--gray); font-size:5.3pt; line-height:1.2; }
+.slip .s-tbl td.nm .sp{ display:block; font-weight:400; font-size:5.15pt; color:var(--gray); margin-top:.25mm; line-height:1.25; }
+.slip .s-tbl td.dt{ font-family:var(--serif); font-size:5.7pt; font-weight:700; color:var(--ac); letter-spacing:-.02em; }
+.slip .s-tbl tbody tr:not(.sum):not(.fill):nth-child(even) td{ background:#FDFDFE; }
+.slip .s-tbl tr.fill td{ color:transparent; }
+.slip .s-tbl tr.sum td{ background:var(--tint2); border-top:1.15pt solid var(--ac); border-bottom:.62pt solid var(--ac);
+  font-weight:800; font-size:6.05pt; color:var(--ink); height:5.15mm; }
+.slip .s-tbl tr.sum td.lbl{ letter-spacing:.26em; color:var(--ac-d); text-align:center; }
+.slip .s-tbl tr.sum td.tot{ color:var(--ac); font-weight:900; font-size:6.5pt; }
+
+/* ---------- 합계금액 띠 (거래명세표) ---------- */
+.slip .s-total{ display:flex; align-items:stretch; margin-top:1.5mm; border:.62pt solid var(--ac); background:var(--tint); min-height:8.7mm; }
+.slip .s-total .tl{ flex:none; width:15.2mm; background:linear-gradient(180deg, var(--ac) 0%, var(--ac-d) 100%); color:#fff;
+  display:flex; align-items:center; justify-content:center; }
+.slip .s-total .tl .lb{ font-size:5.4pt; font-weight:800; letter-spacing:.12em; white-space:nowrap; }
+.slip .s-total .tm{ flex:1; min-width:0; padding:1.0mm 2.1mm 1.05mm; display:flex; flex-direction:column; justify-content:center; }
+.slip .s-total .w{ font-family:var(--serif); font-size:9.1pt; font-weight:800; color:var(--ink); letter-spacing:.02em; line-height:1.18; white-space:nowrap; }
+.slip .s-total .sub{ font-size:4.75pt; color:var(--gray); margin-top:.42mm; letter-spacing:.01em; white-space:nowrap; }
+.slip .s-total .tr{ flex:none; display:flex; flex-direction:column; align-items:flex-end; justify-content:center;
+  padding:1.0mm 2.3mm 1.05mm 2.3mm; border-left:.42pt solid var(--gline); background:#fff; }
+.slip .s-total .amt{ font-family:var(--serif); font-size:15pt; font-weight:900; color:var(--ac); line-height:1; white-space:nowrap;
+  letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
+.slip .s-total .vt{ margin-top:.65mm; font-size:4.55pt; font-weight:700; color:var(--ac); letter-spacing:.09em; white-space:nowrap; }
+
+/* ---------- 비고 · 인수자 (거래명세표) ---------- */
+.slip .s-bt{ display:flex; gap:1.5mm; margin-top:1.45mm; align-items:stretch; }
+.slip .s-note, .slip .s-sign{ border:.62pt solid var(--ac); background:#fff; }
+.slip .s-note{ flex:1; min-width:0; }
+.slip .s-sign{ width:42mm; flex:none; }
+.slip .s-note .nl, .slip .s-sign .nl{ display:flex; align-items:center; justify-content:space-between;
+  background:var(--tint); border-bottom:.42pt solid var(--gline); padding:.8mm 1.5mm .75mm;
+  font-size:4.6pt; font-weight:800; color:var(--ac-d); letter-spacing:.15em; line-height:1.1; }
+.slip .s-note .nl::after, .slip .s-sign .nl::after{ content:""; width:1.1mm; height:1.1mm; background:var(--gold); transform:rotate(45deg); opacity:.85; }
+.slip .s-note .nt{ padding:1.05mm 1.7mm 1.25mm; font-size:5.75pt; line-height:1.42; color:var(--ink); white-space:pre-wrap; min-height:6.5mm; }
+.slip .s-sign .nl em{ font-style:normal; font-weight:600; color:var(--gray); letter-spacing:0; font-size:4.35pt; }
+.slip .s-sign .sv{ display:flex; align-items:flex-end; gap:1.3mm; padding:1.35mm 2mm 1.15mm; }
+.slip .s-sign .sv b{ flex:1; border-bottom:.5pt solid var(--ink); min-height:3.3mm; font-size:6.2pt; font-weight:700;
+  padding:0 1mm .3mm; text-align:center; white-space:nowrap; overflow:hidden; font-family:var(--serif); }
+.slip .s-sign .sv em{ font-style:normal; font-size:4.9pt; color:var(--gray); flex:none; }
+
+/* ---------- 영수증 — 작성년월일 / 공급대가 총액 / 부가세 여부 격자 ---------- */
+.slip .amt-tbl{ width:100%; border-collapse:collapse; table-layout:fixed; margin-top:1.4mm; border:.62pt solid var(--ac); background:#fff; }
+.slip .amt-tbl th{ background:var(--tint); color:var(--ac-d); font-size:4.5pt; font-weight:800; letter-spacing:.13em;
+  padding:.82mm .4mm .8mm; border:.42pt solid var(--gline); text-align:center; white-space:nowrap; }
+.slip .amt-tbl td{ border:.42pt solid var(--gline); text-align:center; vertical-align:middle; padding:1.3mm .5mm 1.4mm; height:7.1mm; }
+.slip .amt-tbl td.dtlong{ font-size:6.15pt; font-weight:700; letter-spacing:.01em; white-space:nowrap; }
+.slip .amt-tbl td.tot{ font-family:var(--serif); font-size:10.2pt; font-weight:900; color:var(--ac); letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.slip .amt-tbl td.vt{ font-size:5.7pt; font-weight:700; color:var(--ink); white-space:nowrap; }
+
+/* 영수증 — 일금 띠 */
+.slip .r-amt{ display:flex; align-items:stretch; margin-top:1.4mm; border:.62pt solid var(--ac); background:var(--tint); min-height:8.7mm; }
+.slip .r-amt .tl{ flex:none; width:12.6mm; background:linear-gradient(180deg, var(--ac) 0%, var(--ac-d) 100%); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:5.6pt; font-weight:800; letter-spacing:.2em; }
+.slip .r-amt .tm{ flex:1; min-width:0; padding:1.0mm 2.1mm 1.05mm; display:flex; flex-direction:column; justify-content:center; }
+.slip .r-amt .w{ font-family:var(--serif); font-size:10.2pt; font-weight:800; letter-spacing:.02em; line-height:1.15; white-space:nowrap; }
+.slip .r-amt .sub{ margin-top:.42mm; font-size:4.75pt; color:var(--gray); white-space:nowrap; }
+.slip .r-amt .tr{ flex:none; display:flex; align-items:center; border-left:.42pt solid var(--gline); background:#fff; padding:1.0mm 2.2mm; }
+.slip .r-amt .amt{ font-family:var(--serif); font-size:15pt; font-weight:900; color:var(--ac); line-height:1; white-space:nowrap; letter-spacing:-.01em; }
+
+/* 영수증 — 영수/청구 문장 */
+.slip .r-claim{ margin-top:1.55mm; display:flex; align-items:center; justify-content:center; gap:2.4mm;
+  font-family:var(--serif); font-size:9.1pt; font-weight:800; letter-spacing:.17em; color:var(--ink); line-height:1.25; }
+.slip .r-claim::before, .slip .r-claim::after{ content:"◆"; font-family:Pretendard, sans-serif; font-size:3.4pt; color:var(--gold);
+  letter-spacing:0; line-height:1; transform:translateY(.3mm); }
+.slip .r-claim.bill{ color:var(--ac-d); }
+.slip .r-claim.bill::before, .slip .r-claim.bill::after{ color:var(--ac); }
+
+/* 영수증 — 입금 계좌 격자 박스 (청구 모드 전용) */
+.slip .r-acct{ display:flex; align-items:stretch; margin-top:1.35mm; border:.62pt solid var(--ac); background:var(--tint); }
+.slip .r-acct .al{ flex:none; width:14.5mm; background:linear-gradient(180deg, var(--ac) 0%, var(--ac-d) 100%); color:#fff;
+  font-size:4.9pt; font-weight:800; letter-spacing:.1em; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.15; }
+.slip .r-acct .ab{ flex:1; min-width:0; display:flex; align-items:baseline; gap:2mm; flex-wrap:wrap; padding:1.25mm 2.1mm 1.3mm; font-size:6.5pt; }
+.slip .r-acct .ab b{ font-weight:800; font-family:var(--serif); font-size:7.4pt; color:var(--ac-d); letter-spacing:.01em; }
+.slip .r-acct .ab span{ color:var(--gray); font-size:5.7pt; }
+
+/* 영수증 — 날짜 · 공급받는자 귀하 · 공급자 (인) */
+.slip .r-end{ margin-top:1.45mm; padding:1.15mm 0 1.1mm; border-top:.42pt solid var(--ac-l); border-bottom:.42pt solid var(--ac-l);
+  display:flex; flex-direction:column; align-items:center; gap:.7mm; text-align:center; }
+.slip .r-end .e2{ font-family:var(--serif); font-size:7.4pt; font-weight:800; color:var(--ink); letter-spacing:.09em; }
 .slip .r-end .e1{ font-size:6.3pt; color:var(--gray); }
-.slip .r-end .e1 b{ color:var(--ink); font-weight:700; font-size:7.2pt; margin-left:1.2mm; }
-.slip .r-end .e2{ font-size:6.6pt; font-weight:700; }
-.slip .r-end .e2 em{ font-style:normal; font-weight:500; color:var(--gray); margin-left:1mm; }
+.slip .r-end .e1 b{ color:var(--ink); font-weight:800; font-size:7.1pt; margin-left:1.2mm; }
+.slip .r-end .e3{ font-size:5.3pt; color:var(--gray); }
+.slip .r-end .e3 b{ color:var(--ac-d); font-weight:700; }
+.slip .r-end .e3 em{ font-style:normal; color:var(--gray); margin-left:.6mm; }
 
 /* 슬립 바닥글 */
-.slip .s-foot{ position:absolute; left:7mm; right:7mm; bottom:3.1mm; border-top:.5pt solid var(--line); padding-top:1.35mm;
-  display:flex; justify-content:space-between; gap:3mm; font-size:4.55pt; color:var(--gray); white-space:nowrap; }
-.slip .s-foot b{ color:var(--teal); font-weight:700; }
+.slip .s-foot{ margin-top:1.2mm; border-top:.35pt solid var(--ac-l); padding-top:1.05mm;
+  display:flex; justify-content:space-between; align-items:center; gap:2.5mm; font-size:4.45pt; color:var(--gray); white-space:nowrap; }
+.slip .s-foot .fl{ overflow:hidden; text-overflow:ellipsis; }
+.slip .s-foot b{ color:var(--ac-d); font-weight:700; }
+.slip .s-foot .fr{ flex:none; }
 
-/* ---------- A4 가로 2장 (절취선) ---------- */
+/* ---------- A4 가로 2장 (✂ 절취선) ---------- */
 .sheet.a4land{ width:297mm; height:210mm; background:#fff; position:relative; overflow:hidden;
   color-scheme:light; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .a4land .half{ position:absolute; top:0; width:148.5mm; height:210mm; display:flex; align-items:center; justify-content:center; overflow:hidden; }
 .a4land .half.hl{ left:0; }
 .a4land .half.hr{ right:0; }
 .a4land .upscale{ flex:none; transform:scale(1.12); transform-origin:center center; }
-.a4land .cut{ position:absolute; left:148.35mm; top:0; bottom:0; border-left:.25mm dashed #9FB0B8; }
-.a4land .cut span{ position:absolute; top:2.6mm; left:1.25mm; font-size:4.4pt; color:#8B9AA3; letter-spacing:.08em; background:#fff; padding:.8mm 0; }
+.a4land .cut{ --gold:#AD8638; position:absolute; left:148.5mm; top:5mm; bottom:5mm; width:0; border-left:.4mm dashed #B9C0C7; z-index:5; }
+.a4land .cut::before, .a4land .cut::after{ content:""; position:absolute; left:-.55mm; width:1.1mm; height:1.1mm;
+  background:var(--gold); transform:rotate(45deg); box-shadow:0 0 0 .28mm #fff; }
+.a4land .cut::before{ top:-1.1mm; }
+.a4land .cut::after{ bottom:-1.1mm; }
+.a4land .cut span{ position:absolute; top:50%; left:0; transform:translate(-50%,-50%) rotate(-90deg);
+  font-size:5pt; font-weight:700; color:#7C858E; letter-spacing:.2em; background:#fff; padding:.9mm 1.5mm; line-height:1; white-space:nowrap; }
 </style>
 <style id="printCss">
 @media print{
@@ -750,11 +838,12 @@ details.fold[open] > summary .fold-ico{ transform:rotate(180deg); }
 
 <div class="app">
   <header class="topbar">
-    <div class="brand">
+    <a class="brand" href="/" title="로뎀인쇄디자인 홈페이지로">
       <img class="brand-logo" src="rodem-logo-ko.png" alt="로뎀인쇄디자인">
       <span class="brand-t">서류 3종 작성기</span>
-    </div>
+    </a>
     <div class="top-acts">
+      <a class="btn sub homebtn" href="/">← 홈페이지</a>
       <button type="button" class="btn sub archbtn" data-act="archive" aria-haspopup="dialog">
         <svg class="glyph" aria-hidden="true" width="16" height="16"><use href="#g-archive"></use></svg>저장함 <span class="cnt" id="archCount">0</span>
       </button>
@@ -838,7 +927,7 @@ details.fold[open] > summary .fold-ico{ transform:rotate(180deg); }
           <div class="ss-prev" id="stampPrev"></div>
           <div class="ss-body">
             <div class="ss-t">직인(도장) 이미지 <em>선택</em></div>
-            <p class="ss-hint">등록하면 견적서·거래명세표·영수증의 원형 직인 자리에 도장 이미지가 겹쳐 찍힙니다. 이미지는 이 브라우저(localStorage)에만 저장되고 외부로 전송되지 않아요. 흰 바탕에 도장만 있는 이미지를 권장합니다. 미등록 시 딥틸 원형 직인이 표시됩니다.</p>
+            <p class="ss-hint">등록하면 견적서·거래명세표·영수증의 원형 직인 자리에 도장 이미지가 겹쳐 찍힙니다. 이미지는 이 브라우저(localStorage)에만 저장되고 외부로 전송되지 않아요. 흰 바탕에 도장만 있는 이미지를 권장합니다. 미등록 시 서류 색상에 맞춘 원형 직인이 표시됩니다.</p>
             <div class="ss-btns">
               <label class="btn sub ss-pick">직인 이미지 등록<input type="file" id="stampFile" accept="image/*" hidden></label>
               <button type="button" class="btn sub" id="stampDel" data-act="stampDel" hidden>등록 이미지 삭제</button>
@@ -857,7 +946,7 @@ details.fold[open] > summary .fold-ico{ transform:rotate(180deg); }
         </div>
       </div>
 
-      <p class="savenote">입력한 내용은 이 브라우저에만 자동 저장됩니다(localStorage · 외부 전송 없음). ‘PDF 저장 / 인쇄’에서 인쇄 대화상자의 <b>배경 그래픽</b>을 켜면 딥틸 색이 그대로 나옵니다.</p>
+      <p class="savenote">입력한 내용은 이 브라우저에만 자동 저장됩니다(localStorage · 외부 전송 없음). ‘PDF 저장 / 인쇄’에서 인쇄 대화상자의 <b>배경 그래픽</b>을 켜면 서류 색과 격자선이 그대로 나옵니다.</p>
     </section>
 
     <section class="preview" id="previewPane" aria-label="미리보기">
@@ -1301,7 +1390,7 @@ function deleteStamp(){
   try { LS.removeItem(KP + 'stamp'); } catch (e) {}
   stampData = null;
   renderStampSlot(); renderPreview();
-  toast('등록한 도장 이미지를 지웠어요. 기본 딥틸 원형 직인이 표시됩니다.');
+  toast('등록한 도장 이미지를 지웠어요. 기본 원형 직인이 표시됩니다.');
 }
 
 /* ============================================================
@@ -1426,51 +1515,73 @@ function quoteHtml(){
 /* ============================================================
    미리보기 문서 — 32절 거래명세표 · 영수증
    ============================================================ */
-function fldF(label, val, cls){
-  var v = trim(val);
-  return '<span class="f' + (cls ? ' ' + cls : '') + '"><i>' + label + '</i>' + (v ? '<b>' + esc(v) + '</b>' : '<b class="blank"></b>') + '</span>';
+function gVal(v, attrs){
+  v = trim(v);
+  return '<td class="kv' + (v ? '' : ' empty') + '"' + (attrs ? ' ' + attrs : '') + '>' + (v ? esc(v) : '') + '</td>';
 }
-function supBoxHtml(){
+function gLbl(t){ return '<th class="kl">' + t + '</th>'; }
+function slipEmblemHtml(){ return '<span class="emb" aria-hidden="true"><i>로</i><i>뎀</i></span>'; }
+function slipBrandHtml(){
+  return '<div class="s-brand">' + slipEmblemHtml() +
+    '<div class="brandtx"><b>' + esc(trim(S.sup.name) || '로뎀인쇄디자인') + '</b><em>RODEM PRINTING DESIGN</em></div></div>';
+}
+function slipHeadHtml(o){
+  var h = '<header class="s-hd">' +
+    '<div class="hd-top">' + slipBrandHtml() +
+      '<div class="hd-tags">' + (o.badge ? '<span class="bill-badge">' + esc(o.badge) + '</span>' : '') +
+        '<span class="s-kind">' + esc(o.kindLabel) + '</span></div>' +
+    '</div>' +
+    '<div class="s-ttl' + (o.cls ? ' ' + o.cls : '') + '"><span class="orn"></span><div class="tcell"><h2>' + esc(o.title) + '</h2><div class="en">' + esc(o.en) + '</div></div><span class="orn"></span></div>';
+  if (o.meta) h += '<div class="s-meta"><span class="ml">' + o.meta[0] + '</span><b class="mv">' + o.meta[1] + '</b><span class="ms"></span>' + (o.meta[2] ? '<span class="mr">' + esc(o.meta[2]) + '</span>' : '') + '</div>';
+  h += '</header>';
+  return h;
+}
+/* 공급자 정보 격자 표 — 세로 머리글 + 등록번호/상호/성명/사업장주소/업태/종목/연락처 + 직인 칸 */
+function supGridHtml(){
   var s = S.sup;
-  var bt = [trim(s.biztype), trim(s.bizitem)].filter(Boolean).join(' / ');
-  return '<div class="s-box has-stamp">' +
-    '<div class="bl">공급자</div>' +
-    '<div class="bc">' +
-      fldF('사업자등록번호', s.bizno) + fldF('상호', s.name) + fldF('대표', s.ceo) +
-      fldF('주소', s.addr, 'full') +
-      fldF('전화', s.tel) + fldF('업태/종목', bt, 'span2') +
-    '</div>' + stampHtml() + '</div>';
+  return '<table class="g-tbl info-tbl"><colgroup><col style="width:6.8mm"><col style="width:12.8mm"><col><col style="width:12.8mm"><col><col style="width:12.8mm"><col><col style="width:14.2mm"></colgroup><tbody>' +
+    '<tr>' +
+      '<th class="vh" rowspan="3">공급자</th>' +
+      gLbl('사업자등록번호') + gVal(s.bizno) + gLbl('상 호') + gVal(s.name) + gLbl('성 명') + gVal(s.ceo) +
+      '<td class="stamp-cell" rowspan="3">' + stampHtml() + '<span class="st-lb">직 인</span></td>' +
+    '</tr>' +
+    '<tr>' + gLbl('사업장주소') + gVal(s.addr, 'colspan="5"') + '</tr>' +
+    '<tr>' + gLbl('업 태') + gVal(s.biztype) + gLbl('종 목') + gVal(s.bizitem) + gLbl('연락처') + gVal(s.tel) + '</tr>' +
+    '</tbody></table>';
 }
-function buyBoxHtml(){
+/* 공급받는자 정보 격자 표 — 같은 격자 리듬 */
+function buyGridHtml(){
   var g = S.cus;
-  return '<div class="s-box buyer">' +
-    '<div class="bl">공급받는자</div>' +
-    '<div class="bc">' +
-      fldF('사업자등록번호', g.bizno) + fldF('상호', g.name) + fldF('연락처', g.contact) +
-      fldF('주소', g.addr, 'full') +
-    '</div></div>';
+  return '<table class="g-tbl info-tbl buy-tbl"><colgroup><col style="width:6.8mm"><col style="width:12.8mm"><col><col style="width:12.8mm"><col><col style="width:12.8mm"><col></colgroup><tbody>' +
+    '<tr>' +
+      '<th class="vh long" rowspan="3">공급받는자</th>' +
+      gLbl('사업자등록번호') + gVal(g.bizno) + gLbl('상 호') + gVal(g.name) + gLbl('연락처') + gVal(g.contact) +
+    '</tr>' +
+    '<tr>' + gLbl('사업장주소') + gVal(g.addr, 'colspan="5"') + '</tr>' +
+    '<tr>' + gLbl('업 태') + gVal('') + gLbl('종 목') + gVal('') + gLbl('성 명') + gVal('') + '</tr>' +
+    '</tbody></table>';
 }
 function slipFootHtml(){
   var sup = S.sup;
   var web = trim(sup.web).replace(/^https?:\/\//, '');
   var right = [trim(sup.tel) ? ('T. ' + sup.tel) : '', web].filter(Boolean).join(' · ');
-  return '<div class="s-foot"><span><b>' + esc(trim(sup.cert)) + '</b></span><span>' + esc(right) + '</span></div>';
+  return '<div class="s-foot"><span class="fl"><b>' + esc(trim(sup.cert)) + '</b></span><span class="fr">' + esc(right) + '</span></div>';
 }
-function slipHeadHtml(title, en, kindLabel){
-  return '<div class="s-hd">' +
-    '<div><img class="s-logo" src="rodem-logo-ko.png" alt="로뎀인쇄디자인"><div class="s-tag">RODEM PRINTING DESIGN</div></div>' +
-    '<div class="s-title"><span class="s-kind">' + esc(kindLabel) + '</span><h2>' + esc(title) + '</h2><div class="en">' + esc(en) + '</div></div>' +
-    '</div><div class="s-rule"></div>';
+function slipFrameHtml(){
+  return '<div class="frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>';
 }
 
 function stmtSlipHtml(kind){
   var c = compute(), mode = c.mode;
-  var kindLabel = (kind === 'buyer') ? '공급받는자용' : '공급자용';
-  var MAXR = 8;
+  var buyer = (kind === 'buyer');
+  var kindLabel = buyer ? '공급받는자용' : '공급자용';
+  var pd = parseDate(S.date), mdd = pd ? (pd.mo + '/' + pd.d) : '';
+  var MAXR = 12;
   var rows = '';
   S.items.forEach(function(it, i){
     var r = c.rows[i];
     rows += '<tr>' +
+      '<td class="c dt">' + esc(mdd) + '</td>' +
       '<td class="l nm">' + (trim(it.name) ? esc(it.name) : '<span class="pvh">품목명</span>') + '</td>' +
       '<td class="l spec">' + (trim(it.spec) ? esc(it.spec) : '') + '</td>' +
       '<td class="c">' + esc(qtyText(it)) + '</td>' +
@@ -1480,10 +1591,10 @@ function stmtSlipHtml(kind){
       '</tr>';
   });
   for (var k = S.items.length; k < MAXR; k++){
-    rows += '<tr class="fill"><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+    rows += '<tr class="fill"><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
   }
   rows += '<tr class="sum">' +
-    '<td class="l lbl" colspan="3">합계</td>' +
+    '<td class="l lbl" colspan="4">합 계</td>' +
     '<td class="r">—</td>' +
     '<td class="r">' + fmtN(c.T.supply) + '</td>' +
     '<td class="r tot">' + (mode === 'exempt' ? '면세' : fmtN(c.T.vat)) + '</td>' +
@@ -1491,23 +1602,23 @@ function stmtSlipHtml(kind){
 
   var vatNote = mode === 'exempt' ? '부가세 면세' : (mode === 'incl' ? 'VAT 포함' : 'VAT 별도');
   var priceHead = '단가' + (mode === 'incl' ? '<br>(VAT포함)' : '');
-  var h = '<div class="slip sheet" data-mm-w="128" data-mm-h="182"><div class="in">';
-  h += slipHeadHtml('거래명세표', 'STATEMENT', kindLabel);
-  h += '<div class="s-daterow"><span>거래일 <b>' + (esc(dateLong(S.date)) || '—') + '</b></span><span class="dr-r">' + vatNote + '</span></div>';
-  h += supBoxHtml();
-  h += buyBoxHtml();
-  h += '<div class="tblwrap"><table class="s-tbl"><colgroup><col style="width:29%"><col style="width:19%"><col style="width:10%"><col style="width:15%"><col style="width:15%"><col style="width:12%"></colgroup>' +
-    '<thead><tr><th>품목</th><th>규격</th><th>수량</th><th>' + priceHead + '</th><th>공급가액</th><th>세액</th></tr></thead>' +
+  var subNote = mode === 'exempt' ? '부가세 면세' : ('공급가액 ₩' + fmtN(c.T.supply) + ' + 부가세 ₩' + fmtN(c.T.vat));
+  var h = '<div class="slip sheet ' + (buyer ? 'co-blue' : 'co-red') + '" data-mm-w="128" data-mm-h="182">' + slipFrameHtml() + '<div class="in">';
+  h += slipHeadHtml({ title: '거래명세표', en: 'STATEMENT OF TRANSACTION', kindLabel: kindLabel,
+    meta: ['거래일', esc(dateLong(S.date)) || '—', vatNote] });
+  h += supGridHtml();
+  h += buyGridHtml();
+  h += '<div class="s-total"><div class="tl"><span class="lb">합계금액</span></div>' +
+    '<div class="tm"><div class="w">' + esc(wonWords(c.T.total)) + '</div><div class="sub">' + subNote + '</div></div>' +
+    '<div class="tr"><div class="amt">₩' + fmtN(c.T.total) + '</div><div class="vt">' + esc(vatNote) + '</div></div></div>';
+  h += '<div class="tblwrap"><table class="s-tbl"><colgroup><col style="width:9.2mm"><col><col style="width:16%"><col style="width:9%"><col style="width:12.5%"><col style="width:14.5%"><col style="width:11%"></colgroup>' +
+    '<thead><tr><th>월/일</th><th>품목</th><th>규격</th><th>수량</th><th>' + priceHead + '</th><th>공급가액</th><th>세액</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table></div>';
-  h += '<div class="s-total"><div class="tl">' +
-    '<div class="lb">합계금액 <em>' + vatNote + '</em></div>' +
-    '<div class="w">' + esc(wonWords(c.T.total)) + '</div></div>' +
-    '<div class="amt">₩' + fmtN(c.T.total) + '</div></div>';
   h += '<div class="s-bt">' +
-    '<div class="s-note"><span class="nl">비고</span><div class="nt">' + (trim(S.stmt.note) ? esc(S.stmt.note) : '') + '</div></div>' +
-    '<div class="s-sign"><span class="nl">인수자 (공급받는자)</span><div class="sv"><b>' + esc(trim(S.stmt.sig)) + '</b><em>(서명)</em></div></div>' +
+    '<div class="s-note"><span class="nl">비 고</span><div class="nt">' + (trim(S.stmt.note) ? esc(S.stmt.note) : '') + '</div></div>' +
+    '<div class="s-sign"><span class="nl">인수자 <em>(공급받는자 서명)</em></span><div class="sv"><b>' + esc(trim(S.stmt.sig)) + '</b><em>(서명)</em></div></div>' +
     '</div>';
-  h += '</div>' + slipFootHtml() + '</div>';
+  h += slipFootHtml() + '</div></div>';
   return h;
 }
 
@@ -1524,13 +1635,16 @@ function acctBoxHtml(){
 function rcptSlipHtml(kind){
   var sup = S.sup, c = compute(), mode = c.mode;
   var bill = !!S.rcpt.bill;
-  var kindLabel = (kind === 'seller') ? '공급자 보관용' : '공급받는자용';
+  var seller = (kind === 'seller');
+  var kindLabel = seller ? '공급자 보관용' : '공급받는자용';
+  var pd = parseDate(S.date), mdd = pd ? (pd.mo + '/' + pd.d) : '';
   var vatChip = mode === 'exempt' ? '부가세 면세' : (mode === 'incl' ? '부가세 포함' : '부가세 별도');
-  var MAXR = 7;
+  var MAXR = bill ? 8 : 9;
   var rows = '';
   S.items.forEach(function(it, i){
     var r = c.rows[i];
     rows += '<tr>' +
+      '<td class="c dt">' + esc(mdd) + '</td>' +
       '<td class="l nm">' + (trim(it.name) ? esc(it.name) : '<span class="pvh">품목명</span>') +
         (trim(it.spec) ? '<span class="sp">' + esc(it.spec) + '</span>' : '') + '</td>' +
       '<td class="c">' + esc(qtyText(it)) + '</td>' +
@@ -1539,32 +1653,34 @@ function rcptSlipHtml(kind){
       '</tr>';
   });
   for (var k = S.items.length; k < MAXR; k++){
-    rows += '<tr class="fill"><td></td><td></td><td></td><td></td></tr>';
+    rows += '<tr class="fill"><td></td><td></td><td></td><td></td><td></td></tr>';
   }
-  rows += '<tr class="sum"><td class="l lbl" colspan="3">' + (mode === 'exempt' ? '합계' : '공급가액 합계') + '</td>' +
+  rows += '<tr class="sum"><td class="l lbl" colspan="4">' + (mode === 'exempt' ? '합 계' : '공급가액 합계') + '</td>' +
     '<td class="r tot">' + fmtN(c.T.supply) + '</td></tr>';
 
   var custName = trim(S.cus.name);
-  var h = '<div class="slip sheet" data-mm-w="128" data-mm-h="182"><div class="in">';
-  h += slipHeadHtml('영수증', 'RECEIPT', kindLabel);
-  h += '<div class="s-daterow"><span>거래일 <b>' + (esc(dateLong(S.date)) || '—') + '</b></span><span class="dr-r">' + (bill ? '청구' : '영수') + '</span></div>';
-  h += supBoxHtml();
-  h += '<div class="r-amt">' +
-    '<div class="r-top"><span class="lb">영수금액</span><span class="chip">' + vatChip + '</span></div>' +
-    '<div class="r-mid"><span class="w">' + esc(wonWords(c.T.total)) + '</span><span class="amt">₩' + fmtN(c.T.total) + '</span></div>' +
-    '<div class="r-sub">공급가액 ₩' + fmtN(c.T.supply) + ' · ' + (mode === 'exempt' ? '부가세 면세' : ('부가세 ₩' + fmtN(c.T.vat))) + '</div>' +
-    '</div>';
-  h += '<div class="r-sec"><b>내역</b><em>DETAILS</em></div>';
-  h += '<div class="tblwrap"><table class="s-tbl"><colgroup><col style="width:46%"><col style="width:14%"><col style="width:18%"><col style="width:22%"></colgroup>' +
-    '<thead><tr><th>품목</th><th>수량</th><th>단가</th><th>금액</th></tr></thead>' +
+  var subNote = mode === 'exempt' ? '부가세 면세' : ('공급가액 ₩' + fmtN(c.T.supply) + ' · 부가세 ₩' + fmtN(c.T.vat));
+  var h = '<div class="slip sheet ' + (seller ? 'co-red' : 'co-blue') + '" data-mm-w="128" data-mm-h="182">' + slipFrameHtml() + '<div class="in">';
+  h += slipHeadHtml({ title: '영수증', en: 'RECEIPT', kindLabel: kindLabel, cls: 'rcpt', badge: bill ? '청구' : '' });
+  h += supGridHtml();
+  h += '<table class="amt-tbl"><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><tbody>' +
+    '<tr><th>작성년월일</th><th>공급대가 총액</th><th>부가세 여부</th></tr>' +
+    '<tr><td class="dtlong">' + (esc(dateLong(S.date)) || '—') + '</td><td class="tot">₩' + fmtN(c.T.total) + '</td><td class="vt">' + esc(vatChip) + '</td></tr>' +
+    '</tbody></table>';
+  h += '<div class="r-amt"><span class="tl">일 금</span>' +
+    '<div class="tm"><div class="w">' + esc(wonWords(c.T.total)) + '</div><div class="sub">' + subNote + '</div></div>' +
+    '<div class="tr"><span class="amt">(₩' + fmtN(c.T.total) + ')</span></div></div>';
+  h += '<div class="tblwrap"><table class="s-tbl"><colgroup><col style="width:9.2mm"><col><col style="width:10%"><col style="width:15%"><col style="width:18%"></colgroup>' +
+    '<thead><tr><th>월/일</th><th>품목</th><th>수량</th><th>단가</th><th>금액</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table></div>';
   h += '<div class="r-claim' + (bill ? ' bill' : '') + '">위 금액을 정히 ' + (bill ? '청구함' : '영수함') + '.</div>';
   if (bill) h += acctBoxHtml();
   h += '<div class="r-end">' +
+    '<div class="e2">' + esc(dateLong(S.date) || '거래일') + '</div>' +
     '<div class="e1">공급받는자 <b>' + (custName ? esc(custName) + ' 귀하' : '<span class="pvh">공급받는자</span>') + '</b></div>' +
-    '<div class="e2">' + esc(dateLong(S.date) || '거래일') + ' · ' + esc(trim(sup.name)) + ' 대표 ' + esc(trim(sup.ceo)) + ' <em>(인)</em></div>' +
+    '<div class="e3">공급자 <b>' + esc(trim(sup.name)) + '</b> 대표 ' + esc(trim(sup.ceo)) + ' <em>(인)</em></div>' +
     '</div>';
-  h += '</div>' + slipFootHtml() + '</div>';
+  h += slipFootHtml() + '</div></div>';
   return h;
 }
 
@@ -1575,7 +1691,7 @@ function a4Html(kind){
   return '<div class="sheet a4land" data-mm-w="297" data-mm-h="210">' +
     '<div class="half hl"><div class="upscale">' + left + '</div></div>' +
     '<div class="half hr"><div class="upscale">' + right + '</div></div>' +
-    '<div class="cut" aria-hidden="true"><span>절취선</span></div>' +
+    '<div class="cut" aria-hidden="true"><span>✂ 절취선</span></div>' +
     '</div>';
 }
 
