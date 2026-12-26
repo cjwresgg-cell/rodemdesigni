@@ -620,15 +620,8 @@ details.fold[open] > summary .fold-ico{ transform:rotate(180deg); }
 /* ---------- 머리글 ---------- */
 .slip .s-hd{ display:flex; flex-direction:column; }
 .slip .hd-top{ display:flex; align-items:center; justify-content:space-between; gap:3mm; }
-.slip .s-brand{ display:flex; align-items:center; gap:2.1mm; min-width:0; }
-.slip .emb{ width:8.8mm; height:8.8mm; flex:none; border-radius:1.05mm; position:relative;
-  background:linear-gradient(150deg, var(--ac) 0%, var(--ac-d) 100%); color:#fff;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  font-family:var(--serif); font-weight:900; font-size:5.2pt; line-height:1.08; letter-spacing:.02em;
-  box-shadow:inset 0 0 0 .42mm rgba(255,255,255,.16), inset 0 0 0 .68mm rgba(255,255,255,.62), 0 0 0 .26mm var(--gold); }
-.slip .emb i{ font-style:normal; display:block; }
-.slip .brandtx b{ display:block; font-size:8.5pt; font-weight:800; letter-spacing:.03em; color:var(--ac-d); line-height:1.12; }
-.slip .brandtx em{ display:block; font-style:normal; font-size:3.55pt; letter-spacing:.3em; color:var(--gold); margin-top:.55mm; font-weight:700; }
+.slip .s-brand{ display:flex; align-items:center; min-width:0; flex:0 1 auto; }
+.slip .s-logo{ display:block; width:46mm; height:auto; max-width:100%; flex:none; object-fit:contain; }
 .slip .hd-tags{ display:flex; align-items:center; gap:1.5mm; flex:none; }
 .slip .s-kind{ display:inline-block; background:linear-gradient(180deg, var(--ac) 0%, var(--ac-d) 100%); color:#fff;
   font-size:5.9pt; font-weight:800; letter-spacing:.15em; padding:1.0mm 2.3mm 1.1mm; border-radius:.85mm; line-height:1.1;
@@ -793,13 +786,102 @@ details.fold[open] > summary .fold-ico{ transform:rotate(180deg); }
 .a4land .half.hl{ left:0; }
 .a4land .half.hr{ right:0; }
 .a4land .upscale{ flex:none; transform:scale(1.12); transform-origin:center center; }
-.a4land .cut{ --gold:#AD8638; position:absolute; left:148.5mm; top:5mm; bottom:5mm; width:0; border-left:.4mm dashed #B9C0C7; z-index:5; }
-.a4land .cut::before, .a4land .cut::after{ content:""; position:absolute; left:-.55mm; width:1.1mm; height:1.1mm;
+.a4land .cut, .a4port .cut{ --gold:#AD8638; position:absolute; left:148.5mm; top:5mm; bottom:5mm; width:0; border-left:.4mm dashed #B9C0C7; z-index:5; }
+.a4land .cut::before, .a4land .cut::after, .a4port .cut::before, .a4port .cut::after{ content:""; position:absolute; left:-.55mm; width:1.1mm; height:1.1mm;
   background:var(--gold); transform:rotate(45deg); box-shadow:0 0 0 .28mm #fff; }
-.a4land .cut::before{ top:-1.1mm; }
-.a4land .cut::after{ bottom:-1.1mm; }
-.a4land .cut span{ position:absolute; top:50%; left:0; transform:translate(-50%,-50%) rotate(-90deg);
+.a4land .cut::before, .a4port .cut::before{ top:-1.1mm; }
+.a4land .cut::after, .a4port .cut::after{ bottom:-1.1mm; }
+.a4land .cut span, .a4port .cut span{ position:absolute; top:50%; left:0; transform:translate(-50%,-50%) rotate(-90deg);
   font-size:5pt; font-weight:700; color:#7C858E; letter-spacing:.2em; background:#fff; padding:.9mm 1.5mm; line-height:1; white-space:nowrap; }
+
+/* ---------- A4 세로 2장 — 48절 영수증 85×190mm 실사이즈 2부 (✂ 절취선) ---------- */
+.sheet.a4port{ width:210mm; height:297mm; background:#fff; position:relative; overflow:hidden;
+  color-scheme:light; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.a4port .half{ position:absolute; top:53.5mm; width:85mm; height:190mm; overflow:hidden; }
+.a4port .half.hl{ left:20mm; }
+.a4port .half.hr{ left:105mm; }
+.a4port .cut{ left:105mm; top:10mm; bottom:10mm; }
+
+/* ============================================================
+   48절 영수증 (85 × 190mm) — 한국 표준 간이영수증 슬림 규격
+   · .slip.receipt-slip 전용 오버라이드 (32절 거래명세표에는 영향 없음)
+   ============================================================ */
+.slip.receipt-slip{ width:85mm; height:190mm; font-size:6.5pt; }
+.slip.receipt-slip .in{ min-height:190mm; padding:4.2mm 4.5mm 3.8mm; }
+
+/* 머리글 — 공식 로고 + 배지 */
+.slip.receipt-slip .hd-top{ gap:1.8mm; }
+.slip.receipt-slip .s-logo{ width:38.5mm; }
+.slip.receipt-slip .hd-tags{ gap:1.1mm; }
+.slip.receipt-slip .s-kind{ font-size:5.35pt; padding:.85mm 1.75mm .95mm; letter-spacing:.1em; }
+.slip.receipt-slip .bill-badge{ font-size:5.15pt; padding:.8mm 1.45mm .9mm; letter-spacing:.1em; box-shadow:0 0 0 .25mm var(--tint2); }
+
+/* 타이틀 */
+.slip.receipt-slip .s-ttl{ margin-top:1.15mm; gap:1.7mm; }
+.slip.receipt-slip .s-ttl.rcpt h2{ font-size:17.6pt; letter-spacing:.34em; margin-right:-.34em; }
+.slip.receipt-slip .s-ttl .en{ margin-top:.5mm; font-size:3.15pt; letter-spacing:.36em; margin-right:-.36em; }
+.slip.receipt-slip .s-ttl .orn::after{ width:1.3mm; height:1.3mm; }
+
+/* 공급자 2열 컴팩트 격자 (.g48) + 직인 칸 */
+.slip.receipt-slip .g48{ width:100%; border-collapse:collapse; table-layout:fixed; margin-top:1.2mm; background:#fff; border:.62pt solid var(--ac); }
+.slip.receipt-slip .g48 th, .slip.receipt-slip .g48 td{ border:.42pt solid var(--gline); vertical-align:middle; }
+.slip.receipt-slip .g48 th.k{ background:var(--tint); color:var(--ac-d); font-size:3.95pt; font-weight:700; letter-spacing:-.01em; text-align:center; white-space:nowrap; padding:.85mm .15mm .9mm; height:4.4mm; line-height:1.1; }
+.slip.receipt-slip .g48 td.v{ font-size:5.3pt; font-weight:600; color:var(--ink); padding:.8mm .55mm .85mm 1mm; height:4.4mm; line-height:1.24; }
+.slip.receipt-slip .g48 td.v.empty::before{ content:""; display:block; width:86%; height:1.9mm; border-bottom:.42pt dotted var(--gline); }
+.slip.receipt-slip .g48 td.stamp-cell{ position:relative; padding:0; text-align:center; vertical-align:middle; background:radial-gradient(circle at 50% 44%, var(--tint) 0%, #fff 78%); }
+.slip.receipt-slip .g48 .st-lb{ display:block; font-size:3.2pt; font-weight:700; color:var(--ac); letter-spacing:.18em; margin-top:.25mm; line-height:1; }
+.slip.receipt-slip .g48 .stamp{ width:12.2mm; height:12.2mm; margin:.9mm auto 0; }
+.slip.receipt-slip .g48 .stamp.has-img{ margin-top:.9mm; }
+
+/* 작성년월일 / 공급대가 총액 / 부가세 여부 */
+.slip.receipt-slip .amt-tbl{ margin-top:1.15mm; }
+.slip.receipt-slip .amt-tbl th{ font-size:4pt; letter-spacing:.05em; padding:.8mm .2mm .78mm; }
+.slip.receipt-slip .amt-tbl td{ padding:1.1mm .3mm 1.15mm; height:6.3mm; }
+.slip.receipt-slip .amt-tbl td.dtlong{ font-size:5.3pt; }
+.slip.receipt-slip .amt-tbl td.tot{ font-size:8.6pt; }
+.slip.receipt-slip .amt-tbl td.vt{ font-size:5.05pt; }
+
+/* 일금 띠 */
+.slip.receipt-slip .r-amt{ margin-top:1.15mm; min-height:9.2mm; }
+.slip.receipt-slip .r-amt .tl{ width:10.2mm; font-size:5.05pt; letter-spacing:.08em; }
+.slip.receipt-slip .r-amt .tm{ padding:.85mm 1.5mm .95mm; }
+.slip.receipt-slip .r-amt .w{ font-size:9.2pt; }
+.slip.receipt-slip .r-amt .sub{ font-size:4.15pt; margin-top:.3mm; }
+.slip.receipt-slip .r-amt .tr{ padding:.85mm 1.5mm; }
+.slip.receipt-slip .r-amt .amt{ font-size:11.6pt; }
+
+/* 품목 격자 */
+.slip.receipt-slip .tblwrap{ margin-top:1.15mm; }
+.slip.receipt-slip .s-tbl thead th{ font-size:5.1pt; letter-spacing:.01em; padding:1.1mm .1mm; }
+.slip.receipt-slip .s-tbl tbody td{ font-size:6pt; padding:.55mm .5mm; height:4.4mm; }
+.slip.receipt-slip .s-tbl td.nm{ line-height:1.18; }
+.slip.receipt-slip .s-tbl td.nm .sp{ font-size:4.95pt; margin-top:.2mm; line-height:1.2; }
+.slip.receipt-slip .s-tbl td.dt{ font-size:5.8pt; }
+.slip.receipt-slip .s-tbl tr.sum td{ font-size:5.9pt; height:4.9mm; }
+.slip.receipt-slip .s-tbl tr.sum td.lbl{ letter-spacing:.12em; }
+.slip.receipt-slip .s-tbl tr.sum td.tot{ font-size:6.5pt; }
+
+/* 영수/청구 문장 */
+.slip.receipt-slip .r-claim{ margin-top:1.25mm; gap:1.5mm; font-size:8.5pt; letter-spacing:.12em; }
+.slip.receipt-slip .r-claim::before, .slip.receipt-slip .r-claim::after{ font-size:3.1pt; }
+
+/* 입금 계좌 (청구 전용) */
+.slip.receipt-slip .r-acct{ margin-top:1.15mm; }
+.slip.receipt-slip .r-acct .al{ width:10.4mm; font-size:4.4pt; letter-spacing:.03em; }
+.slip.receipt-slip .r-acct .ab{ padding:1.05mm 1.5mm 1.1mm; gap:.3mm 1.3mm; font-size:5.5pt; }
+.slip.receipt-slip .r-acct .ab b{ font-size:6.4pt; }
+.slip.receipt-slip .r-acct .ab span{ font-size:4.95pt; }
+
+/* 날짜 · 귀하 · 공급자 (인) */
+.slip.receipt-slip .r-end{ margin-top:1.15mm; padding:.95mm 0 .9mm; gap:.5mm; }
+.slip.receipt-slip .r-end .e2{ font-size:6.6pt; letter-spacing:.05em; }
+.slip.receipt-slip .r-end .e1{ font-size:5.6pt; }
+.slip.receipt-slip .r-end .e1 b{ font-size:6.3pt; }
+.slip.receipt-slip .r-end .e3{ font-size:4.7pt; }
+
+/* 푸터 — 좁은 폭에 맞춰 2줄 중앙 정렬 */
+.slip.receipt-slip .s-foot{ margin-top:.95mm; padding-top:.85mm; flex-direction:column; align-items:center; gap:.4mm; font-size:4.05pt; text-align:center; white-space:nowrap; }
+.slip.receipt-slip .s-foot .fl{ max-width:100%; overflow:hidden; text-overflow:ellipsis; }
 </style>
 <style id="printCss">
 @media print{
@@ -1520,10 +1602,8 @@ function gVal(v, attrs){
   return '<td class="kv' + (v ? '' : ' empty') + '"' + (attrs ? ' ' + attrs : '') + '>' + (v ? esc(v) : '') + '</td>';
 }
 function gLbl(t){ return '<th class="kl">' + t + '</th>'; }
-function slipEmblemHtml(){ return '<span class="emb" aria-hidden="true"><i>로</i><i>뎀</i></span>'; }
 function slipBrandHtml(){
-  return '<div class="s-brand">' + slipEmblemHtml() +
-    '<div class="brandtx"><b>' + esc(trim(S.sup.name) || '로뎀인쇄디자인') + '</b><em>RODEM PRINTING DESIGN</em></div></div>';
+  return '<div class="s-brand"><img class="s-logo" src="rodem-logo-ko.png" alt="' + esc(trim(S.sup.name) || '로뎀인쇄디자인') + '" draggable="false"></div>';
 }
 function slipHeadHtml(o){
   var h = '<header class="s-hd">' +
@@ -1547,6 +1627,24 @@ function supGridHtml(){
     '</tr>' +
     '<tr>' + gLbl('사업장주소') + gVal(s.addr, 'colspan="5"') + '</tr>' +
     '<tr>' + gLbl('업 태') + gVal(s.biztype) + gLbl('종 목') + gVal(s.bizitem) + gLbl('연락처') + gVal(s.tel) + '</tr>' +
+    '</tbody></table>';
+}
+/* 48절 영수증(85mm) 전용 — 공급자 정보 2열 컴팩트 격자 + 직인 칸 */
+function supGrid48Html(){
+  var s = S.sup;
+  function l48(t){ return '<th class="k">' + t + '</th>'; }
+  function v48(v, attrs){
+    v = trim(v);
+    return '<td class="v' + (v ? '' : ' empty') + '"' + (attrs ? ' ' + attrs : '') + '>' + (v ? esc(v) : '') + '</td>';
+  }
+  return '<table class="g48"><colgroup><col style="width:11.4mm"><col><col style="width:8.2mm"><col style="width:21.6mm"><col style="width:13.6mm"></colgroup><tbody>' +
+    '<tr>' +
+      l48('사업자등록번호') + v48(s.bizno) + l48('연락처') + v48(s.tel) +
+      '<td class="stamp-cell" rowspan="4">' + stampHtml() + '<span class="st-lb">직 인</span></td>' +
+    '</tr>' +
+    '<tr>' + l48('상 호') + v48(s.name) + l48('성 명') + v48(s.ceo) + '</tr>' +
+    '<tr>' + l48('사업장주소') + v48(s.addr, 'colspan="3"') + '</tr>' +
+    '<tr>' + l48('업 태') + v48(s.biztype) + l48('종 목') + v48(s.bizitem) + '</tr>' +
     '</tbody></table>';
 }
 /* 공급받는자 정보 격자 표 — 같은 격자 리듬 */
@@ -1660,9 +1758,9 @@ function rcptSlipHtml(kind){
 
   var custName = trim(S.cus.name);
   var subNote = mode === 'exempt' ? '부가세 면세' : ('공급가액 ₩' + fmtN(c.T.supply) + ' · 부가세 ₩' + fmtN(c.T.vat));
-  var h = '<div class="slip sheet ' + (seller ? 'co-red' : 'co-blue') + '" data-mm-w="128" data-mm-h="182">' + slipFrameHtml() + '<div class="in">';
+  var h = '<div class="slip receipt-slip sheet ' + (seller ? 'co-red' : 'co-blue') + '" data-mm-w="85" data-mm-h="190">' + slipFrameHtml() + '<div class="in">';
   h += slipHeadHtml({ title: '영수증', en: 'RECEIPT', kindLabel: kindLabel, cls: 'rcpt', badge: bill ? '청구' : '' });
-  h += supGridHtml();
+  h += supGrid48Html();
   h += '<table class="amt-tbl"><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><tbody>' +
     '<tr><th>작성년월일</th><th>공급대가 총액</th><th>부가세 여부</th></tr>' +
     '<tr><td class="dtlong">' + (esc(dateLong(S.date)) || '—') + '</td><td class="tot">₩' + fmtN(c.T.total) + '</td><td class="vt">' + esc(vatChip) + '</td></tr>' +
@@ -1670,7 +1768,7 @@ function rcptSlipHtml(kind){
   h += '<div class="r-amt"><span class="tl">일 금</span>' +
     '<div class="tm"><div class="w">' + esc(wonWords(c.T.total)) + '</div><div class="sub">' + subNote + '</div></div>' +
     '<div class="tr"><span class="amt">(₩' + fmtN(c.T.total) + ')</span></div></div>';
-  h += '<div class="tblwrap"><table class="s-tbl"><colgroup><col style="width:9.2mm"><col><col style="width:10%"><col style="width:15%"><col style="width:18%"></colgroup>' +
+  h += '<div class="tblwrap"><table class="s-tbl"><colgroup><col style="width:7.8mm"><col><col style="width:11%"><col style="width:15%"><col style="width:20%"></colgroup>' +
     '<thead><tr><th>월/일</th><th>품목</th><th>수량</th><th>단가</th><th>금액</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table></div>';
   h += '<div class="r-claim' + (bill ? ' bill' : '') + '">위 금액을 정히 ' + (bill ? '청구함' : '영수함') + '.</div>';
@@ -1685,12 +1783,17 @@ function rcptSlipHtml(kind){
 }
 
 function a4Html(kind){
-  var left, right;
-  if (kind === 'stmt'){ left = stmtSlipHtml('supplier'); right = stmtSlipHtml('buyer'); }
-  else { left = rcptSlipHtml('seller'); right = rcptSlipHtml('buyer'); }
-  return '<div class="sheet a4land" data-mm-w="297" data-mm-h="210">' +
-    '<div class="half hl"><div class="upscale">' + left + '</div></div>' +
-    '<div class="half hr"><div class="upscale">' + right + '</div></div>' +
+  if (kind === 'stmt'){
+    return '<div class="sheet a4land" data-mm-w="297" data-mm-h="210">' +
+      '<div class="half hl"><div class="upscale">' + stmtSlipHtml('supplier') + '</div></div>' +
+      '<div class="half hr"><div class="upscale">' + stmtSlipHtml('buyer') + '</div></div>' +
+      '<div class="cut" aria-hidden="true"><span>✂ 절취선</span></div>' +
+      '</div>';
+  }
+  /* 48절 영수증 — A4 세로에 85×190mm 실사이즈 2장: 좌 크림슨(공급자 보관용) · 우 로열블루(공급받는자용) */
+  return '<div class="sheet a4port" data-mm-w="210" data-mm-h="297">' +
+    '<div class="half hl">' + rcptSlipHtml('seller') + '</div>' +
+    '<div class="half hr">' + rcptSlipHtml('buyer') + '</div>' +
     '<div class="cut" aria-hidden="true"><span>✂ 절취선</span></div>' +
     '</div>';
 }
@@ -1702,14 +1805,14 @@ function applyPageStyle(){
   var rule = '';
   if (S.tab === 'quote') rule = '@page{ size:A4 portrait; margin:0; }';
   else if (S.tab === 'stmt') rule = (S.stmt.mode === 'a4') ? '@page{ size:A4 landscape; margin:0; }' : '@page{ size:128mm 182mm; margin:0; }';
-  else if (S.tab === 'rcpt') rule = (S.rcpt.mode === 'a4') ? '@page{ size:A4 landscape; margin:0; }' : '@page{ size:128mm 182mm; margin:0; }';
+  else if (S.tab === 'rcpt') rule = (S.rcpt.mode === 'a4') ? '@page{ size:A4 portrait; margin:0; }' : '@page{ size:85mm 190mm; margin:0; }';
   if (E.pageStyle) E.pageStyle.textContent = rule;
 }
 function updatePvTitle(){
   var t = '';
   if (S.tab === 'quote') t = '견적서 미리보기 · A4 세로 210 × 297mm';
   else if (S.tab === 'stmt') t = '거래명세표 미리보기 · ' + (S.stmt.mode === 'a4' ? 'A4 가로 2장 (절취선)' : '32절 128 × 182mm');
-  else if (S.tab === 'rcpt') t = '영수증 미리보기 · ' + (S.rcpt.mode === 'a4' ? 'A4 가로 2장 (절취선)' : '32절 128 × 182mm') + (S.rcpt.bill ? ' · 청구' : ' · 영수');
+  else if (S.tab === 'rcpt') t = '영수증 미리보기 · ' + (S.rcpt.mode === 'a4' ? 'A4 세로 2장 (절취선)' : '48절 85 × 190mm') + (S.rcpt.bill ? ' · 청구' : ' · 영수');
   if (E.pvTitle) E.pvTitle.textContent = t;
 }
 function fitQuote(sheet){
@@ -1861,13 +1964,17 @@ function printCardHtml(forTab){
   var k2 = isStmt ? 'buyer' : 'seller';
   var k1l = isStmt ? '공급자용' : '공급받는자용';
   var k2l = isStmt ? '공급받는자용' : '공급자 보관용';
+  var sec = isStmt ? '32절' : '48절';
+  var secMm = isStmt ? '128×182mm' : '85×190mm';
   var hint = mode === 'a4'
-    ? 'A4 가로 한 장에 왼쪽 ‘' + (isStmt ? '공급자용' : '공급자 보관용') + '’ · 오른쪽 ‘공급받는자용’을 나란히 112%로 찍고, 가운데 절취선으로 자릅니다. (구분 선택은 32절 단독에만 적용)'
-    : '32절 용지(128×182mm) 한 장에 한 부만 찍습니다. A4 용지밖에 없다면 ‘A4에 2장’을 고르세요.';
+    ? (isStmt
+        ? 'A4 가로 한 장에 왼쪽 ‘공급자용’ · 오른쪽 ‘공급받는자용’을 나란히 112%로 찍고, 가운데 절취선으로 자릅니다. (구분 선택은 32절 단독에만 적용)'
+        : 'A4 세로 한 장에 왼쪽 ‘공급자 보관용’ · 오른쪽 ‘공급받는자용’을 48절 실사이즈(85×190mm) 그대로 나란히 찍고, 가운데 절취선으로 자릅니다. (구분 선택은 48절 단독에만 적용)')
+    : sec + ' 용지(' + secMm + ') 한 장에 한 부만 찍습니다. A4 용지밖에 없다면 ‘A4에 2장’을 고르세요.';
   var h = '<div class="card printcard">' +
     '<h2 class="card-t">인쇄 방법</h2>';
   if (mode !== 'a4'){
-    h += '<div class="pc-row"><span class="fld-l">구분 <em>32절 단독으로 찍을 때</em></span>' +
+    h += '<div class="pc-row"><span class="fld-l">구분 <em>' + sec + ' 단독으로 찍을 때</em></span>' +
       '<div class="seg seg2" role="radiogroup">' +
         '<button type="button" class="seg-b" role="radio" data-kind="' + k1 + '" data-for="' + forTab + '" aria-checked="' + (kind === k1) + '">' + k1l + '</button>' +
         '<button type="button" class="seg-b" role="radio" data-kind="' + k2 + '" data-for="' + forTab + '" aria-checked="' + (kind === k2) + '">' + k2l + '</button>' +
@@ -1875,8 +1982,8 @@ function printCardHtml(forTab){
   }
   h += '<div class="pc-row"><span class="fld-l">인쇄 모드</span>' +
     '<div class="seg seg2 mode-seg" role="radiogroup">' +
-      '<button type="button" class="seg-b" role="radio" data-mode="single" data-for="' + forTab + '" aria-checked="' + (mode === 'single') + '">32절 단독<small>128×182mm</small></button>' +
-      '<button type="button" class="seg-b" role="radio" data-mode="a4" data-for="' + forTab + '" aria-checked="' + (mode === 'a4') + '">A4에 2장<small>절취선</small></button>' +
+      '<button type="button" class="seg-b" role="radio" data-mode="single" data-for="' + forTab + '" aria-checked="' + (mode === 'single') + '">' + sec + ' 단독<small>' + secMm + '</small></button>' +
+      '<button type="button" class="seg-b" role="radio" data-mode="a4" data-for="' + forTab + '" aria-checked="' + (mode === 'a4') + '">A4에 2장<small>' + (isStmt ? '절취선' : '세로·절취선') + '</small></button>' +
     '</div>' +
     '<p class="hint">' + hint + '</p>' +
   '</div></div>';
