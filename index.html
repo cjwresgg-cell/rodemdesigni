@@ -298,6 +298,37 @@ footer .flinks{margin:0 0 10px;font-size:12.5px;color:#8f8f97;line-height:1.7}
 footer .flinks a{color:#d8d8dc}
 footer .flinks a:hover{color:#ffd400}
 footer .flinks span{margin:0 6px;color:#5a5a62}
+/* ===== 스탬프·쿠폰 디자인 샘플 (2026-12-29) ===== */
+.cp-lead{margin-bottom:16px}
+.cp-grid{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cp-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);min-width:0;transition:transform .2s,box-shadow .2s}
+.cp-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0002}
+.cp-img{margin:0;aspect-ratio:16/10;background:#ece6db;border-bottom:1px solid var(--line);overflow:hidden}
+.cp-img img{display:block;width:100%;height:100%;object-fit:cover}
+.cp-body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1;min-width:0}
+.cp-head{display:flex;align-items:center;gap:12px}
+.cp-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#015677;color:#fff;font-family:"Montserrat",sans-serif;font-size:13px;font-weight:800;letter-spacing:.02em}
+.cp-name{min-width:0}
+.cp-name h3{margin:0;font-size:17.5px;line-height:1.35;font-weight:700;letter-spacing:-.03em;word-break:keep-all}
+.cp-name small{display:block;margin-top:3px;font-family:"Montserrat",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--gd)}
+.cp-for{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:13.5px;color:var(--text);font-weight:500;line-height:1.5}
+.cp-for b{flex:none;font-size:11.5px;font-weight:700;color:var(--gd);background:var(--gd-bg);border:1px solid var(--gd-line);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.cp-spec{margin:0;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);display:grid;gap:5px}
+.cp-spec div{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.cp-spec dt{flex:none;width:44px;margin-top:1px;font-size:11.5px;font-weight:700;line-height:1.6;color:var(--gd);letter-spacing:.01em;white-space:nowrap}
+.cp-spec dd{margin:0;min-width:0;font-size:13.5px;line-height:1.55;color:var(--text);word-break:keep-all}
+.cp-spec dd.cp-hi{font-weight:700}
+.cp-note{margin:0;padding-top:2px;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.cp-note::before{content:"※ ";color:var(--gd);font-weight:700}
+.cp-cta{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-top:20px;border:1px solid var(--gd-line);border-left:4px solid #015677;background:var(--gd-bg);border-radius:16px;padding:18px 22px}
+.cp-cta-t{min-width:0;flex:1 1 320px}
+.cp-cta-t>b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.03em;line-height:1.45;color:var(--text);word-break:keep-all}
+.cp-cta-t p{margin:4px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+.cp-cta-t p b{display:inline;font-size:inherit;font-weight:700;color:var(--text)}
+.cp-btns{display:flex;gap:8px;flex-wrap:wrap}
+.cp-btns .btn{padding:11px 20px;font-size:14px;white-space:nowrap}
+@media(max-width:760px){.cp-grid{grid-template-columns:1fr}.cp-card:hover{transform:none}}
+@media(max-width:560px){.cp-cta{padding:16px}.cp-btns{width:100%}.cp-btns .btn{flex:1 1 100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -365,6 +396,69 @@ footer .flinks span{margin:0 6px;color:#5a5a62}
 <div class="cards" id="g1"></div>
 <div class="sh" style="margin-top:48px"><div><h2>PRINT WORKS</h2><p>로뎀인쇄디자인이 제작한 프로젝트</p></div><a href="#quote">견적 문의 →</a></div>
 <div class="cards" id="g2"></div>
+</div></section>
+
+<section id="coupon" class="home"><div class="wrap">
+<div class="sh"><div><h2>COUPON DESIGN</h2><p>스탬프·쿠폰 디자인 샘플 (90×50mm 양면)</p></div><a href="#quote">견적 문의 →</a></div>
+<div class="gd-lead cp-lead"><span class="gdb">90 × 50 mm · 양면</span><p><b>가게 분위기에 맞춰 고르는 스탬프 카드 4종.</b> 카페·티룸·뷰티샵·편집숍까지, 종이 질감과 인쇄·후가공만 달라도 느낌이 이렇게 달라집니다. 아래 4종은 모두 <b>예시 디자인</b>이며, 상호·혜택·문구를 가게에 맞게 새로 디자인해 드립니다.</p></div>
+<div class="cp-grid">
+<article class="cp-card">
+<figure class="cp-img"><img src="coupon-style-01-kraft.webp" alt="스탬프 카드 01 크라프트 먹 1도 로스터리 — 무코팅 크라프트보드 250g 양면 시안 (가상 상호 온기 ONGI COFFEE)" width="1400" height="875" loading="lazy" decoding="async"></figure>
+<div class="cp-body">
+<div class="cp-head"><span class="cp-no">01</span><div class="cp-name"><h3>크라프트 먹 1도 로스터리</h3><small>KRAFT ROASTERY</small></div></div>
+<p class="cp-for"><b>추천 업종</b>카페 · 베이커리</p>
+<dl class="cp-spec">
+<div><dt>용지</dt><dd>무코팅 크라프트보드 250g</dd></div>
+<div><dt>인쇄</dt><dd>먹 1도 + 웜 포인트 1도</dd></div>
+<div><dt>후가공</dt><dd>없음 · 무코팅(스탬프 흡수)</dd></div>
+</dl>
+<p class="cp-note">예시 디자인입니다. 상호·혜택·문구를 맞춰 디자인부터 인쇄까지 한 번에 제작합니다.</p>
+</div>
+</article>
+<article class="cp-card">
+<figure class="cp-img"><img src="coupon-style-02-hanji.webp" alt="스탬프 카드 02 생지 비대칭 별색 티켓 — 생지 한지 220g, 딥 인디고·주홍 별색 2도 양면 시안 (가상 상호 달빛다원)" width="1400" height="875" loading="lazy" decoding="async"></figure>
+<div class="cp-body">
+<div class="cp-head"><span class="cp-no">02</span><div class="cp-name"><h3>생지 비대칭 별색 티켓</h3><small>HANJI INDIGO</small></div></div>
+<p class="cp-for"><b>추천 업종</b>티룸 · 디저트 · 소품샵</p>
+<dl class="cp-spec">
+<div><dt>용지</dt><dd>생지 한지 220g</dd></div>
+<div><dt>인쇄</dt><dd>딥 인디고 + 주홍 별색 2도</dd></div>
+<div><dt>후가공</dt><dd>라운딩 옵션 · 무코팅</dd></div>
+</dl>
+<p class="cp-note">예시 디자인입니다. 상호·혜택·문구를 맞춰 디자인부터 인쇄까지 한 번에 제작합니다.</p>
+</div>
+</article>
+<article class="cp-card">
+<figure class="cp-img"><img src="coupon-style-03-cotton.webp" alt="스탬프 카드 03 코튼지 무색 형압·금박 — 오프화이트 코튼지 600g, 구멍(타공) 없음, 샴페인 골드 호일 1곳 양면 시안 (가상 상호 Maison Nuit)" width="1400" height="875" loading="lazy" decoding="async"></figure>
+<div class="cp-body">
+<div class="cp-head"><span class="cp-no">03</span><div class="cp-name"><h3>코튼지 무색 형압·금박</h3><small>COTTON FOIL</small></div></div>
+<p class="cp-for"><b>추천 업종</b>뷰티 · 네일 · 에스테틱</p>
+<dl class="cp-spec">
+<div><dt>용지</dt><dd>오프화이트 코튼지 600g</dd></div>
+<div><dt>인쇄</dt><dd>먹 1도(소량)</dd></div>
+<div><dt>후가공</dt><dd class="cp-hi">구멍(타공) 없음 · 코튼지 무색 형압 + 샴페인 골드 호일 1곳</dd></div>
+</dl>
+<p class="cp-note">예시 디자인입니다. 상호·혜택·문구를 맞춰 디자인부터 인쇄까지 한 번에 제작합니다.</p>
+</div>
+</article>
+<article class="cp-card">
+<figure class="cp-img"><img src="coupon-style-04-mocha.webp" alt="스탬프 카드 04 모카 에디토리얼 스크립트 — 웜 토프 모카 매트지 240g, 크림·다크 에스프레소 2도 양면 시안 (가상 상호 모카상회)" width="1400" height="875" loading="lazy" decoding="async"></figure>
+<div class="cp-body">
+<div class="cp-head"><span class="cp-no">04</span><div class="cp-name"><h3>모카 에디토리얼 스크립트</h3><small>MOCHA EDITORIAL</small></div></div>
+<p class="cp-for"><b>추천 업종</b>편집샵 · 플라워 · 헤어</p>
+<dl class="cp-spec">
+<div><dt>용지</dt><dd>웜 토프/모카 매트지 240g</dd></div>
+<div><dt>인쇄</dt><dd>크림 아이보리 + 다크 에스프레소 2도</dd></div>
+<div><dt>후가공</dt><dd>없음 · 매트 무코팅</dd></div>
+</dl>
+<p class="cp-note">예시 디자인입니다. 상호·혜택·문구를 맞춰 디자인부터 인쇄까지 한 번에 제작합니다.</p>
+</div>
+</article>
+</div>
+<div class="cp-cta">
+<div class="cp-cta-t"><b>우리 가게 스탬프 카드, 어떤 스타일이 좋을까요?</b><p>스타일 번호와 업종·수량만 알려 주시면 상호·혜택·문구를 맞춰 <b>디자인부터 인쇄·후가공까지 한 번에</b> 제작합니다. 스탬프 카드·쿠폰·상품권·리플렛 디자인도 상담해 드립니다.</p></div>
+<div class="cp-btns"><a class="btn p" href="#quote">견적 문의</a><a class="btn ky" href="https://qr.kakao.com/talk/EgGJ6eV7Teqfn1InxQStPTCkMMA-" target="_blank" rel="noopener" data-kk>카카오톡 상담 (rodemdesign)</a><a class="btn" href="tel:0328760405">전화 032-876-0405</a></div>
+</div>
 </div></section>
 
 <section id="event" class="home"><div class="wrap">
