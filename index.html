@@ -66,7 +66,7 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:18px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   font-weight:400;line-height:1.6;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -76,28 +76,43 @@ button{font:inherit;cursor:pointer;color:inherit}
 h1,h2,h3,h4,p{margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
-/* ── header ── */
-.site-hd{position:sticky;top:0;z-index:40;
-  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line)}
+/* ── header (딥틸 히어로 위에서 시작 · 스크롤 시 딥틸 바로 전환) ── */
+.site-hd{position:sticky;top:0;z-index:40;margin-bottom:calc(-1 * var(--hdh,66px));
+  background:transparent;border-bottom:1px solid transparent;transition:background .2s ease,border-color .2s ease}
+.site-hd.is-stuck{background:rgba(1,56,79,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12)}
 .site-hd .wrap{display:flex;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px}
-.wordmark{font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;margin-right:auto}
-.wordmark small{font-size:13px;font-weight:500;color:var(--muted);margin-left:8px}
-.site-hd nav{display:flex;gap:18px;font-size:14px;color:var(--muted);white-space:nowrap}
+.wordmark{font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;margin-right:auto;color:#fff}
+.wordmark small{font-size:13px;font-weight:500;color:rgba(255,255,255,.58);margin-left:8px}
+.site-hd nav{display:flex;gap:22px;font-size:14px;color:rgba(255,255,255,.78);white-space:nowrap}
 .site-hd nav a{padding:6px 0}
-.site-hd nav a:hover{color:var(--ink)}
-.head-call{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 15px;white-space:nowrap;font-size:14px;font-weight:600}
-.theme-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center}
-.theme-btn:hover{border-color:var(--muted)}
+.site-hd nav a:hover{color:#fff}
+.head-call{border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.07);border-radius:999px;padding:8px 15px;white-space:nowrap;font-size:14px;font-weight:700;color:#fff}
+.head-call:hover{border-color:rgba(255,255,255,.6)}
+.theme-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.07);color:#fff;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center}
+.theme-btn:hover{border-color:rgba(255,255,255,.6)}
 
-/* ── hero ── */
-.hero{padding-top:64px;padding-bottom:60px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.hero .eyebrow{font-size:14px;font-weight:600;color:var(--accent)}
-.hero h1{font-size:clamp(34px,4.5vw,52px);line-height:1.2;letter-spacing:-.03em;margin:14px 0 18px;font-weight:700}
-.hero .lead{font-size:16.5px;color:var(--muted);margin:0 0 28px;max-width:480px}
-.hero .lead b{color:var(--ink);font-weight:600}
-.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+/* ── hero (A안 · 딥틸 풀블리드) ── */
+.hero-shell{position:relative;overflow:hidden;color:#fff;padding-top:var(--hdh,66px);padding-bottom:56px;
+  background:
+    radial-gradient(720px 560px at 76% 40%, rgba(64,168,198,.26) 0%, rgba(64,168,198,0) 68%),
+    radial-gradient(900px 700px at 8% 108%, rgba(0,22,32,.55) 0%, rgba(0,22,32,0) 62%),
+    linear-gradient(132deg,#015677 0%,#014d6b 42%,#01384f 100%)}
+.hero-shell::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg, rgba(255,255,255,.028) 0 1px, rgba(255,255,255,0) 1px 46px)}
+.hs-ring{position:absolute;right:max(-120px,calc(50% - 640px + 78px));top:190px;width:min(520px,40vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.hs-ring::after{content:"";position:absolute;inset:10.4%;border-radius:50%;border:1px dashed rgba(255,255,255,.10)}
+.hero-shell .wrap{max-width:1200px;position:relative;z-index:2}
+.hero{padding-top:28px;padding-bottom:10px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero .eyebrow{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#9edcee;letter-spacing:.005em}
+.hero .eyebrow::before{content:"";width:26px;height:2px;background:#9edcee;opacity:.85;flex:none}
+.hero h1{margin-top:20px;font-size:clamp(31px,4.2vw,62px);line-height:1.15;letter-spacing:-.045em;font-weight:800;color:#fff}
+.hero h1 span{display:block;white-space:nowrap}
+.hero .lead{margin-top:22px;font-size:17px;line-height:1.72;color:rgba(255,255,255,.80);max-width:520px;font-weight:400;letter-spacing:-.005em;word-break:keep-all}
+.hero .lead b{color:#fff;font-weight:700}
+.cta-row{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero .btn{height:54px;min-height:54px;padding:0 24px;border-radius:12px;font-size:16px;font-weight:700;border:0}
+.hero .btn-kakao{box-shadow:0 10px 24px rgba(0,20,30,.22)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 22px;font-weight:600;font-size:15px;min-height:48px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:center;line-height:1.3}
 .btn:hover{border-color:var(--muted)}
 .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -107,12 +122,30 @@ h1,h2,h3,h4,p{margin:0}
 .btn-kakao{background:var(--kakao);border-color:var(--kakao);color:var(--kakao-ink)}
 .btn-kakao:hover{filter:brightness(.97)}
 .btn.sm{padding:9px 16px;font-size:14px;min-height:40px}
-.hero-facts{display:flex;margin-top:40px;border-top:1px solid var(--line)}
-.hero-facts div{flex:1;padding:18px 14px 0 0}
-.hero-facts b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em}
-.hero-facts span{font-size:13px;color:var(--muted)}
-.hero-art img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
-.hero-art figcaption{margin-top:10px;font-size:12px;color:var(--muted);text-align:right}
+.hero .btn-quote{background:#fff;border-color:#fff;color:#015677;font-weight:700;box-shadow:0 10px 24px rgba(0,20,30,.22)}
+.hero .btn-quote:hover{border-color:#fff;opacity:.94}
+.hero .btn-ghost{border:1.5px solid rgba(255,255,255,.38);background:rgba(255,255,255,.02);color:#fff;font-weight:600}
+.hero .btn-ghost:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.08)}
+.hero-facts{display:flex;margin-top:42px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);max-width:580px}
+.hero-facts div{flex:1;padding:0 16px 0 0}
+.hero-facts div + div{border-left:1px solid rgba(255,255,255,.16);padding-left:22px}
+.hero-facts b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.25}
+.hero-facts span{display:block;margin-top:4px;font-size:13px;color:rgba(255,255,255,.62);letter-spacing:-.005em;word-break:keep-all}
+
+/* ── hero showcase (3겹 레이어드: 카다록 · 스탬프 쿠폰 · 명함) ── */
+.showcase{position:relative;width:100%;aspect-ratio:600/590;max-width:600px;justify-self:end}
+.sc{position:absolute;margin:0;border-radius:16px;overflow:hidden;background:#fff}
+.sc img{display:block;width:100%;height:100%;object-fit:cover}
+.sc-catalog{left:29%;top:1.7%;width:73.3%;height:49.2%;transform:rotate(-3.4deg);box-shadow:0 34px 60px rgba(0,20,30,.46),0 8px 18px rgba(0,20,30,.30)}
+.sc-coupon{left:-4.3%;top:47.8%;width:53.3%;height:30.7%;transform:rotate(4.2deg);border-radius:10px;box-shadow:0 28px 48px rgba(0,20,30,.44),0 6px 14px rgba(0,20,30,.28)}
+.sc-card{left:41.7%;top:57.3%;width:61%;height:34.6%;transform:rotate(-2.4deg);border-radius:12px;box-shadow:0 34px 58px rgba(0,20,30,.50),0 8px 16px rgba(0,20,30,.32)}
+
+/* ── 제작 품목: 히어로 위로 둥글게 겹치는 전환 ── */
+.sec.arc{margin-top:-36px;border-radius:34px 34px 0 0;position:relative;z-index:6;background:var(--bg);box-shadow:0 -24px 50px rgba(0,20,30,.28);padding-top:54px}
+@media (min-width:981px){
+  #products .sec-top{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+  #products .sec-top p{margin:0}
+}
 
 /* ── sections ── */
 .sec{padding:66px 0}
@@ -319,6 +352,12 @@ details.gd[open] summary::after{content:"−"}
 .map-card .info{padding:18px 22px 4px}
 .map-card .info b{display:block;font-size:15.5px}
 .map-card .info span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.map-card .info .park-note{display:flex;align-items:flex-start;gap:8px;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:13px;font-weight:600;line-height:1.5}
+.map-card .info .park-note em{flex:none;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:5px;background:#015677;color:#fff;font-style:normal;font-size:12px;font-weight:800;margin-top:1px}
+.map-card .info .park-note span{display:inline;color:inherit;font-size:inherit;margin:0}
+.map-card .info .park-note a{color:#015677;font-weight:700;white-space:nowrap}
+:root[data-theme="dark"] .map-card .info .park-note a{color:#9edcee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .map-card .info .park-note a{color:#9edcee}}
 .map-actions{display:flex;gap:8px;flex-wrap:wrap;padding:14px 22px 20px}
 .contact-card{padding:24px 24px 22px}
 .contact-card h3{font-size:17px;font-weight:700;margin-bottom:4px}
@@ -365,7 +404,8 @@ footer .wrap{display:grid;gap:16px}
   .site-hd nav{display:none}
 }
 @media (max-width:980px){
-  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .showcase{justify-self:center;max-width:560px}
   .about-grid{grid-template-columns:1fr;gap:24px}
   .steps{grid-template-columns:repeat(2,1fr);gap:20px 24px}
   .gallery{grid-template-columns:1fr 1fr}
@@ -381,7 +421,18 @@ footer .wrap{display:grid;gap:16px}
   .wordmark{font-size:16.5px}
   .wordmark small{display:none}
   .head-call{font-size:13.5px;padding:8px 13px}
-  .hero{padding-top:40px;padding-bottom:44px}
+  .hero{padding-top:16px;padding-bottom:6px}
+  .hero .eyebrow{font-size:13.5px;gap:9px}
+  .hero .eyebrow::before{width:18px}
+  .hero h1{margin-top:14px;font-size:clamp(29px,8.6vw,40px);line-height:1.16}
+  .hero .lead{margin-top:16px;font-size:15.5px;line-height:1.65}
+  .hero .cta-row{margin-top:22px;gap:8px}
+  .hero .btn{height:48px;min-height:48px;padding:0 16px;font-size:14.5px;flex:1 1 auto}
+  .hero-facts{margin-top:28px;padding-top:16px}
+  .hero-facts div + div{padding-left:14px}
+  .showcase{max-width:400px}
+  .hero-shell{padding-bottom:40px}
+  .sec.arc{margin-top:-26px;border-radius:26px 26px 0 0;padding-top:38px}
   .sec{padding:48px 0}
   .index-list{grid-template-columns:1fr}
   .gallery{gap:16px}
@@ -393,7 +444,8 @@ footer .wrap{display:grid;gap:16px}
   .quote-panel{padding:22px 18px;gap:26px}
   .case{padding:24px 20px}
   .event{padding:22px}
-  .hero-facts b{font-size:15.5px}
+  .hero-facts b{font-size:16px;letter-spacing:-.015em}
+  .hero-facts span{font-size:12px}
   .ai-note{padding:20px 20px}
   .to-top{bottom:86px;right:12px}
   .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;
@@ -468,33 +520,40 @@ html.lb-lock,html.lb-lock body{overflow:hidden}
 
 <main>
 
-  <!-- HERO -->
-  <div class="wrap hero">
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">인천 미추홀구 · 25년 경력 인쇄·디자인</p>
-        <h1>생각한 그대로,<br>종이 위에 선명하게.</h1>
-        <p class="lead">명함 한 장부터 간판까지. <b>기획·디자인·인쇄·후가공을 한 곳에서</b> 끝내는 로뎀인쇄디자인입니다. 파일이 없어도, 해상도가 낮아도 괜찮아요.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#quote">견적 계산하기</a>
-          <a class="btn" href="#products">제작 품목 보기</a>
-          <a class="btn btn-kakao" href="https://pf.kakao.com/_cfikX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+  <!-- HERO (A안 · 딥틸 풀블리드) -->
+  <div class="hero-shell">
+    <span class="hs-ring" aria-hidden="true"></span>
+    <section class="hero wrap" aria-label="첫 화면">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">인천 미추홀구 · 25년 경력 인쇄·디자인</p>
+          <h1><span>생각한 그대로,</span><span>종이 위에 선명하게.</span></h1>
+          <p class="lead">명함 한 장부터 간판까지. <b>기획·디자인·인쇄·후가공을 한 곳에서</b> 끝내는 로뎀인쇄디자인입니다. 파일이 없어도, 해상도가 낮아도 괜찮아요.</p>
+          <div class="cta-row">
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_cfikX/chat" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 3.5C6.8 3.5 3 6.65 3 10.55c0 2.22 1.3 4.2 3.35 5.5l-.85 2.85c-.12.4.3.72.66.5l3.3-2.04c.8.17 1.65.26 2.54.26 5.2 0 9-3.15 9-7.07 0-3.9-3.8-7.05-9-7.05z"/><circle cx="8.1" cy="10.7" r="1.05" fill="#fee500"/><circle cx="12" cy="10.7" r="1.05" fill="#fee500"/><circle cx="15.9" cy="10.7" r="1.05" fill="#fee500"/></svg>
+              카카오톡 상담
+            </a>
+            <a class="btn btn-quote" href="#quote">견적 계산하기</a>
+            <a class="btn btn-ghost" href="#products">제작 품목 보기</a>
+          </div>
+          <div class="hero-facts">
+            <div><b>25년</b><span>인쇄·디자인 경력</span></div>
+            <div><b>원스톱</b><span>디자인부터 후가공까지</span></div>
+            <div><b>명함 4+1</b><span>4개 주문 시 1개 무료</span></div>
+          </div>
         </div>
-        <div class="hero-facts">
-          <div><b>25년</b><span>인쇄·디자인 경력</span></div>
-          <div><b>원스톱</b><span>디자인부터 후가공까지</span></div>
-          <div><b>명함 4+1</b><span>4개 주문 시 1개 무료</span></div>
+        <div class="showcase" aria-label="로뎀인쇄디자인 대표 작업물">
+          <figure class="sc sc-catalog"><img src="/works/works-catalog-design.jpg?v=20261230" width="1600" height="1055" alt="딥틸 포인트 기업 카다록 펼침면과 컬러 차트" fetchpriority="high" decoding="async"></figure>
+          <figure class="sc sc-coupon"><img src="/works/hero-coupon-kraft.jpg" width="634" height="358" alt="크라프트 스탬프 쿠폰 뒷면 — 10칸 스탬프가 찍히는 로뎀 스탬프 카드" decoding="async"></figure>
+          <figure class="sc sc-card"><img src="/works/hero-card-front.jpg" width="1020" height="567" alt="로뎀인쇄디자인 명함 앞면 — 딥틸 바탕에 로뎀 나무 심볼과 032-876-0405" decoding="async"></figure>
         </div>
       </div>
-      <figure class="hero-art" style="margin:0">
-        <img src="/works/works-catalog-design.jpg" width="1600" height="1200" alt="딥틸 포인트 기업 카다록 펼침면과 컬러 차트 연출 이미지 (AI 연출)" fetchpriority="high" decoding="async">
-        <figcaption>딥틸 포인트 카다록 · 브로슈어 (AI 연출 이미지)</figcaption>
-      </figure>
-    </div>
+    </section>
   </div>
 
   <!-- PRODUCTS -->
-  <section class="sec" id="products">
+  <section class="sec arc" id="products">
     <div class="wrap">
       <div class="sec-top">
         <h2>제작 품목</h2>
@@ -577,7 +636,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden}
       <h3 class="sub-h">DESIGN WORKS <span>디자인으로 완성한 프로젝트</span></h3>
       <div class="gallery">
         <div class="g-item">
-          <figure><img src="/works/works-logo-ci.jpg" width="1600" height="1200" alt="로뎀인쇄디자인 CI 브랜드 가이드·컬러 스와치·로고 인쇄물 플랫레이 연출 이미지 (AI 연출)" loading="lazy" decoding="async"></figure>
+          <figure><img src="/works/works-logo-ci.jpg?v=20261230" width="1600" height="1055" alt="로뎀인쇄디자인 CI 브랜드 가이드·컬러 스와치·로고 인쇄물 플랫레이" loading="lazy" decoding="async"></figure>
           <h3>로고·CI 디자인</h3>
           <p>상호와 업종에 맞는 로고·CI를 디자인해 명함·간판까지 일관된 브랜드 이미지를 만듭니다.</p>
         </div>
@@ -587,12 +646,12 @@ html.lb-lock,html.lb-lock body{overflow:hidden}
           <p>고급지·코팅·후가공 등 용도에 맞는 명함을 시안부터 인쇄까지 제작합니다.</p>
         </div>
         <div class="g-item">
-          <figure><img src="/works/works-catalog-design.jpg" width="1600" height="1200" alt="딥틸 포인트 기업 카다록 펼침면과 컬러 차트 연출 이미지 (AI 연출)" loading="lazy" decoding="async"></figure>
+          <figure><img src="/works/works-catalog-design.jpg?v=20261230" width="1600" height="1055" alt="딥틸 포인트 기업 카다록 펼침면과 컬러 차트" loading="lazy" decoding="async"></figure>
           <h3>카다록·브로슈어 디자인</h3>
           <p>회사·제품 소개 카다록(카탈로그)과 브로슈어를 기획·디자인·제본까지 한 권으로 완성합니다.</p>
         </div>
         <div class="g-item">
-          <figure><img src="/works/works-leaflet-design.jpg" width="1600" height="1200" alt="딥틸·크림·코랄 3단 접지 리플렛 스탠딩 연출 이미지 (AI 연출)" loading="lazy" decoding="async"></figure>
+          <figure><img src="/works/works-leaflet-design.jpg?v=20261230" width="1600" height="1055" alt="딥틸·크림·코랄 3단 접지 리플렛 스탠딩" loading="lazy" decoding="async"></figure>
           <h3>리플렛 디자인</h3>
           <p>2단·3단 접지 리플렛을 내용 구성부터 디자인·접지·인쇄까지 깔끔하게 제작합니다.</p>
         </div>
@@ -601,7 +660,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden}
       <h3 class="sub-h gallery-gap">PRINT WORKS <span>로뎀인쇄디자인이 제작한 프로젝트</span></h3>
       <div class="gallery">
         <div class="g-item">
-          <figure><img src="/works/works-book-print.jpg" width="1600" height="1200" alt="인쇄소 작업대에 가지런히 쌓인 무선제본 카다록 더미 연출 이미지 (AI 연출)" loading="lazy" decoding="async"></figure>
+          <figure><img src="/works/works-book-print.jpg?v=20261230" width="1600" height="1055" alt="인쇄소 작업대에 가지런히 쌓인 무선제본 카다록 더미" loading="lazy" decoding="async"></figure>
           <h3>카다록·책자 인쇄</h3>
           <p>표지·내지·무선·중철 제본까지 책자류 인쇄를 상담해 드립니다.</p>
         </div>
@@ -611,12 +670,12 @@ html.lb-lock,html.lb-lock body{overflow:hidden}
           <p>코팅명함·고급지명함·즉석명함을 500장부터 제작하며 명함 4+1 행사를 진행합니다.</p>
         </div>
         <div class="g-item">
-          <figure><img src="/works/works-banner-print.jpg" width="1600" height="1200" alt="전시 공간의 롤업 배너·X배너·패브릭 현수막 연출 이미지 (AI 연출)" loading="lazy" decoding="async"></figure>
+          <figure><img src="/works/works-banner-print.jpg?v=20261230" width="1600" height="1055" alt="전시 공간의 롤업 배너·X배너·패브릭 현수막" loading="lazy" decoding="async"></figure>
           <h3>현수막·실사출력</h3>
           <p>개업·행사 현수막과 실사출력·배너를 원하는 크기로 선명하게 출력합니다.</p>
         </div>
         <div class="g-item">
-          <figure><img src="/works/works-signboard.jpg" width="1600" height="1200" alt="딥틸 외벽 상가의 LED 채널 간판·돌출간판 야간 연출 이미지 (AI 연출)" loading="lazy" decoding="async"></figure>
+          <figure><img src="/works/works-signboard.jpg?v=20261230" width="1600" height="1055" alt="딥틸 외벽 상가의 LED 채널 간판·돌출간판 야간" loading="lazy" decoding="async"></figure>
           <h3>간판 제작</h3>
           <p>상호 간판·돌출간판·입체문자·LED전광판을 매장에 맞게 제작합니다.</p>
         </div>
@@ -1055,6 +1114,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden}
           <div class="info">
             <b>인천광역시 미추홀구 인주대로 336, 엠버빌1차상가 102호</b>
             <span>인주대로 대로변 · 엠버빌1차 1동</span>
+            <span class="park-note"><em>P</em><span>주차장 완비 · 오셔서 전화 <a href="tel:0328760405">032-876-0405</a> 주시면 차단기 열어 드립니다.</span></span>
           </div>
           <div class="map-actions">
             <a class="btn sm btn-primary" href="https://map.naver.com/p/entry/place/1213402260" target="_blank" rel="noopener">네이버 지도</a>
@@ -1148,6 +1208,16 @@ html.lb-lock,html.lb-lock body{overflow:hidden}
   btn.addEventListener("click", function(){ root.setAttribute("data-theme", current()==="dark"?"light":"dark"); paint(); });
   if(mq && mq.addEventListener) mq.addEventListener("change", paint);
   paint();
+})();
+
+/* ===== 히어로 헤더: 높이 실측 + 스크롤 시 딥틸 바로 전환 ===== */
+(function(){
+  var hd=document.querySelector(".site-hd"); if(!hd) return;
+  function setH(){ document.documentElement.style.setProperty("--hdh", hd.offsetHeight+"px"); }
+  function onScroll(){ hd.classList.toggle("is-stuck", (window.pageYOffset||document.documentElement.scrollTop)>24); }
+  setH(); onScroll();
+  window.addEventListener("resize", setH);
+  window.addEventListener("scroll", onScroll, {passive:true});
 })();
 
 /* ===== 맨 위로 ===== */
@@ -1502,15 +1572,16 @@ var KK_URL="https://pf.kakao.com/_cfikX/chat";
     });
   });
 
-  /* 히어로 대표 이미지 */
-  Array.prototype.forEach.call(document.querySelectorAll(".hero-art"), function(fig){
+  /* 히어로 쇼케이스 3겹 (카다록 · 스탬프 쿠폰 · 명함) */
+  var HERO_SC=[
+    {sel:".sc-catalog", title:"카다록·브로슈어 디자인", desc:"딥틸 포인트 기업 카다록 펼침면과 컬러 차트"},
+    {sel:".sc-coupon", title:"스탬프 쿠폰 · 크라프트", desc:"크라프트보드 250g 양면 스탬프 카드 뒷면 — 10칸 스탬프"},
+    {sel:".sc-card", title:"로뎀인쇄디자인 명함", desc:"딥틸(#015677) 바탕에 로뎀 나무 심볼을 담은 명함 앞면"}
+  ];
+  HERO_SC.forEach(function(h){
+    var fig=document.querySelector(".showcase "+h.sel); if(!fig) return;
     var im=fig.querySelector("img"); if(!im) return;
-    var cap=fig.querySelector("figcaption");
-    register(fig,"hero", fig, {
-      src: srcOf(im), alt: im.alt,
-      title: cap ? cap.textContent.trim() : "로뎀인쇄디자인 대표 이미지",
-      desc: im.alt
-    });
+    register(fig,"hero",fig,{src:srcOf(im), alt:im.alt, title:h.title, desc:h.desc});
   });
 
   var LABEL={works:"작업사례",coupon:"스탬프·쿠폰 디자인 샘플",guide:"인쇄 가이드",hero:"대표 이미지"};
