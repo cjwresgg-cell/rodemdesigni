@@ -109,6 +109,15 @@ nav.cats{background:var(--teal);background-image:linear-gradient(180deg,#016083,
 .cat:hover{color:#fff;background:rgba(255,255,255,.07)}
 .cat.on{color:#fff;font-weight:800;background:rgba(255,255,255,.10)}
 .cat.on::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--yellow)}
+/* 명함 하위 탭 (일반지 / 고급(수입)지) */
+.subcats{background:#013c52;border-top:1px solid rgba(255,255,255,.08)}
+.subcats[hidden]{display:none}
+.subcats-row{display:flex;align-items:center;gap:6px;padding:8px 24px;overflow-x:auto;scrollbar-width:none}
+.subcats-row::-webkit-scrollbar{display:none}
+.subcats-row .sub-l{font-size:11px;font-weight:800;letter-spacing:.14em;color:#7fb0c6;margin-right:4px;white-space:nowrap}
+.subcat{appearance:none;border:1px solid rgba(255,255,255,.3);background:transparent;color:#cfe2ec;font-size:13px;font-weight:700;border-radius:999px;padding:5px 14px;cursor:pointer;white-space:nowrap;letter-spacing:-.02em;line-height:1.35;transition:background .15s,color .15s,border-color .15s}
+.subcat:hover{color:#fff;border-color:rgba(255,255,255,.55)}
+.subcat.on{background:var(--yellow);border-color:var(--yellow);color:#152430;font-weight:800}
 
 /* ============ hero ============ */
 .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(112deg,#01293b 0%,#014e6c 52%,#0a7196 100%)}
@@ -393,6 +402,105 @@ body.drawer-open .float,body.modal-open .float{display:none}
 .ny-modal-cap{margin:10px 4px 2px;font-size:13px;color:var(--muted);text-align:center;line-height:1.55}
 .ny-modal-cap b{color:var(--teal)}
 
+/* ============ 교정 미리보기 · 접수 주의사항 · 합판/독판 ============ */
+.proof-pill{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font-weight:800;font-size:12.5px;letter-spacing:-.02em;border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap;line-height:1.3}
+.proof-pill:hover{background:var(--teal);color:#fff}
+.d-proof{display:flex;width:100%;justify-content:center;margin-top:9px;padding:9px 10px;font-size:12.5px}
+.m-filebox{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 6px;background:var(--teal-50);border:1px solid var(--teal-100);border-radius:12px;padding:9px 11px}
+.m-filebox-l b{display:block;font-size:12.5px;font-weight:800;color:var(--teal);letter-spacing:-.02em;line-height:1.3}
+.m-filebox-l span{display:block;font-size:11px;color:var(--muted);line-height:1.45}
+.btn-proof{flex:none;appearance:none;border:0;background:var(--teal);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:-.02em;border-radius:9px;padding:9px 12px;cursor:pointer;box-shadow:0 5px 12px rgba(1,86,119,.22);line-height:1.3}
+.btn-proof:hover{background:var(--teal-d)}
+.m-compare{margin:8px 0 6px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.m-compare-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:12px;font-weight:800;color:var(--ink);padding:7px 11px;background:var(--paper);border-bottom:1px solid var(--line);letter-spacing:-.02em}
+.m-compare-h em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted)}
+.m-compare-g{display:grid;grid-template-columns:1fr 1fr}
+.m-compare-c{padding:9px 11px 10px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.m-compare-c+.m-compare-c{border-left:1px solid var(--line)}
+.m-compare-c b{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:3px;letter-spacing:-.02em}
+.m-compare-c b i{font-style:normal;display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;line-height:1.3}
+.m-compare-c.bulk b i{background:#e1f4e8;color:#0a6b3e}
+.m-compare-c.solo b i{background:#fff3d1;color:#8a4a00}
+.m-compare-c strong{color:var(--ink);font-weight:800}
+.m-care{margin:6px 0 0;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12px}
+.m-care summary{list-style:none;cursor:pointer;padding:8px 11px;font-weight:800;font-size:12px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px;letter-spacing:-.02em}
+.m-care summary::-webkit-details-marker{display:none}
+.m-care summary em{font-style:normal;font-weight:700;font-size:11px;color:var(--teal);white-space:nowrap}
+.m-care[open] summary em{color:var(--muted)}
+.care-list{margin:0;padding:0 12px 10px 26px;color:var(--muted);font-size:11.5px;line-height:1.55}
+.care-list li{margin:4px 0;padding-left:1px}
+.care-list b{color:var(--ink);font-weight:700}
+.care-list li::marker{color:var(--teal);font-weight:800}
+.care-list.plain{padding:0 0 2px 20px;font-size:12px}
+.modal.proof-modal{z-index:110}
+.proof-panel{width:min(1040px,96vw)}
+.proof-head{padding:18px 22px 11px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f1f8fb,#fff)}
+.proof-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--teal-l)}
+.proof-head h3{margin:3px 0 3px;font-size:22px;font-weight:800;letter-spacing:-.045em;line-height:1.25;padding-right:44px}
+.proof-sec{margin:0;font-size:12px;font-weight:700;color:#0a6b3e}
+.proof-body{display:grid;grid-template-columns:278px minmax(0,1fr);gap:14px;padding:14px 22px 4px}
+.proof-side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.proof-drop{position:relative;border:1.5px dashed var(--teal-l);border-radius:14px;background:var(--teal-50);padding:11px 11px 10px;text-align:center;cursor:pointer}
+.proof-drop.drag{background:#d8ecf5;border-color:var(--teal)}
+.proof-drop b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.proof-drop span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.proof-pick{margin-top:8px;background:var(--teal);color:#fff;border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:800}
+.proof-pick:hover{background:var(--teal-d)}
+.proof-drop em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:7px;line-height:1.45}
+.proof-drop em a{color:var(--teal);font-weight:800;text-decoration:underline}
+.proof-file{font-size:11.5px;font-weight:700;color:var(--teal);word-break:break-all;line-height:1.4;margin:0}
+.proof-ctl{border:1px solid var(--line);border-radius:12px;padding:8px 10px 9px;background:#fff}
+.proof-ctl h4{margin:0 0 5px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.proof-sizes{display:flex;flex-wrap:wrap;gap:5px}
+.proof-sizes button{appearance:none;border:1.5px solid var(--line-d);background:#fff;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.35;letter-spacing:-.02em}
+.proof-sizes button:hover{border-color:var(--teal-l);color:var(--teal)}
+.proof-sizes button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.proof-custom{display:flex;gap:5px;align-items:center;margin-top:6px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.proof-custom[hidden]{display:none}
+.proof-custom input{width:60px;border:1.5px solid var(--line-d);border-radius:7px;padding:4px 6px;font:inherit;font-size:12px;text-align:right}
+.proof-toggles{display:flex;flex-wrap:wrap;gap:4px 12px}
+.proof-toggles label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer}
+.proof-toggles input{accent-color:var(--teal);width:15px;height:15px;margin:0}
+.proof-legend{margin-top:5px;font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.proof-legend i{display:inline-block;width:14px;height:0;border-top:2px solid;vertical-align:middle;margin-left:5px}
+.proof-legend i:first-child{margin-left:0}
+.proof-legend .lg-b{border-color:#0b6fd6;border-top-style:dashed}
+.proof-legend .lg-r{border-color:#e01f2d}
+.proof-legend .lg-g{border-color:#0a8f4d;border-top-style:dashed}
+.proof-zoom{display:flex;align-items:center;gap:6px}
+.proof-zoom button{min-width:30px;height:28px;border:1.5px solid var(--line-d);background:#fff;border-radius:8px;font-size:15px;font-weight:800;cursor:pointer;line-height:1;padding:0 6px;color:var(--ink)}
+.proof-zoom button:hover{border-color:var(--teal-l);color:var(--teal)}
+.proof-zoom b{font-size:12px;min-width:44px;text-align:center}
+.proof-zoom .pz-fit{font-size:11.5px;font-weight:700}
+.proof-main{min-width:0;display:flex;flex-direction:column;gap:8px}
+.proof-result{border-radius:12px;padding:8px 12px 9px;font-size:12px;line-height:1.5;border:1px solid var(--line);background:var(--paper);color:var(--muted)}
+.proof-result b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.proof-result small{display:block;font-size:11.5px;line-height:1.5}
+.proof-result.ok{background:#e7f6ec;border-color:#bfe3cc;color:#0a6b3e}
+.proof-result.warn{background:#fff4df;border-color:#f5d79a;color:#8a4a00}
+.proof-result.bad{background:#fdeaea;border-color:#f3bfc4;color:#b21f32}
+.proof-stage{position:relative;background:#eef2f4;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:300px;max-height:58vh;overflow:auto;display:flex}
+.proof-stage canvas{margin:auto;flex:none;display:block;border-radius:3px;box-shadow:0 6px 18px rgba(8,40,55,.2);background:#fff}
+.proof-stage canvas[hidden]{display:none}
+.proof-note{margin:auto;max-width:360px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.65;padding:10px 4px}
+.proof-note[hidden]{display:none}
+.proof-note b{display:block;color:var(--ink);font-size:14px;font-weight:800;margin-bottom:4px}
+.proof-note-act{margin-top:10px;display:flex;justify-content:center}
+.proof-note-act .btn{background:var(--kakao);color:#191919;font-size:13.5px;padding:10px 18px;border-radius:12px}
+.proof-confirm{display:flex;align-items:center;gap:8px;border:1.5px solid var(--teal-100);background:var(--teal-50);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.35}
+.proof-confirm input{width:18px;height:18px;accent-color:var(--teal);margin:0;flex:none}
+.proof-confirm span{font-weight:600;color:var(--muted);font-size:11.5px}
+.proof-confirm.on{background:#e7f6ec;border-color:#bfe3cc;color:#0a6b3e}
+.proof-confirm.disabled{opacity:.55;cursor:not-allowed}
+.proof-done{margin:0;font-size:12px;font-weight:700;color:#0a6b3e;line-height:1.5}
+.proof-done[hidden]{display:none}
+.proof-bottom{padding:10px 22px 18px}
+.proof-care{border:1px solid var(--line);border-radius:14px;background:#fff;padding:2px 13px 9px}
+.proof-care h4{margin:9px 0 2px;font-size:13px;font-weight:800;letter-spacing:-.02em}
+.proof-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.proof-foot-note{font-size:11px;color:var(--muted);line-height:1.5;flex:1;min-width:200px}
+.proof-kk{background:var(--kakao);color:#191919;border-radius:12px;padding:11px 18px;font-size:13.5px;font-weight:800;white-space:nowrap}
+
 /* ============ responsive ============ */
 @media(max-width:1160px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -428,6 +536,8 @@ body.drawer-open .float,body.modal-open .float{display:none}
   .search{order:3;flex:1 0 100%;max-width:none;margin:0}
   .search input{height:44px;font-size:14.5px}
   .cat{padding:12px 16px 13px;font-size:14.5px}
+  .subcats-row{padding:7px 16px;gap:5px}
+  .subcat{font-size:12.5px;padding:5px 12px}
   .hero-grid{grid-template-columns:1fr;padding-top:24px;padding-bottom:28px;gap:22px}
   .hero-copy h1{font-size:30px;margin:12px 0 10px}
   .hero-copy p{font-size:14.5px;margin-bottom:14px}
@@ -478,6 +588,16 @@ body.drawer-open .float,body.modal-open .float{display:none}
   .mp-l b{font-size:27px}
   .mp-l b.ask{font-size:21px}
   .opt{padding:8px 11px;font-size:13px}
+  .m-filebox{flex-direction:column;align-items:stretch;gap:7px}
+  .btn-proof{width:100%}
+  .m-compare-g{grid-template-columns:1fr}
+  .m-compare-c+.m-compare-c{border-left:0;border-top:1px solid var(--line)}
+  .proof-head{padding:15px 15px 10px}
+  .proof-head h3{font-size:19px}
+  .proof-body{grid-template-columns:1fr;padding:11px 13px 2px;gap:10px}
+  .proof-stage{min-height:220px;max-height:46vh;padding:8px}
+  .proof-bottom{padding:8px 13px 15px}
+  .proof-pill{font-size:11.5px;padding:6px 11px}
   .drawer-panel{width:100%}
   footer{padding:26px 0 30px}
   .f-logo img{height:36px}
@@ -542,6 +662,14 @@ body.drawer-open .float,body.modal-open .float{display:none}
       <button type="button" role="tab" class="cat" data-cat="banner" aria-selected="false">현수막·배너</button>
       <button type="button" role="tab" class="cat" data-cat="large" aria-selected="false">실사출력</button>
     </div>
+    <div class="subcats" id="cardSubTabs" hidden>
+      <div class="wrap subcats-row" role="tablist" aria-label="명함 종류">
+        <span class="sub-l">명함</span>
+        <button type="button" role="tab" class="subcat on" data-sub="all" aria-selected="true">전체</button>
+        <button type="button" role="tab" class="subcat" data-sub="basic" aria-selected="false">일반지</button>
+        <button type="button" role="tab" class="subcat" data-sub="premium" aria-selected="false">고급(수입)지</button>
+      </div>
+    </div>
   </nav>
 </header>
 
@@ -557,6 +685,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
       <div class="hero-cta">
         <a class="btn y" href="#shop">상품 보러가기 →</a>
         <a class="btn ghost" href="#finishing">후가공 보기</a>
+        <button class="btn ghost" id="proofHero" type="button">내 파일 교정 미리보기</button>
       </div>
     </div>
     <div class="hero-art">
@@ -588,10 +717,10 @@ body.drawer-open .float,body.modal-open .float{display:none}
         <h2 id="shopTitle">전체 상품</h2>
         <p id="shopDesc">쇼핑하듯 고르는 로뎀 실속 상품 16종</p>
       </div>
-      <div class="sec-meta"><b id="resCount">16</b>개 상품<span class="dot"></span><span>표시 가격은 인쇄 기준가 · 나머지는 맞춤 견적</span></div>
+      <div class="sec-meta"><button type="button" class="proof-pill" id="proofShop">내 파일 교정 미리보기</button><b id="resCount">16</b>개 상품<span class="dot"></span><span>표시 가격은 인쇄 기준가 · 나머지는 맞춤 견적</span></div>
     </div>
     <div class="grid" id="grid">
-      <article class="card" data-id="card-basic" data-cat="card" data-hay="일반 명함 카드 4+1 500장 100장 소량 단면 양면 코팅 유광 무광 비코팅 도련 2mm 90x50 86x52 귀도리 박 형압 송진엠보" tabindex="0" role="button" aria-label="일반 명함 (코팅 유·무) · 4+1 상세 보기" data-cafe24-ready="product-link" data-product-code="card-basic">
+      <article class="card" data-id="card-basic" data-cat="card" data-sub="basic" data-hay="일반 명함 카드 4+1 500장 100장 소량 단면 양면 코팅 유광 무광 비코팅 도련 2mm 90x50 86x52 귀도리 박 형압 송진엠보" tabindex="0" role="button" aria-label="일반 명함 (코팅 유·무) · 4+1 상세 보기" data-cafe24-ready="product-link" data-product-code="card-basic">
         <div class="card-img"><img src="shop-assets/p-card-basic.jpg" alt="일반 명함 예시 — 스튜디오에 가지런히 쌓아 둔 로뎀인쇄디자인 명함" width="800" height="600" loading="eager" decoding="async"><span class="badge">명함</span><span class="tag tag-y">확정 단가</span></div>
         <div class="card-body">
           <h3>일반 명함 (코팅 유·무) · 4+1</h3>
@@ -600,7 +729,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="card-premium" data-cat="card" data-hay="고급지 고급 수입지 명함 카드 4+1 16종 200장 100장 단면 양면 도련 2mm 90x50 86x52 반누보 코튼 귀도리 박 형압 송진엠보" tabindex="0" role="button" aria-label="고급지 명함 · 4+1 상세 보기" data-cafe24-ready="product-link" data-product-code="card-premium">
+      <article class="card" data-id="card-premium" data-cat="card" data-sub="premium" data-hay="고급지 고급 수입지 명함 카드 4+1 16종 200장 100장 단면 양면 도련 2mm 90x50 86x52 반누보 코튼 귀도리 박 형압 송진엠보" tabindex="0" role="button" aria-label="고급지 명함 · 4+1 상세 보기" data-cafe24-ready="product-link" data-product-code="card-premium">
         <div class="card-img"><img src="shop-assets/p-card-premium.jpg" alt="고급지 명함 예시 — 질감이 살아 있는 수입지 고급 명함" width="800" height="600" loading="eager" decoding="async"><span class="badge">명함</span><span class="tag tag-y">확정 단가</span></div>
         <div class="card-body">
           <h3>고급지 명함 · 4+1</h3>
@@ -609,7 +738,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="card-extra" data-cat="card" data-hay="엑스트라 명함 카드 4+1 7종 200장 100장 단면 양면 도련 2mm 90x50 86x52 매트 블랙 금박 귀도리 박 형압 송진엠보" tabindex="0" role="button" aria-label="엑스트라 명함 · 4+1 상세 보기" data-cafe24-ready="product-link" data-product-code="card-extra">
+      <article class="card" data-id="card-extra" data-cat="card" data-sub="premium" data-hay="엑스트라 명함 카드 4+1 7종 200장 100장 단면 양면 도련 2mm 90x50 86x52 매트 블랙 금박 귀도리 박 형압 송진엠보" tabindex="0" role="button" aria-label="엑스트라 명함 · 4+1 상세 보기" data-cafe24-ready="product-link" data-product-code="card-extra">
         <div class="card-img"><img src="shop-assets/p-card-foil.jpg" alt="엑스트라 명함 예시 — 매트 블랙 고급지에 샴페인 골드 박을 입힌 명함" width="800" height="600" loading="eager" decoding="async"><span class="badge">명함</span><span class="tag tag-y">확정 단가</span></div>
         <div class="card-body">
           <h3>엑스트라 명함 · 4+1</h3>
@@ -618,7 +747,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="card-quick" data-cat="card" data-hay="즉석 소량 명함 카드 급한 도련 2mm 90x50 86x52" tabindex="0" role="button" aria-label="즉석·소량 명함 상세 보기" data-cafe24-ready="product-link" data-product-code="card-quick">
+      <article class="card" data-id="card-quick" data-cat="card" data-sub="basic" data-hay="즉석 소량 명함 카드 급한 도련 2mm 90x50 86x52" tabindex="0" role="button" aria-label="즉석·소량 명함 상세 보기" data-cafe24-ready="product-link" data-product-code="card-quick">
         <div class="card-img"><img src="shop-assets/p-card-quick.jpg" alt="즉석·소량 명함 예시 — 깔끔한 기업·전문직 명함 6장" width="800" height="600" loading="eager" decoding="async"><span class="badge">명함</span></div>
         <div class="card-body">
           <h3>즉석·소량 명함</h3>
@@ -627,7 +756,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="sticker-sheet" data-cat="sticker" data-hay="스티커 sticker 사각 원형 아트지 유포 방수 라벨 1000장 1,000장" tabindex="0" role="button" aria-label="사각·원형 스티커 상세 보기" data-cafe24-ready="product-link" data-product-code="sticker-sheet">
+      <article class="card" data-id="sticker-sheet" data-cat="sticker" data-sub="" data-hay="스티커 sticker 사각 원형 아트지 유포 방수 라벨 1000장 1,000장" tabindex="0" role="button" aria-label="사각·원형 스티커 상세 보기" data-cafe24-ready="product-link" data-product-code="sticker-sheet">
         <div class="card-img"><img src="shop-assets/p-sticker-sheet.jpg" alt="사각·원형 스티커 예시 — 시트형 스티커와 원형 스티커" width="800" height="600" loading="eager" decoding="async"><span class="badge">스티커</span></div>
         <div class="card-body">
           <h3>사각·원형 스티커</h3>
@@ -636,7 +765,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="sticker-diecut" data-cat="sticker" data-hay="도무송 투명 스티커 sticker 모양 재단 pet 반투명 라벨 1000장" tabindex="0" role="button" aria-label="도무송·투명 스티커 상세 보기" data-cafe24-ready="product-link" data-product-code="sticker-diecut">
+      <article class="card" data-id="sticker-diecut" data-cat="sticker" data-sub="" data-hay="도무송 투명 스티커 sticker 모양 재단 pet 반투명 라벨 1000장" tabindex="0" role="button" aria-label="도무송·투명 스티커 상세 보기" data-cafe24-ready="product-link" data-product-code="sticker-diecut">
         <div class="card-img"><img src="shop-assets/p-sticker-diecut.jpg" alt="도무송 스티커 예시 — 모양대로 오려낸 둥근 스티커" width="800" height="600" loading="eager" decoding="async"><span class="badge">스티커</span></div>
         <div class="card-body">
           <h3>도무송·투명 스티커</h3>
@@ -645,34 +774,34 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="flyer-single" data-cat="flyer" data-hay="전단 flyer a4 합판전단 아트100g 단면 4000장 4,000장 110000 110,000원 시안 포함 도련 3mm 120g 150g" tabindex="0" role="button" aria-label="A4 합판전단 · 아트100g 단면 상세 보기" data-cafe24-ready="product-link" data-product-code="flyer-single">
-        <div class="card-img"><img src="shop-assets/p-flyer-single.jpg" alt="A4 합판전단 아트지 100g 단면 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">전단</span><span class="tag tag-y">확정 단가</span></div>
+      <article class="card" data-id="flyer-single" data-cat="flyer" data-sub="" data-hay="전단 flyer 합판전단 독판 아트지 100g a4 b5 16절 a3 b4 8절 단면 양면 4000장 8000장 2000장 12000장 도련 3mm 미싱 접지 2등분 재단" tabindex="0" role="button" aria-label="합판전단 · 아트지 100g 상세 보기" data-cafe24-ready="product-link" data-product-code="flyer-single">
+        <div class="card-img"><img src="shop-assets/p-flyer-single.jpg" alt="합판전단 아트지 100g 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">전단</span><span class="tag tag-y">확정 단가</span></div>
         <div class="card-body">
-          <h3>A4 합판전단 · 아트100g 단면</h3>
-          <p class="spec">A4 210×297 · 아트지 100g · 단면 · 도련 3mm · 4,000장</p>
-          <div class="price"><b>110,000원</b><small>4,000장 · 시안(디자인) 포함</small></div>
+          <h3>합판전단 · 아트지 100g</h3>
+          <p class="spec">A4·B5·A3·B4 · 아트지 100g · 단면/양면 · 도련 3mm · 규격별 확정 단가</p>
+          <div class="price"><b>110,000원~</b><small>A4 4,000장 단면 · 시안 포함</small></div>
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="flyer-double" data-cat="flyer" data-hay="전단 flyer a4 합판전단 양면 4000장 4,000장 8000 12000 아트지 100g 120g 150g 도련" tabindex="0" role="button" aria-label="A4 합판전단 · 양면 (4,000장~) 상세 보기" data-cafe24-ready="product-link" data-product-code="flyer-double">
-        <div class="card-img"><img src="shop-assets/p-flyer-bulk.jpg" alt="A4 합판전단 4,000장 묶음 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">전단</span></div>
+      <article class="card" data-id="flyer-double" data-cat="flyer" data-sub="" data-hay="전단 flyer 독판전단 독판 맞춤 전단 아트지 100g 120g 150g 200g a4 b5 16절 a3 b4 8절 단면 양면 4000장 8000장 2000장 미싱 접지 2등분 재단" tabindex="0" role="button" aria-label="독판 전단지 · 맞춤 사양 상세 보기" data-cafe24-ready="product-link" data-product-code="flyer-double">
+        <div class="card-img"><img src="shop-assets/p-flyer-bulk.jpg" alt="독판 전단지 맞춤 사양 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">전단</span></div>
         <div class="card-body">
-          <h3>A4 합판전단 · 양면 (4,000장~)</h3>
-          <p class="spec">A4 210×297 · 아트지 100g · 양면 · 도련 3mm · 4,000장~</p>
+          <h3>독판 전단지 · 맞춤 사양</h3>
+          <p class="spec">A4·B5·A3·B4 · 내 작업만 단독 인쇄 · 원하는 용지·색감·수량 맞춤</p>
           <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="flyer-small" data-cat="flyer" data-hay="소량 전단 포스터 10장부터 a4 a3 단면 양면" tabindex="0" role="button" aria-label="소량 전단·포스터 (10장부터) 상세 보기" data-cafe24-ready="product-link" data-product-code="flyer-small">
+      <article class="card" data-id="flyer-small" data-cat="flyer" data-sub="" data-hay="소량 전단 포스터 10장부터 a4 b5 a3 b4 16절 8절 단면 양면 독판" tabindex="0" role="button" aria-label="소량 전단·포스터 (10장부터) 상세 보기" data-cafe24-ready="product-link" data-product-code="flyer-small">
         <div class="card-img"><img src="shop-assets/p-flyer-small.jpg" alt="한 장씩 세워 둔 소량 전단·포스터 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">전단</span><span class="tag tag-c">10장부터</span></div>
         <div class="card-body">
           <h3>소량 전단·포스터 (10장부터)</h3>
-          <p class="spec">A4 / A3 · 10장부터 · 기본 디자인·출력 포함</p>
+          <p class="spec">A4·B5·A3·B4 · 10장부터 · 기본 디자인·출력 포함</p>
           <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="leaflet" data-cat="flyer" data-hay="리플렛 리플릿 2단 3단 접지 팜플렛 leaflet 브로슈어 a4 펼침" tabindex="0" role="button" aria-label="2단·3단 리플렛 상세 보기" data-cafe24-ready="product-link" data-product-code="leaflet">
+      <article class="card" data-id="leaflet" data-cat="flyer" data-sub="" data-hay="리플렛 리플릿 2단 3단 접지 팜플렛 leaflet 브로슈어 a4 펼침" tabindex="0" role="button" aria-label="2단·3단 리플렛 상세 보기" data-cafe24-ready="product-link" data-product-code="leaflet">
         <div class="card-img"><img src="shop-assets/p-leaflet.jpg" alt="3단으로 접어 세운 리플렛 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">전단</span></div>
         <div class="card-body">
           <h3>2단·3단 리플렛</h3>
@@ -681,7 +810,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="envelope-set" data-cat="envelope" data-hay="봉투 envelope 소봉투 대봉투 로고 인쇄 무지" tabindex="0" role="button" aria-label="소봉투·대봉투 상세 보기" data-cafe24-ready="product-link" data-product-code="envelope-set">
+      <article class="card" data-id="envelope-set" data-cat="envelope" data-sub="" data-hay="봉투 envelope 소봉투 대봉투 로고 인쇄 무지" tabindex="0" role="button" aria-label="소봉투·대봉투 상세 보기" data-cafe24-ready="product-link" data-product-code="envelope-set">
         <div class="card-img"><img src="shop-assets/p-envelope-set.jpg" alt="딥틸과 크림색 소봉투·대봉투 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">봉투</span></div>
         <div class="card-body">
           <h3>소봉투·대봉투</h3>
@@ -690,7 +819,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="envelope-window" data-cat="envelope" data-hay="봉투 창봉투 주소창 우편 발송 안내문 청구서" tabindex="0" role="button" aria-label="창봉투 상세 보기" data-cafe24-ready="product-link" data-product-code="envelope-window">
+      <article class="card" data-id="envelope-window" data-cat="envelope" data-sub="" data-hay="봉투 창봉투 주소창 우편 발송 안내문 청구서" tabindex="0" role="button" aria-label="창봉투 상세 보기" data-cafe24-ready="product-link" data-product-code="envelope-window">
         <div class="card-img"><img src="shop-assets/p-envelope-window.jpg" alt="주소창이 있는 흰색 창봉투 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">봉투</span></div>
         <div class="card-body">
           <h3>창봉투</h3>
@@ -699,7 +828,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="banner" data-cat="banner" data-hay="현수막 실사 현수막 banner 아일렛 큐방 미싱 개업 행사" tabindex="0" role="button" aria-label="실사 현수막 상세 보기" data-cafe24-ready="product-link" data-product-code="banner">
+      <article class="card" data-id="banner" data-cat="banner" data-sub="" data-hay="현수막 실사 현수막 banner 아일렛 큐방 미싱 개업 행사" tabindex="0" role="button" aria-label="실사 현수막 상세 보기" data-cafe24-ready="product-link" data-product-code="banner">
         <div class="card-img"><img src="shop-assets/p-banner.jpg" alt="전시 공간에 걸린 실사 현수막과 배너 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">현수막·배너</span></div>
         <div class="card-body">
           <h3>실사 현수막</h3>
@@ -708,7 +837,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="xbanner" data-cat="banner" data-hay="x배너 엑스배너 60x180 60 180 거치대 롤업 배너 banner" tabindex="0" role="button" aria-label="X배너 (60×180cm) 상세 보기" data-cafe24-ready="product-link" data-product-code="xbanner">
+      <article class="card" data-id="xbanner" data-cat="banner" data-sub="" data-hay="x배너 엑스배너 60x180 60 180 거치대 롤업 배너 banner" tabindex="0" role="button" aria-label="X배너 (60×180cm) 상세 보기" data-cafe24-ready="product-link" data-product-code="xbanner">
         <div class="card-img"><img src="shop-assets/p-xbanner.jpg" alt="거치대에 세운 X배너와 롤업 배너 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">현수막·배너</span><span class="tag tag-w">60×180cm</span></div>
         <div class="card-body">
           <h3>X배너 (60×180cm)</h3>
@@ -717,7 +846,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="poster" data-cat="large" data-hay="실사출력 대형 포스터 시트지 점착 현수막 출력" tabindex="0" role="button" aria-label="대형 실사출력 · 포스터·시트지 상세 보기" data-cafe24-ready="product-link" data-product-code="poster">
+      <article class="card" data-id="poster" data-cat="large" data-sub="" data-hay="실사출력 대형 포스터 시트지 점착 현수막 출력" tabindex="0" role="button" aria-label="대형 실사출력 · 포스터·시트지 상세 보기" data-cafe24-ready="product-link" data-product-code="poster">
         <div class="card-img"><img src="shop-assets/p-poster.jpg" alt="벽면에 크게 출력한 실사출력 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">실사출력</span></div>
         <div class="card-body">
           <h3>대형 실사출력 · 포스터·시트지</h3>
@@ -726,7 +855,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
           <span class="more">옵션 고르기 →</span>
         </div>
       </article>
-      <article class="card" data-id="foamboard" data-cat="large" data-hay="폼보드 포맥스 판넬 실사출력 거치 벽면" tabindex="0" role="button" aria-label="폼보드·포맥스 상세 보기" data-cafe24-ready="product-link" data-product-code="foamboard">
+      <article class="card" data-id="foamboard" data-cat="large" data-sub="" data-hay="폼보드 포맥스 판넬 실사출력 거치 벽면" tabindex="0" role="button" aria-label="폼보드·포맥스 상세 보기" data-cafe24-ready="product-link" data-product-code="foamboard">
         <div class="card-img"><img src="shop-assets/p-foamboard.svg" alt="폼보드 5mm를 쌓아 놓은 모습과 딥틸 인쇄면 일러스트" width="800" height="600" loading="eager" decoding="async"><span class="badge">실사출력</span></div>
         <div class="card-body">
           <h3>폼보드·포맥스</h3>
@@ -887,6 +1016,10 @@ body.drawer-open .float,body.modal-open .float{display:none}
         <p class="m-desc" id="mDesc"></p>
         <div class="m-deal" id="mDeal"></div>
         <div class="m-opts" id="mOpts"></div>
+        <div class="m-filebox">
+          <div class="m-filebox-l"><b>파일 접수 전 교정 확인</b><span>도련·재단선·안전여백·해상도(dpi)를 내 기기에서만 미리보기</span></div>
+          <button type="button" class="btn-proof" id="mProofBtn">내 파일 교정 미리보기</button>
+        </div>
         <div class="m-pricebox">
           <div class="mp-row">
             <div class="mp-l">
@@ -901,6 +1034,11 @@ body.drawer-open .float,body.modal-open .float{display:none}
             <a class="btn outline" href="tel:0328760405">전화 상담</a>
           </div>
         </div>
+        <div class="m-compare" id="mCompare" hidden></div>
+        <details class="m-care" id="mCare">
+          <summary>인쇄 파일 접수 주의사항 5가지 <em>펼쳐보기 ▾</em></summary>
+          <ol class="care-list plain" id="mCareList"></ol>
+        </details>
       </div>
       <div class="m-specwrap">
         <dl class="m-specs" id="mSpecs"></dl>
@@ -929,6 +1067,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
       </div>
       <p class="d-msg" id="dMsg" role="status" aria-live="polite"></p>
       <p class="d-note">주문 내역을 복사해 카카오톡 채널에 붙여넣어 보내 주시면, 확인 후 견적과 제작 일정을 안내해 드립니다.</p>
+      <button type="button" class="proof-pill d-proof" id="dProof">내 파일 교정 미리보기 — 도련·해상도 확인</button>
     </div>
   </div>
 </aside>
@@ -943,6 +1082,79 @@ body.drawer-open .float,body.modal-open .float{display:none}
   </div>
 </div>
 
+<!-- ===== 내 파일 교정 미리보기 모달 (브라우저 안에서만 처리 · 서버 전송/저장 없음) ===== -->
+<div class="modal proof-modal" id="proofModal" hidden>
+  <div class="modal-back" id="proofBack"></div>
+  <div class="modal-panel proof-panel" role="dialog" aria-modal="true" aria-labelledby="proofTitle">
+    <button class="x" id="proofClose" type="button" aria-label="교정 미리보기 닫기">×</button>
+    <div class="proof-head">
+      <span class="proof-kicker">PROOF CHECK · 파일 접수 전 교정 확인</span>
+      <h3 id="proofTitle">내 파일 교정 미리보기</h3>
+      <p class="proof-sec">파일이 외부 서버에 전송되지 않습니다(내 기기에서만 미리보기)</p>
+    </div>
+    <div class="proof-body">
+      <div class="proof-side">
+        <div class="proof-drop" id="proofDrop">
+          <input type="file" id="proofFile" hidden accept=".jpg,.jpeg,.png,.webp,.pdf,.ai,.cdr,.eps,image/jpeg,image/png,image/webp,application/pdf">
+          <b>파일 선택 · 여기로 끌어다 놓기</b>
+          <span>JPG · PNG · WebP · PDF(1페이지)</span>
+          <button type="button" class="btn proof-pick" id="proofPick">내 파일 고르기</button>
+          <em>AI · CDR · EPS 원본은 <a href="https://pf.kakao.com/_cfikX/chat" target="_blank" rel="noopener">카카오톡으로 파일 보내기</a></em>
+        </div>
+        <p class="proof-file" id="proofFileName"></p>
+        <div class="proof-ctl">
+          <h4>규격(인쇄 크기)</h4>
+          <div class="proof-sizes" id="proofSizes"></div>
+          <div class="proof-custom" id="proofCustom" hidden>
+            <span>가로</span><input id="proofW" type="number" min="1" max="3000" step="1" inputmode="numeric" aria-label="가로 mm"><span>mm × 세로</span><input id="proofH" type="number" min="1" max="3000" step="1" inputmode="numeric" aria-label="세로 mm"><span>mm</span>
+          </div>
+        </div>
+        <div class="proof-ctl">
+          <h4>도련(재단 여유)</h4>
+          <div class="proof-sizes" id="proofBleed"></div>
+        </div>
+        <div class="proof-ctl">
+          <h4>인쇄 가이드선</h4>
+          <div class="proof-toggles">
+            <label><input type="checkbox" id="proofShowBleed" checked> 도련선</label>
+            <label><input type="checkbox" id="proofShowTrim" checked> 재단선</label>
+            <label><input type="checkbox" id="proofShowSafe" checked> 안전여백(3mm)</label>
+          </div>
+          <div class="proof-legend"><i class="lg-b"></i>도련선 <i class="lg-r"></i>재단선 <i class="lg-g"></i>안전여백</div>
+        </div>
+        <div class="proof-ctl">
+          <h4>확대 / 축소</h4>
+          <div class="proof-zoom">
+            <button type="button" id="proofZoomOut" aria-label="축소">−</button>
+            <b id="proofZoomVal">100%</b>
+            <button type="button" id="proofZoomIn" aria-label="확대">+</button>
+            <button type="button" class="pz-fit" id="proofZoomFit">맞춤</button>
+          </div>
+        </div>
+      </div>
+      <div class="proof-main">
+        <div class="proof-result idle" id="proofResult"></div>
+        <div class="proof-stage" id="proofStage">
+          <canvas id="proofCanvas" hidden></canvas>
+          <div class="proof-note" id="proofNote"></div>
+        </div>
+        <label class="proof-confirm" for="proofConfirm" id="proofConfirmWrap"><input type="checkbox" id="proofConfirm"> 교정 내용 확인 완료 <span>(도련·재단선·해상도 확인)</span></label>
+        <p class="proof-done" id="proofDone" hidden>교정 내용 확인 완료 — 이 화면은 내 기기에서만 표시되고 저장되지 않습니다. 파일은 카카오톡으로 보내 주시면 접수해 드립니다.</p>
+      </div>
+    </div>
+    <div class="proof-bottom">
+      <div class="proof-care">
+        <h4>인쇄 파일 접수 주의사항 5가지</h4>
+        <ol class="care-list plain" id="pCareList"></ol>
+      </div>
+      <div class="proof-foot">
+        <span class="proof-foot-note">이 미리보기는 인쇄 기준을 확인하기 위한 참고 화면이며, 최종 인쇄는 교정 시안 확인 후 진행됩니다.</span>
+        <a class="btn kakao proof-kk" href="https://pf.kakao.com/_cfikX/chat" target="_blank" rel="noopener">카카오톡으로 파일 보내기</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -951,7 +1163,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
    - 상품 데이터는 빌드 스크립트가 심은 PRODUCTS 하나를 사용 (카드·모달 공통)
    - 가격 규칙: pricing.type = 'table' | 'fixed' | null(맞춤 견적)
    ===================================================================== */
-const PRODUCTS = [{"id": "card-basic", "cat": "card", "catLabel": "명함", "name": "일반 명함 (코팅 유·무) · 4+1", "img": "shop-assets/p-card-basic.jpg", "alt": "일반 명함 예시 — 스튜디오에 가지런히 쌓아 둔 로뎀인쇄디자인 명함", "desc": "가장 많이 찾는 기본 명함입니다. 90×50mm 또는 86×52mm 규격, 도련 2mm로 500장 또는 소량 100장 단위 주문이 가능하고 코팅(유광·무광·비코팅)을 고를 수 있습니다. 4명분 주문 시 1명분 무료(4+1) 행사가 적용되며, 표시 가격은 인쇄 기준가·시안/디자인 별도 협의입니다. 후가공은 필요할 때 선택해 금액에 합산됩니다.", "deals": ["4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["도련 · 인쇄", "도련 2mm · 단면 / 양면 · 코팅 유광·무광·비코팅"], ["수량", "500장 / 소량 100장"], ["가격", "500장 단면 15,000원 · 양면 25,000원 / 100장 단면 13,000원 · 양면 23,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "500", "label": "500장", "def": true}, {"v": "100", "label": "소량 100장", "sub": "100장 단위"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "coat", "label": "코팅", "choices": [{"v": "유광", "label": "유광", "def": true}, {"v": "무광", "label": "무광"}, {"v": "비코팅", "label": "비코팅"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"500|단면": 15000, "500|양면": 25000, "100|단면": 13000, "100|양면": 23000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}]}, {"id": "card-premium", "cat": "card", "catLabel": "명함", "name": "고급지 명함 · 4+1", "img": "shop-assets/p-card-premium.jpg", "alt": "고급지 명함 예시 — 질감이 살아 있는 수입지 고급 명함", "desc": "질감과 두께가 살아 있는 고급 수입지 명함입니다. 16종 고급지 가운데 로고와 업종에 어울리는 용지를 골라 시안부터 인쇄까지 진행합니다. 200장 단위(기본)와 100장 단위로 주문할 수 있고, 4명분 주문 시 1명분 무료(4+1) 행사가 적용됩니다. 표시 가격은 인쇄 기준가이며 시안·디자인 비용은 별도 협의입니다.", "deals": ["고급지 16종 중 선택", "4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["용지 · 도련", "고급지 16종 등 · 도련 2mm"], ["수량 · 인쇄", "200장(기본) / 100장 · 단면 / 양면"], ["가격", "200장 단면 20,000원 · 양면 30,000원 / 100장 단면 18,000원 · 양면 28,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "200", "label": "200장", "sub": "기본", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"200|단면": 20000, "200|양면": 30000, "100|단면": 18000, "100|양면": 28000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}]}, {"id": "card-extra", "cat": "card", "catLabel": "명함", "name": "엑스트라 명함 · 4+1", "img": "shop-assets/p-card-foil.jpg", "alt": "엑스트라 명함 예시 — 매트 블랙 고급지에 샴페인 골드 박을 입힌 명함", "desc": "고급지보다 한 단계 더 두껍고 특별한 엑스트라 명함입니다. 7종의 엑스트라 용지 가운데 골라 고급스러운 질감을 살리고, 금박·형압 같은 후가공을 더하면 인상이 확 달라집니다. 200장 단위(기본)와 100장 단위로 주문할 수 있으며 4명분 주문 시 1명분 무료(4+1) 행사가 적용됩니다. 표시 가격은 인쇄 기준가이며 시안·디자인 비용은 별도 협의입니다.", "deals": ["엑스트라 7종 중 선택", "4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["용지 · 도련", "엑스트라 7종 등 · 도련 2mm"], ["수량 · 인쇄", "200장(기본) / 100장 · 단면 / 양면"], ["가격", "200장 단면 40,000원 · 양면 50,000원 / 100장 단면 38,000원 · 양면 48,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "200", "label": "200장", "sub": "기본", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"200|단면": 40000, "200|양면": 50000, "100|단면": 38000, "100|양면": 48000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}]}, {"id": "card-quick", "cat": "card", "catLabel": "명함", "name": "즉석·소량 명함", "img": "shop-assets/p-card-quick.jpg", "alt": "즉석·소량 명함 예시 — 깔끔한 기업·전문직 명함 6장", "desc": "명함이 갑자기 필요할 때, 적은 수량만 필요할 때 상담해 드립니다. 작업량과 용지·후가공에 따라 일정이 달라지므로 전화나 카톡으로 먼저 확인해 주세요. 로고와 연락처만 주시면 시안을 잡아 드립니다.", "deals": ["도련 2mm", "급한 일정은 전화·카톡으로 먼저 확인", "비규격 사이즈는 별도 문의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["도련 · 인쇄", "도련 2mm · 단면 / 양면 · 일정은 작업량에 따라 상담"], ["수량", "소량 · 상담 후 결정"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "small", "label": "소량(상담)", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}]}, {"id": "sticker-sheet", "cat": "sticker", "catLabel": "스티커", "name": "사각·원형 스티커", "img": "shop-assets/p-sticker-sheet.jpg", "alt": "사각·원형 스티커 예시 — 시트형 스티커와 원형 스티커", "desc": "포장·라벨·홍보용으로 가장 많이 쓰이는 스티커입니다. 사각 또는 원형 모양을 고르고, 용지(아트지·유포)와 수량을 정해 주세요. 스티커는 보통 1,000장 단위로 제작합니다.", "deals": ["보통 1,000장 단위 제작"], "specs": [["모양", "사각 / 원형"], ["재질", "아트지 / 유포(방수)"], ["수량", "보통 1,000장 단위"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "shape", "label": "모양", "choices": [{"v": "사각", "label": "사각", "def": true}, {"v": "원형", "label": "원형"}]}, {"k": "material", "label": "재질", "choices": [{"v": "아트지", "label": "아트지", "def": true}, {"v": "유포", "label": "유포(방수)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1000", "label": "1,000장", "def": true}, {"v": "2000", "label": "2,000장"}, {"v": "3000", "label": "3,000장"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}, {"id": "sticker-diecut", "cat": "sticker", "catLabel": "스티커", "name": "도무송·투명 스티커", "img": "shop-assets/p-sticker-diecut.jpg", "alt": "도무송 스티커 예시 — 모양대로 오려낸 둥근 스티커", "desc": "로고나 캐릭터 모양 그대로 오려내는 도무송(모양 재단) 스티커와, 배경이 비쳐 보이는 투명 스티커입니다. 용기 라벨·봉투 봉인·포장 마감에 많이 쓰이며 보통 1,000장 단위로 제작합니다.", "deals": ["모양 그대로 오려내는 도무송", "보통 1,000장 단위 제작"], "specs": [["종류", "도무송(모양 재단) / 투명 스티커"], ["수량", "보통 1,000장 단위"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "kind", "label": "종류", "choices": [{"v": "diecut", "label": "도무송(모양 재단)", "def": true}, {"v": "clear", "label": "투명 스티커"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1000", "label": "1,000장", "def": true}, {"v": "2000", "label": "2,000장"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}, {"id": "flyer-single", "cat": "flyer", "catLabel": "전단", "name": "A4 합판전단 · 아트100g 단면", "img": "shop-assets/p-flyer-single.jpg", "alt": "A4 합판전단 아트지 100g 단면 예시", "desc": "가장 기본이자 가장 많이 쓰는 A4 합판전단입니다. 아트지 100g 단면, 기본 4,000장부터 제작하며 도련 3mm로 재단해 드립니다. 4,000장 기준 110,000원이며 시안(디자인)까지 포함된 가격입니다.", "deals": ["4,000장 · 시안(디자인) 포함 110,000원", "도련 3mm"], "specs": [["규격", "A4 210×297mm"], ["용지", "아트지 100g"], ["인쇄", "단면"], ["도련", "3mm"], ["기본 수량", "4,000장"], ["가격", "4,000장 110,000원 (시안 포함)"]], "options": [{"k": "qty", "label": "수량", "choices": [{"v": "4000", "label": "4,000장", "sub": "110,000원 · 시안 포함", "def": true}, {"v": "over", "label": "4,000장 초과", "sub": "맞춤 견적"}]}, {"k": "paper", "label": "용지", "choices": [{"v": "100g", "label": "아트지 100g", "sub": "기본", "def": true}, {"v": "120g", "label": "아트지 120g"}, {"v": "150g", "label": "아트지 150g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "시안(디자인) 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "fixed", "amount": 110000, "requires": {"qty": "4000", "paper": "100g", "design": "include"}, "note": "4,000장 · 시안(디자인) 포함"}, "addons": []}, {"id": "flyer-double", "cat": "flyer", "catLabel": "전단", "name": "A4 합판전단 · 양면 (4,000장~)", "img": "shop-assets/p-flyer-bulk.jpg", "alt": "A4 합판전단 4,000장 묶음 예시", "desc": "앞뒤로 내용을 담을 수 있는 A4 합판전단 양면입니다. 아트지 100g 기준 4,000장부터 제작하며, 120g·150g 등 두께를 바꾸실 수 있습니다. 도련 3mm로 재단해 드리고 수량·용지에 따라 맞춤 견적으로 안내합니다.", "deals": ["4,000장부터", "도련 3mm"], "specs": [["규격", "A4 210×297mm"], ["용지", "아트지 100g / 120g / 150g"], ["인쇄", "양면"], ["도련", "3mm"], ["기본 수량", "4,000장~"], ["가격", "맞춤 견적"]], "options": [{"k": "qty", "label": "수량", "choices": [{"v": "4000", "label": "4,000장", "def": true}, {"v": "8000", "label": "8,000장"}, {"v": "12000", "label": "12,000장"}]}, {"k": "paper", "label": "용지", "choices": [{"v": "100g", "label": "아트지 100g", "def": true}, {"v": "120g", "label": "아트지 120g"}, {"v": "150g", "label": "아트지 150g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}, {"id": "flyer-small", "cat": "flyer", "catLabel": "전단", "name": "소량 전단·포스터 (10장부터)", "img": "shop-assets/p-flyer-small.jpg", "alt": "한 장씩 세워 둔 소량 전단·포스터 예시", "desc": "전단이나 포스터가 10장만 필요한 일이 있습니다. 소량 전단·포스터는 10장부터 가능하며, 기본 디자인과 출력을 포함해 맞춤 견적으로 안내해 드립니다. A4·A3 규격과 단면·양면을 골라 주세요.", "deals": ["10장부터 가능", "기본 디자인·출력 포함 · 맞춤 견적"], "specs": [["규격", "A4 / A3"], ["수량", "10장부터"], ["인쇄", "단면 / 양면"], ["디자인", "기본 디자인·출력 포함"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격", "choices": [{"v": "A4", "label": "A4", "def": true}, {"v": "A3", "label": "A3"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "10", "label": "10장", "def": true}, {"v": "20", "label": "20장"}, {"v": "50", "label": "50장"}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "basic", "label": "기본 디자인 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}, {"id": "leaflet", "cat": "flyer", "catLabel": "전단", "name": "2단·3단 리플렛", "img": "shop-assets/p-leaflet.jpg", "alt": "3단으로 접어 세운 리플렛 예시", "desc": "접어서 한 손에 쏙 드는 홍보물입니다. A4 펼침 기준 2단 또는 3단 접지로 제작하며, 용지와 접지 방식에 따라 견적이 달라집니다. 접었을 때의 앞면·뒷면 구도까지 함께 잡아 드립니다.", "deals": ["2단·3단 접지", "접지·용지에 따라 맞춤 견적"], "specs": [["형태", "2단 접지 / 3단 접지"], ["규격", "A4 펼침"], ["용지", "아트지 120g / 150g"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "fold", "label": "접지", "choices": [{"v": "3단", "label": "3단 접지", "def": true}, {"v": "2단", "label": "2단 접지"}]}, {"k": "paper", "label": "용지", "choices": [{"v": "120g", "label": "아트지 120g", "def": true}, {"v": "150g", "label": "아트지 150g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}, {"id": "envelope-set", "cat": "envelope", "catLabel": "봉투", "name": "소봉투·대봉투", "img": "shop-assets/p-envelope-set.jpg", "alt": "딥틸과 크림색 소봉투·대봉투 예시", "desc": "명함·전단을 담아 보내는 봉투입니다. 소봉투와 대봉투 가운데 고르고, 로고·문구 인쇄 여부를 정해 주세요. 인쇄 여부와 수량에 따라 맞춤 견적으로 안내합니다.", "deals": ["로고·문구 인쇄 또는 무지 선택"], "specs": [["종류", "소봉투 / 대봉투"], ["인쇄", "로고·문구 인쇄 / 무지(인쇄 없음)"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "type", "label": "종류", "choices": [{"v": "소봉투", "label": "소봉투", "def": true}, {"v": "대봉투", "label": "대봉투"}]}, {"k": "print", "label": "인쇄", "choices": [{"v": "print", "label": "로고·문구 인쇄", "def": true}, {"v": "plain", "label": "무지(인쇄 없음)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "100", "label": "100매", "def": true}, {"v": "300", "label": "300매"}, {"v": "500", "label": "500매"}, {"v": "1000", "label": "1,000매"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}, {"id": "envelope-window", "cat": "envelope", "catLabel": "봉투", "name": "창봉투", "img": "shop-assets/p-envelope-window.jpg", "alt": "주소창이 있는 흰색 창봉투 예시", "desc": "받는 분의 주소가 창으로 보이는 창봉투입니다. 안내문·청구서·우편 발송에 많이 쓰이며, 로고와 문구를 인쇄해 보낼 수 있습니다.", "deals": ["주소창 타입", "로고·문구 인쇄 또는 무지 선택"], "specs": [["종류", "창봉투(주소창)"], ["인쇄", "로고·문구 인쇄 / 무지(인쇄 없음)"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "print", "label": "인쇄", "choices": [{"v": "print", "label": "로고·문구 인쇄", "def": true}, {"v": "plain", "label": "무지(인쇄 없음)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "100", "label": "100매", "def": true}, {"v": "300", "label": "300매"}, {"v": "500", "label": "500매"}, {"v": "1000", "label": "1,000매"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}, {"id": "banner", "cat": "banner", "catLabel": "현수막·배너", "name": "실사 현수막", "img": "shop-assets/p-banner.jpg", "alt": "전시 공간에 걸린 실사 현수막과 배너 예시", "desc": "개업·행사·안내용 실사 현수막입니다. 거는 방식에 따라 아일렛·큐방·미싱 마감을 고를 수 있습니다. 크기와 문구를 알려 주시면 시안까지 함께 맞춰 드립니다.", "deals": ["아일렛 · 큐방 · 미싱 마감", "크기·문구 상담 후 맞춤 견적"], "specs": [["마감", "아일렛 / 큐방 / 미싱"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "finish", "label": "마감", "choices": [{"v": "아일렛", "label": "아일렛", "def": true}, {"v": "큐방", "label": "큐방"}, {"v": "미싱", "label": "미싱"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1", "label": "1장", "def": true}, {"v": "2", "label": "2장"}, {"v": "3", "label": "3장 이상"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}, {"id": "xbanner", "cat": "banner", "catLabel": "현수막·배너", "name": "X배너 (60×180cm)", "img": "shop-assets/p-xbanner.jpg", "alt": "거치대에 세운 X배너와 롤업 배너 예시", "desc": "매장 앞과 행사장에서 자주 쓰는 60×180cm X배너입니다. 거치대 포함 여부를 고르고, 매장 구조에 맞는 문구·디자인을 함께 잡아 드립니다.", "deals": ["60×180cm", "거치대 포함 여부 선택"], "specs": [["규격", "60×180cm"], ["구성", "거치대 포함 / 배너만"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "stand", "label": "거치대", "choices": [{"v": "with", "label": "거치대 포함", "def": true}, {"v": "only", "label": "거치대 없이(배너만)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1", "label": "1개", "def": true}, {"v": "2", "label": "2개"}, {"v": "3", "label": "3개 이상"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}, {"id": "poster", "cat": "large", "catLabel": "실사출력", "name": "대형 실사출력 · 포스터·시트지", "img": "shop-assets/p-poster.jpg", "alt": "벽면에 크게 출력한 실사출력 예시", "desc": "벽면·유리창·행사장에 붙이는 대형 출력물입니다. 포스터 용지와 점착 시트지 가운데 고르고, 원하는 크기로 재단해 드립니다. 크기와 소재에 따라 견적이 달라집니다.", "deals": ["크기·소재 상담 후 맞춤 견적"], "specs": [["소재", "포스터 용지 / 시트지(점착)"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "material", "label": "소재", "choices": [{"v": "paper", "label": "포스터 용지", "def": true}, {"v": "sheet", "label": "시트지(점착)"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}, {"id": "foamboard", "cat": "large", "catLabel": "실사출력", "name": "폼보드·포맥스", "img": "shop-assets/p-foamboard.svg", "alt": "폼보드 5mm를 쌓아 놓은 모습과 딥틸 인쇄면 일러스트", "desc": "가볍고 단단한 판에 출력물을 붙여 세우거나 벽에 거는 실사 제작입니다. 폼보드와 포맥스 가운데 용도에 맞게 골라 드리고, 크기·재단·거치 방법을 함께 상담해 드립니다.", "deals": ["폼보드 · 포맥스", "크기·거치 상담 후 맞춤 견적"], "specs": [["소재", "폼보드 / 포맥스"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "material", "label": "소재", "choices": [{"v": "foam", "label": "폼보드", "def": true}, {"v": "pvc", "label": "포맥스"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": []}];
+const PRODUCTS = [{"id": "card-basic", "cat": "card", "catLabel": "명함", "name": "일반 명함 (코팅 유·무) · 4+1", "img": "shop-assets/p-card-basic.jpg", "alt": "일반 명함 예시 — 스튜디오에 가지런히 쌓아 둔 로뎀인쇄디자인 명함", "desc": "가장 많이 찾는 기본 명함입니다. 90×50mm 또는 86×52mm 규격, 도련 2mm로 500장 또는 소량 100장 단위 주문이 가능하고 코팅(유광·무광·비코팅)을 고를 수 있습니다. 4명분 주문 시 1명분 무료(4+1) 행사가 적용되며, 표시 가격은 인쇄 기준가·시안/디자인 별도 협의입니다. 후가공은 필요할 때 선택해 금액에 합산됩니다.", "deals": ["4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["도련 · 인쇄", "도련 2mm · 단면 / 양면 · 코팅 유광·무광·비코팅"], ["수량", "500장 / 소량 100장"], ["가격", "500장 단면 15,000원 · 양면 25,000원 / 100장 단면 13,000원 · 양면 23,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "500", "label": "500장", "def": true}, {"v": "100", "label": "소량 100장", "sub": "100장 단위"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "coat", "label": "코팅", "choices": [{"v": "유광", "label": "유광", "def": true}, {"v": "무광", "label": "무광"}, {"v": "비코팅", "label": "비코팅"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"500|단면": 15000, "500|양면": 25000, "100|단면": 13000, "100|양면": 23000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "card-premium", "cat": "card", "catLabel": "명함", "name": "고급지 명함 · 4+1", "img": "shop-assets/p-card-premium.jpg", "alt": "고급지 명함 예시 — 질감이 살아 있는 수입지 고급 명함", "desc": "질감과 두께가 살아 있는 고급 수입지 명함입니다. 16종 고급지 가운데 로고와 업종에 어울리는 용지를 골라 시안부터 인쇄까지 진행합니다. 200장 단위(기본)와 100장 단위로 주문할 수 있고, 4명분 주문 시 1명분 무료(4+1) 행사가 적용됩니다. 표시 가격은 인쇄 기준가이며 시안·디자인 비용은 별도 협의입니다.", "deals": ["고급지 16종 중 선택", "4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["용지 · 도련", "고급지 16종 등 · 도련 2mm"], ["수량 · 인쇄", "200장(기본) / 100장 · 단면 / 양면"], ["가격", "200장 단면 20,000원 · 양면 30,000원 / 100장 단면 18,000원 · 양면 28,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "200", "label": "200장", "sub": "기본", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"200|단면": 20000, "200|양면": 30000, "100|단면": 18000, "100|양면": 28000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "card-extra", "cat": "card", "catLabel": "명함", "name": "엑스트라 명함 · 4+1", "img": "shop-assets/p-card-foil.jpg", "alt": "엑스트라 명함 예시 — 매트 블랙 고급지에 샴페인 골드 박을 입힌 명함", "desc": "고급지보다 한 단계 더 두껍고 특별한 엑스트라 명함입니다. 7종의 엑스트라 용지 가운데 골라 고급스러운 질감을 살리고, 금박·형압 같은 후가공을 더하면 인상이 확 달라집니다. 200장 단위(기본)와 100장 단위로 주문할 수 있으며 4명분 주문 시 1명분 무료(4+1) 행사가 적용됩니다. 표시 가격은 인쇄 기준가이며 시안·디자인 비용은 별도 협의입니다.", "deals": ["엑스트라 7종 중 선택", "4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["용지 · 도련", "엑스트라 7종 등 · 도련 2mm"], ["수량 · 인쇄", "200장(기본) / 100장 · 단면 / 양면"], ["가격", "200장 단면 40,000원 · 양면 50,000원 / 100장 단면 38,000원 · 양면 48,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "200", "label": "200장", "sub": "기본", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"200|단면": 40000, "200|양면": 50000, "100|단면": 38000, "100|양면": 48000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "card-quick", "cat": "card", "catLabel": "명함", "name": "즉석·소량 명함", "img": "shop-assets/p-card-quick.jpg", "alt": "즉석·소량 명함 예시 — 깔끔한 기업·전문직 명함 6장", "desc": "명함이 갑자기 필요할 때, 적은 수량만 필요할 때 상담해 드립니다. 작업량과 용지·후가공에 따라 일정이 달라지므로 전화나 카톡으로 먼저 확인해 주세요. 로고와 연락처만 주시면 시안을 잡아 드립니다.", "deals": ["도련 2mm", "급한 일정은 전화·카톡으로 먼저 확인", "비규격 사이즈는 별도 문의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["도련 · 인쇄", "도련 2mm · 단면 / 양면 · 일정은 작업량에 따라 상담"], ["수량", "소량 · 상담 후 결정"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "small", "label": "소량(상담)", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "sticker-sheet", "cat": "sticker", "catLabel": "스티커", "name": "사각·원형 스티커", "img": "shop-assets/p-sticker-sheet.jpg", "alt": "사각·원형 스티커 예시 — 시트형 스티커와 원형 스티커", "desc": "포장·라벨·홍보용으로 가장 많이 쓰이는 스티커입니다. 사각 또는 원형 모양을 고르고, 용지(아트지·유포)와 수량을 정해 주세요. 스티커는 보통 1,000장 단위로 제작합니다.", "deals": ["보통 1,000장 단위 제작"], "specs": [["모양", "사각 / 원형"], ["재질", "아트지 / 유포(방수)"], ["수량", "보통 1,000장 단위"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "shape", "label": "모양", "choices": [{"v": "사각", "label": "사각", "def": true}, {"v": "원형", "label": "원형"}]}, {"k": "material", "label": "재질", "choices": [{"v": "아트지", "label": "아트지", "def": true}, {"v": "유포", "label": "유포(방수)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1000", "label": "1,000장", "def": true}, {"v": "2000", "label": "2,000장"}, {"v": "3000", "label": "3,000장"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "sticker-diecut", "cat": "sticker", "catLabel": "스티커", "name": "도무송·투명 스티커", "img": "shop-assets/p-sticker-diecut.jpg", "alt": "도무송 스티커 예시 — 모양대로 오려낸 둥근 스티커", "desc": "로고나 캐릭터 모양 그대로 오려내는 도무송(모양 재단) 스티커와, 배경이 비쳐 보이는 투명 스티커입니다. 용기 라벨·봉투 봉인·포장 마감에 많이 쓰이며 보통 1,000장 단위로 제작합니다.", "deals": ["모양 그대로 오려내는 도무송", "보통 1,000장 단위 제작"], "specs": [["종류", "도무송(모양 재단) / 투명 스티커"], ["수량", "보통 1,000장 단위"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "kind", "label": "종류", "choices": [{"v": "diecut", "label": "도무송(모양 재단)", "def": true}, {"v": "clear", "label": "투명 스티커"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1000", "label": "1,000장", "def": true}, {"v": "2000", "label": "2,000장"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "flyer-single", "cat": "flyer", "catLabel": "전단", "name": "합판전단 · 아트지 100g", "img": "shop-assets/p-flyer-single.jpg", "alt": "합판전단 아트지 100g 예시", "desc": "여러 작업물을 큰 판에 함께 인쇄·재단해 단가를 낮춘 합판전단입니다. 아트지 100g 기준 A4 4,000장 단면 110,000원(시안 포함)부터, 규격별 기본 수량과 단면·양면 확정 단가를 바로 확인할 수 있습니다. 용지가 120g·150g이거나 다른 수량, 독판 인쇄를 선택하시면 맞춤 견적으로 안내해 드립니다. 도련 3mm로 재단해 드립니다.", "deals": ["A4 4,000장 단면 110,000원 (시안 포함)", "도련 3mm", "2등분 재단 무료 · 미싱·접지 +50,000원~"], "specs": [["규격·기본 수량", "A4 210×297mm · 4,000장 / B5 16절 182×257mm · 8,000장 / A3 297×420mm · 2,000장 / B4 8절 257×364mm · 4,000장"], ["가격 (아트지 100g · 시안 포함)", "A4 단면 110,000원 · 양면 130,000원 / B5 단면 130,000원 · 양면 150,000원 / A3 단면 180,000원 · 양면 200,000원 / B4 단면 200,000원 · 양면 220,000원"], ["그 외 사양", "아트지 120g·150g, 다른 수량, 독판 인쇄 → 맞춤 견적"], ["도련", "3mm"], ["후가공(선택)", "2등분 재단 무료(+0원) · 미싱(절취선) +50,000원~ · 접지 +50,000원~"], ["후가공 안내", "접지·미싱 등 특수 후가공은 종류·줄 수(1~4줄 등)·사양에 따라 금액이 달라져 상담 후 안내"]], "options": [{"k": "mode", "label": "판 방식", "choices": [{"v": "합판", "label": "합판 인쇄", "sub": "여러 건 함께 · 저렴", "def": true}, {"v": "독판", "label": "독판 인쇄", "sub": "단독 인쇄 · 맞춤 견적"}]}, {"k": "size", "label": "규격", "choices": [{"v": "A4", "label": "A4 (210×297mm)", "sub": "기본", "def": true}, {"v": "B5", "label": "B5 16절 (182×257mm)"}, {"v": "A3", "label": "A3 (297×420mm)"}, {"v": "B4", "label": "B4 8절 (257×364mm)"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "2000", "label": "2,000장"}, {"v": "4000", "label": "4,000장", "def": true}, {"v": "8000", "label": "8,000장"}, {"v": "12000", "label": "12,000장"}, {"v": "other", "label": "그 외 수량", "sub": "맞춤 견적"}], "hint": "규격을 바꾸면 기본 수량이 자동 설정"}, {"k": "paper", "label": "용지", "choices": [{"v": "100g", "label": "아트지 100g", "sub": "기본", "def": true}, {"v": "120g", "label": "아트지 120g"}, {"v": "150g", "label": "아트지 150g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "시안(디자인) 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["mode", "size", "side", "qty", "paper", "design"], "table": {"합판|A4|단면|4000|100g|include": 110000, "합판|A4|양면|4000|100g|include": 130000, "합판|B5|단면|8000|100g|include": 130000, "합판|B5|양면|8000|100g|include": 150000, "합판|A3|단면|2000|100g|include": 180000, "합판|A3|양면|2000|100g|include": 200000, "합판|B4|단면|4000|100g|include": 200000, "합판|B4|양면|4000|100g|include": 220000}, "note": "아트지 100g · 시안(디자인) 포함 인쇄 기준가"}, "addons": [{"id": "cut2", "label": "2등분 재단", "price": 0}, {"id": "perf", "label": "미싱(절취선)", "price": 50000, "approx": true}, {"id": "fold", "label": "접지", "price": 50000, "approx": true}], "bulk": true, "autoQty": {"A4": "4000", "B5": "8000", "A3": "2000", "B4": "4000"}, "addonNote": "※ 접지·미싱 등 특수 후가공은 종류·줄 수(1~4줄 등)·사양에 따라 금액이 달라져 상담 후 안내해 드립니다.", "noteKeys": ["size", "side", "qty"]}, {"id": "flyer-double", "cat": "flyer", "catLabel": "전단", "name": "독판 전단지 · 맞춤 사양", "img": "shop-assets/p-flyer-bulk.jpg", "alt": "독판 전단지 맞춤 사양 예시", "desc": "내 작업물만 단독으로 인쇄하는 독판 전단지입니다. 합판의 정해진 용지·평량에 묶이지 않고 원하는 용지와 색감, 수량으로 맞춰 드립니다. 규격과 인쇄면, 수량을 고르시면 상담 후 맞춤 견적으로 안내해 드립니다. 도련 3mm로 재단해 드립니다.", "deals": ["내 작업만 단독 인쇄", "원하는 용지·색감·맞춤 사양", "단가는 별도 견적"], "specs": [["규격", "A4 210×297mm / B5 16절 182×257mm / A3 297×420mm / B4 8절 257×364mm"], ["용지", "아트지 100g / 120g / 150g / 200g 등 상담"], ["인쇄", "단면 / 양면"], ["도련", "3mm"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격", "choices": [{"v": "A4", "label": "A4 (210×297mm)", "sub": "기본", "def": true}, {"v": "B5", "label": "B5 16절 (182×257mm)"}, {"v": "A3", "label": "A3 (297×420mm)"}, {"v": "B4", "label": "B4 8절 (257×364mm)"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "2000", "label": "2,000장"}, {"v": "4000", "label": "4,000장", "def": true}, {"v": "8000", "label": "8,000장"}, {"v": "12000", "label": "12,000장"}, {"v": "other", "label": "그 외 수량", "sub": "맞춤 견적"}], "hint": "규격을 바꾸면 기본 수량이 자동 설정"}, {"k": "paper", "label": "용지", "choices": [{"v": "100g", "label": "아트지 100g", "def": true}, {"v": "120g", "label": "아트지 120g"}, {"v": "150g", "label": "아트지 150g"}, {"v": "200g", "label": "아트지 200g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [{"id": "cut2", "label": "2등분 재단", "price": 0}, {"id": "perf", "label": "미싱(절취선)", "price": 50000, "approx": true}, {"id": "fold", "label": "접지", "price": 50000, "approx": true}], "bulk": true, "autoQty": {"A4": "4000", "B5": "8000", "A3": "2000", "B4": "4000"}, "addonNote": "※ 접지·미싱 등 특수 후가공은 종류·줄 수(1~4줄 등)·사양에 따라 금액이 달라져 상담 후 안내해 드립니다.", "noteKeys": null}, {"id": "flyer-small", "cat": "flyer", "catLabel": "전단", "name": "소량 전단·포스터 (10장부터)", "img": "shop-assets/p-flyer-small.jpg", "alt": "한 장씩 세워 둔 소량 전단·포스터 예시", "desc": "전단이나 포스터가 10장만 필요한 일이 있습니다. 소량 전단·포스터는 10장부터 가능하며, A4·B5(16절)·A3·B4(8절) 규격 가운데 골라 기본 디자인과 출력을 포함해 맞춤 견적으로 안내해 드립니다. 단면·양면을 고르실 수 있습니다.", "deals": ["10장부터 가능", "기본 디자인·출력 포함 · 맞춤 견적"], "specs": [["규격", "A4 210×297mm / B5 16절 182×257mm / A3 297×420mm / B4 8절 257×364mm"], ["수량", "10장부터"], ["인쇄", "단면 / 양면"], ["디자인", "기본 디자인·출력 포함"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격", "choices": [{"v": "A4", "label": "A4 (210×297mm)", "sub": "기본", "def": true}, {"v": "B5", "label": "B5 16절 (182×257mm)"}, {"v": "A3", "label": "A3 (297×420mm)"}, {"v": "B4", "label": "B4 8절 (257×364mm)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "10", "label": "10장", "def": true}, {"v": "20", "label": "20장"}, {"v": "50", "label": "50장"}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "basic", "label": "기본 디자인 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": true, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "leaflet", "cat": "flyer", "catLabel": "전단", "name": "2단·3단 리플렛", "img": "shop-assets/p-leaflet.jpg", "alt": "3단으로 접어 세운 리플렛 예시", "desc": "접어서 한 손에 쏙 드는 홍보물입니다. A4 펼침 기준 2단 또는 3단 접지로 제작하며, 용지와 접지 방식에 따라 견적이 달라집니다. 접었을 때의 앞면·뒷면 구도까지 함께 잡아 드립니다.", "deals": ["2단·3단 접지", "접지·용지에 따라 맞춤 견적"], "specs": [["형태", "2단 접지 / 3단 접지"], ["규격", "A4 펼침"], ["용지", "아트지 120g / 150g"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "fold", "label": "접지", "choices": [{"v": "3단", "label": "3단 접지", "def": true}, {"v": "2단", "label": "2단 접지"}]}, {"k": "paper", "label": "용지", "choices": [{"v": "120g", "label": "아트지 120g", "def": true}, {"v": "150g", "label": "아트지 150g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "envelope-set", "cat": "envelope", "catLabel": "봉투", "name": "소봉투·대봉투", "img": "shop-assets/p-envelope-set.jpg", "alt": "딥틸과 크림색 소봉투·대봉투 예시", "desc": "명함·전단을 담아 보내는 봉투입니다. 소봉투와 대봉투 가운데 고르고, 로고·문구 인쇄 여부를 정해 주세요. 인쇄 여부와 수량에 따라 맞춤 견적으로 안내합니다.", "deals": ["로고·문구 인쇄 또는 무지 선택"], "specs": [["종류", "소봉투 / 대봉투"], ["인쇄", "로고·문구 인쇄 / 무지(인쇄 없음)"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "type", "label": "종류", "choices": [{"v": "소봉투", "label": "소봉투", "def": true}, {"v": "대봉투", "label": "대봉투"}]}, {"k": "print", "label": "인쇄", "choices": [{"v": "print", "label": "로고·문구 인쇄", "def": true}, {"v": "plain", "label": "무지(인쇄 없음)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "100", "label": "100매", "def": true}, {"v": "300", "label": "300매"}, {"v": "500", "label": "500매"}, {"v": "1000", "label": "1,000매"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "envelope-window", "cat": "envelope", "catLabel": "봉투", "name": "창봉투", "img": "shop-assets/p-envelope-window.jpg", "alt": "주소창이 있는 흰색 창봉투 예시", "desc": "받는 분의 주소가 창으로 보이는 창봉투입니다. 안내문·청구서·우편 발송에 많이 쓰이며, 로고와 문구를 인쇄해 보낼 수 있습니다.", "deals": ["주소창 타입", "로고·문구 인쇄 또는 무지 선택"], "specs": [["종류", "창봉투(주소창)"], ["인쇄", "로고·문구 인쇄 / 무지(인쇄 없음)"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "print", "label": "인쇄", "choices": [{"v": "print", "label": "로고·문구 인쇄", "def": true}, {"v": "plain", "label": "무지(인쇄 없음)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "100", "label": "100매", "def": true}, {"v": "300", "label": "300매"}, {"v": "500", "label": "500매"}, {"v": "1000", "label": "1,000매"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "banner", "cat": "banner", "catLabel": "현수막·배너", "name": "실사 현수막", "img": "shop-assets/p-banner.jpg", "alt": "전시 공간에 걸린 실사 현수막과 배너 예시", "desc": "개업·행사·안내용 실사 현수막입니다. 거는 방식에 따라 아일렛·큐방·미싱 마감을 고를 수 있습니다. 크기와 문구를 알려 주시면 시안까지 함께 맞춰 드립니다.", "deals": ["아일렛 · 큐방 · 미싱 마감", "크기·문구 상담 후 맞춤 견적"], "specs": [["마감", "아일렛 / 큐방 / 미싱"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "finish", "label": "마감", "choices": [{"v": "아일렛", "label": "아일렛", "def": true}, {"v": "큐방", "label": "큐방"}, {"v": "미싱", "label": "미싱"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1", "label": "1장", "def": true}, {"v": "2", "label": "2장"}, {"v": "3", "label": "3장 이상"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "xbanner", "cat": "banner", "catLabel": "현수막·배너", "name": "X배너 (60×180cm)", "img": "shop-assets/p-xbanner.jpg", "alt": "거치대에 세운 X배너와 롤업 배너 예시", "desc": "매장 앞과 행사장에서 자주 쓰는 60×180cm X배너입니다. 거치대 포함 여부를 고르고, 매장 구조에 맞는 문구·디자인을 함께 잡아 드립니다.", "deals": ["60×180cm", "거치대 포함 여부 선택"], "specs": [["규격", "60×180cm"], ["구성", "거치대 포함 / 배너만"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "stand", "label": "거치대", "choices": [{"v": "with", "label": "거치대 포함", "def": true}, {"v": "only", "label": "거치대 없이(배너만)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1", "label": "1개", "def": true}, {"v": "2", "label": "2개"}, {"v": "3", "label": "3개 이상"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "poster", "cat": "large", "catLabel": "실사출력", "name": "대형 실사출력 · 포스터·시트지", "img": "shop-assets/p-poster.jpg", "alt": "벽면에 크게 출력한 실사출력 예시", "desc": "벽면·유리창·행사장에 붙이는 대형 출력물입니다. 포스터 용지와 점착 시트지 가운데 고르고, 원하는 크기로 재단해 드립니다. 크기와 소재에 따라 견적이 달라집니다.", "deals": ["크기·소재 상담 후 맞춤 견적"], "specs": [["소재", "포스터 용지 / 시트지(점착)"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "material", "label": "소재", "choices": [{"v": "paper", "label": "포스터 용지", "def": true}, {"v": "sheet", "label": "시트지(점착)"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "foamboard", "cat": "large", "catLabel": "실사출력", "name": "폼보드·포맥스", "img": "shop-assets/p-foamboard.svg", "alt": "폼보드 5mm를 쌓아 놓은 모습과 딥틸 인쇄면 일러스트", "desc": "가볍고 단단한 판에 출력물을 붙여 세우거나 벽에 거는 실사 제작입니다. 폼보드와 포맥스 가운데 용도에 맞게 골라 드리고, 크기·재단·거치 방법을 함께 상담해 드립니다.", "deals": ["폼보드 · 포맥스", "크기·거치 상담 후 맞춤 견적"], "specs": [["소재", "폼보드 / 포맥스"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "material", "label": "소재", "choices": [{"v": "foam", "label": "폼보드", "def": true}, {"v": "pvc", "label": "포맥스"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}];
 const KAKAO = 'https://pf.kakao.com/_cfikX/chat';
 const byId = id => document.getElementById(id);
 const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
@@ -963,12 +1175,12 @@ const TABS = [
   {k:'all', label:'전체', en:'ALL PRODUCTS', title:'전체 상품', desc:'쇼핑하듯 고르는 로뎀 실속 상품 16종'},
   {k:'card', label:'명함', en:'BUSINESS CARD', title:'명함', desc:'명함 4+1 · 도련 2mm · 90×50 / 86×52mm · 규격·수량·후가공까지 바로 계산'},
   {k:'sticker', label:'스티커', en:'STICKER', title:'스티커', desc:'보통 1,000장 단위 · 사각·원형·도무송·투명'},
-  {k:'flyer', label:'전단', en:'FLYER', title:'전단', desc:'A4 합판전단 4,000장부터 · 소량 전단·포스터는 10장부터'},
+  {k:'flyer', label:'전단', en:'FLYER', title:'전단', desc:'합판전단 A4·B5·A3·B4 확정 단가 · 독판·소량 전단·포스터는 10장부터'},
   {k:'envelope', label:'봉투', en:'ENVELOPE', title:'봉투', desc:'소봉투·대봉투·창봉투 · 로고·문구 인쇄 선택'},
   {k:'banner', label:'현수막·배너', en:'BANNER', title:'현수막·배너', desc:'실사 현수막(아일렛·큐방·미싱) · X배너 60×180cm'},
   {k:'large', label:'실사출력', en:'LARGE FORMAT', title:'실사출력', desc:'대형 포스터·시트지 · 폼보드·포맥스'}
 ];
-const state = {cat:'all', q:'', cart:[], cur:null, sel:{}, addons:[]};
+const state = {cat:'all', sub:'all', q:'', cart:[], cur:null, sel:{}, addons:[]};
 
 /* ---------- 가격 계산 (인쇄 기준가 + 후가공 추가) ---------- */
 const PRICED_CARDS = ['card-basic', 'card-premium', 'card-extra'];
@@ -995,14 +1207,21 @@ function evalItem(p, sel, addonIds){
   return {amount, base, approx, addons:picked};
 }
 function priceStr(ev){ return ev.amount == null ? '맞춤 견적' : won(ev.amount) + (ev.approx ? '~' : ''); }
-function addonBrief(ev){ return ev.addons.map(a => a.label + ' +' + won(a.price) + (a.approx ? '~' : '')).join(', '); }
+function addonPriceStr(a){ return a.price === 0 ? '무료 (+0원)' : '+' + won(a.price) + (a.approx ? '~' : ''); }
+function addonBrief(ev){ return ev.addons.map(a => a.label + ' ' + addonPriceStr(a)).join(', '); }
+function addonSumText(ev){
+  const diff = ev.amount - ev.base;
+  if(diff <= 0) return '후가공 무료';
+  return '후가공 ' + won(diff) + (ev.approx ? '~' : '');
+}
 function priceNote(p, sel, ev){
   if(ev.amount == null) return '';
   let note;
   if(PRICED_CARDS.includes(p.id)){
     note = choiceLabel(p, 'qty', sel.qty) + ' · ' + choiceLabel(p, 'side', sel.side) + ' · ' + choiceLabel(p, 'size', sel.size) + ' · 인쇄 기준가 · 시안/디자인 별도 협의';
   } else {
-    note = (p.pricing && p.pricing.note) || '';
+    const pre = (p.noteKeys || []).map(k => choiceLabel(p, k, sel[k])).filter(Boolean).join(' · ');
+    note = (pre ? pre + ' · ' : '') + ((p.pricing && p.pricing.note) || '');
   }
   if(ev.addons.length) note += ' · 후가공 ' + addonBrief(ev);
   return note;
@@ -1031,9 +1250,10 @@ function renderGrid(){
   let shown = 0;
   $$('#grid .card').forEach(card => {
     const catOk = state.cat === 'all' || card.dataset.cat === state.cat;
+    const subOk = !(state.cat === 'card' && state.sub !== 'all') || card.dataset.sub === state.sub;
     const hay = card.dataset.hay || '';
     const qOk = !q || q.split('').every(()=>true) && (q.split(/\s+/).every(t => hay.includes(t)) || hay.includes(q));
-    const ok = catOk && qOk;
+    const ok = catOk && subOk && qOk;
     card.hidden = !ok;
     if(ok) shown++;
   });
@@ -1043,12 +1263,15 @@ function renderGrid(){
   const tab = TABS.find(t => t.k === state.cat);
   byId('shopEn').textContent = tab.en; byId('shopTitle').textContent = tab.title; byId('shopDesc').textContent = tab.desc;
   $$('#catTabs .cat').forEach(b => { const on = b.dataset.cat === state.cat; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  byId('cardSubTabs').hidden = state.cat !== 'card';
+  $$('#cardSubTabs .subcat').forEach(b => { const on = b.dataset.sub === state.sub; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
 }
-$$('#catTabs .cat').forEach(btn => btn.addEventListener('click', () => { state.cat = btn.dataset.cat; renderGrid(); }));
+$$('#catTabs .cat').forEach(btn => btn.addEventListener('click', () => { state.cat = btn.dataset.cat; state.sub = 'all'; renderGrid(); }));
+$$('#cardSubTabs .subcat').forEach(btn => btn.addEventListener('click', () => { state.sub = btn.dataset.sub; renderGrid(); }));
 const qInput = byId('q');
 qInput.addEventListener('input', () => { state.q = qInput.value.trim(); byId('qClear').hidden = !state.q; renderGrid(); });
 byId('qClear').addEventListener('click', () => { qInput.value = ''; state.q = ''; byId('qClear').hidden = true; renderGrid(); qInput.focus(); });
-byId('emptyReset').addEventListener('click', () => { qInput.value=''; state.q=''; state.cat='all'; byId('qClear').hidden=true; renderGrid(); });
+byId('emptyReset').addEventListener('click', () => { qInput.value=''; state.q=''; state.cat='all'; state.sub='all'; byId('qClear').hidden=true; renderGrid(); });
 
 /* ---------- 모달 ---------- */
 let lastFocus = null;
@@ -1064,6 +1287,7 @@ function openModal(id){
   byId('mDeal').innerHTML = (p.deals || []).map(d => '<span>' + d + '</span>').join('');
   byId('mDeal').hidden = !(p.deals && p.deals.length);
   byId('mSpecs').innerHTML = p.specs.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('');
+  byId('mCompare').hidden = !p.bulk;
   renderOpts();
   byId('modal').hidden = false;
   document.body.classList.add('no-scroll', 'modal-open');
@@ -1086,11 +1310,19 @@ function renderOpts(){
   const ads = p.addons || [];
   if(ads.length){
     html += '<div class="opt-g"><span class="opt-l">후가공 추가<em>선택 · 여러 개 가능</em></span><div class="opt-c" role="group" aria-label="후가공 추가">' +
-      ads.map(a => '<button type="button" class="opt addon' + (state.addons.includes(a.id) ? ' on' : '') + '" data-addon="' + a.id + '" aria-pressed="' + state.addons.includes(a.id) + '"><span class="ap">' + a.label + ' +' + won(a.price) + (a.approx ? '~' : '') + '</span></button>').join('') +
-      '</div><p class="addon-note">※ 박·형압·송진엠보는 수량 및 작업 변수에 따라 금액이 달라질 수 있습니다.</p></div>';
+      ads.map(a => '<button type="button" class="opt addon' + (state.addons.includes(a.id) ? ' on' : '') + '" data-addon="' + a.id + '" aria-pressed="' + state.addons.includes(a.id) + '"><span class="ap">' + a.label + ' ' + addonPriceStr(a) + '</span></button>').join('') +
+      '</div><p class="addon-note">' + (p.addonNote || '※ 박·형압·송진엠보는 수량 및 작업 변수에 따라 금액이 달라질 수 있습니다.') + '</p></div>';
   }
   box.innerHTML = html;
-  box.querySelectorAll('.opt[data-k]').forEach(b => b.addEventListener('click', () => { state.sel[b.dataset.k] = b.dataset.v; renderOpts(); }));
+  box.querySelectorAll('.opt[data-k]').forEach(b => b.addEventListener('click', () => {
+    state.sel[b.dataset.k] = b.dataset.v;
+    if(b.dataset.k === 'size' && p.autoQty && p.autoQty[b.dataset.v]){
+      const qv = p.autoQty[b.dataset.v];
+      const qo = p.options.find(o => o.k === 'qty');
+      if(qo && qo.choices.some(c => c.v === qv)) state.sel.qty = qv;
+    }
+    renderOpts();
+  }));
   box.querySelectorAll('.opt[data-addon]').forEach(b => b.addEventListener('click', () => {
     const id = b.dataset.addon;
     state.addons = state.addons.includes(id) ? state.addons.filter(x => x !== id) : state.addons.concat([id]);
@@ -1152,7 +1384,7 @@ function renderCart(){
   body.innerHTML = items.map(({i, p, ev}) =>
     '<div class="d-item"><img src="' + p.img + '" alt=""><div class="d-info"><p class="d-name">' + p.name + '</p><p class="d-opt">' + selText(p, i.sel, i.addons) + '</p>' +
     (ev.amount != null
-      ? '<p class="d-price">' + priceStr(ev) + (ev.addons.length ? '<small>인쇄 ' + won(ev.base) + ' + 후가공 ' + won(ev.amount - ev.base) + (ev.approx ? '~' : '') + '</small>' : '') + '</p>'
+      ? '<p class="d-price">' + priceStr(ev) + (ev.addons.length ? '<small>인쇄 ' + won(ev.base) + ' + ' + addonSumText(ev) + '</small>' : '') + '</p>'
       : '<p class="d-price ask">맞춤 견적 · 상담 후 안내</p>') +
     '</div><button type="button" class="d-del" data-key="' + i.key + '" aria-label="' + p.name + ' 삭제">×</button></div>'
   ).join('');
@@ -1183,7 +1415,7 @@ function orderText(items){
     lines.push('   · ' + selText(p, i.sel, i.addons));
     if(ev.amount != null){
       let tail = '';
-      if(ev.addons.length) tail += '인쇄 ' + won(ev.base) + ' + 후가공 ' + won(ev.amount - ev.base) + (ev.approx ? '~' : '') + ' · ';
+      if(ev.addons.length) tail += '인쇄 ' + won(ev.base) + ' + ' + addonSumText(ev) + ' · ';
       if(PRICED_CARDS.includes(p.id)) tail += '인쇄 기준가 · 시안/디자인 별도 협의';
       else if(p.pricing && p.pricing.note) tail += p.pricing.note;
       lines.push('   · 금액: ' + priceStr(ev) + (tail ? ' (' + tail + ')' : ''));
@@ -1240,10 +1472,351 @@ byId('mKakao').addEventListener('click', () => {
   sendOrder([{p, i:{pid:p.id, sel:{...state.sel}, addons}, ev: evalItem(p, state.sel, addons)}], null);
 });
 
+/* ---------- 교정 미리보기 · 접수 주의사항 · 합판/독판 비교 ---------- */
+const CARE_ITEMS = [
+  '<b>저해상 JPG를 PDF·일러스트(AI)에 그대로 넣어도 선명해지지 않습니다.</b> 300dpi 이상 원본이 필요하며, 화면 캡처·카톡 압축 사진은 피해 주세요.',
+  '<b>CMYK 색상 모드 권장.</b> RGB 화면 색상은 인쇄 시 탁하거나 달라 보일 수 있습니다.',
+  '<b>서체(글꼴) 아웃라인(윤곽선) 또는 임베드 필수.</b> 변환하지 않으면 다른 글꼴로 바뀔 수 있습니다.',
+  '<b>도련·안전여백 필수.</b> 명함 2mm · 전단 3mm, 중요한 문구는 재단선 안쪽에 배치해 주세요.',
+  '<b>링크 이미지 포함 · 효과 300dpi 래스터화.</b> 링크가 누락되면 사진이 빈칸으로 출력됩니다.'
+];
+byId('mCareList').innerHTML = CARE_ITEMS.map(t => '<li>' + t + '</li>').join('');
+byId('pCareList').innerHTML = CARE_ITEMS.map(t => '<li>' + t + '</li>').join('');
+byId('mCompare').innerHTML =
+  '<div class="m-compare-h">합판 인쇄 vs 독판 인쇄 <em>전단지 주문 전에 확인하세요</em></div>' +
+  '<div class="m-compare-g">' +
+    '<div class="m-compare-c bulk"><b><i>합판</i>여러 작업을 함께 인쇄</b>큰 필름(판)에 여러 작업물을 함께 인쇄·재단하는 방식이라 <strong>단가가 저렴</strong>합니다. 단, <strong>정해진 용지·평량(g)</strong> 위주로 제작합니다.</div>' +
+    '<div class="m-compare-c solo"><b><i>독판</i>내 작업만 단독 인쇄</b>내 작업물만 단독으로 인쇄해 <strong>원하는 용지·색감·맞춤 사양</strong>이 가능합니다. <strong>단가는 별도 견적</strong>으로 안내해 드립니다.</div>' +
+  '</div>';
+
+const PROOF_PRESETS = [
+  {v:'90x50', label:'명함 90×50', w:90, h:50, bleed:2},
+  {v:'86x52', label:'명함 86×52', w:86, h:52, bleed:2},
+  {v:'A4', label:'A4 210×297', w:210, h:297, bleed:3},
+  {v:'B5', label:'B5 16절 182×257', w:182, h:257, bleed:3},
+  {v:'A3', label:'A3 297×420', w:297, h:420, bleed:3},
+  {v:'B4', label:'B4 8절 257×364', w:257, h:364, bleed:3},
+  {v:'xbanner', label:'X배너 600×1800', w:600, h:1800, bleed:0}
+];
+const PROOF_PRESET_BY_ID = {leaflet:'A4', xbanner:'xbanner', banner:'A4', poster:'A4', foamboard:'A4'};
+const proof = {src:null, url:null, w:0, h:0, kind:null, view:'empty', name:'', zoom:1, size:'A4', bw:210, bh:297, bleed:3,
+               showBleed:true, showTrim:true, showSafe:true, pdfWmm:0, pdfHmm:0, pages:0};
+let proofTrigger = null;
+const PROOF_EMPTY_HTML = '<b>아직 선택한 파일이 없어요</b>왼쪽에서 파일을 고르거나 이 영역으로 끌어다 놓으면, 도련·재단선·안전여백과 실제 해상도(dpi)를 바로 확인할 수 있어요.';
+
+function proofPresetOf(v){ return PROOF_PRESETS.find(s => s.v === v) || null; }
+function proofTotalLabel(){ return (proof.bw || 0) + '×' + (proof.bh || 0) + 'mm' + (proof.bleed > 0 ? ' + 도련 ' + proof.bleed + 'mm' : ''); }
+
+function openProof(product){
+  proofTrigger = document.activeElement;
+  let sizeKey = null;
+  if(product){
+    const hasSize = product.options.some(o => o.k === 'size');
+    sizeKey = hasSize ? state.sel.size : (PROOF_PRESET_BY_ID[product.id] || null);
+  }
+  const pre = sizeKey ? proofPresetOf(sizeKey) : null;
+  if(pre){
+    proof.size = pre.v; proof.bw = pre.w; proof.bh = pre.h; proof.bleed = pre.bleed;
+  } else if(sizeKey){
+    proof.size = 'custom';
+  }
+  renderProofControls();
+  byId('proofModal').hidden = false;
+  document.body.classList.add('no-scroll', 'modal-open');
+  byId('proofClose').focus();
+  if(proof.view === 'empty'){
+    setProofNote(PROOF_EMPTY_HTML); renderProofResult();
+  } else {
+    renderProofResult();
+    if(proof.src) drawProof();
+  }
+}
+function closeProof(){
+  byId('proofModal').hidden = true;
+  if(byId('modal').hidden && byId('drawer').hidden) document.body.classList.remove('no-scroll', 'modal-open');
+  if(proofTrigger && proofTrigger.focus) proofTrigger.focus();
+}
+function setProofNote(html){
+  const n = byId('proofNote');
+  n.innerHTML = html; n.hidden = false;
+  byId('proofCanvas').hidden = true;
+}
+function renderProofControls(){
+  byId('proofSizes').innerHTML = PROOF_PRESETS.map(s => '<button type="button" data-size="' + s.v + '" class="' + (proof.size === s.v ? 'on' : '') + '">' + s.label + '</button>').join('') +
+    '<button type="button" data-size="custom" class="' + (proof.size === 'custom' ? 'on' : '') + '">직접 입력</button>';
+  byId('proofCustom').hidden = proof.size !== 'custom';
+  byId('proofW').value = proof.bw; byId('proofH').value = proof.bh;
+  byId('proofBleed').innerHTML = [[2, '2mm (명함)'], [3, '3mm (전단)'], [0, '없음']].map(x => '<button type="button" data-bleed="' + x[0] + '" class="' + (proof.bleed === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('');
+  byId('proofShowBleed').checked = proof.showBleed;
+  byId('proofShowTrim').checked = proof.showTrim;
+  byId('proofShowSafe').checked = proof.showSafe;
+  byId('proofShowBleed').disabled = proof.bleed <= 0;
+  byId('proofZoomVal').textContent = Math.round(proof.zoom * 100) + '%';
+  const cf = byId('proofConfirm');
+  cf.disabled = !proof.src;
+  byId('proofConfirmWrap').classList.toggle('disabled', !proof.src);
+  if(!proof.src){
+    cf.checked = false;
+    byId('proofConfirmWrap').classList.remove('on');
+    byId('proofDone').hidden = true;
+  }
+}
+function proofDpi(){
+  if(proof.kind !== 'image') return null;
+  const tw = proof.bw + 2 * proof.bleed, th = proof.bh + 2 * proof.bleed;
+  if(!(tw > 0 && th > 0) || !proof.w || !proof.h) return null;
+  const mmPerPx = Math.max(tw / proof.w, th / proof.h);
+  return mmPerPx > 0 ? 25.4 / mmPerPx : null;
+}
+function proofAspectOff(){
+  const tw = proof.bw + 2 * proof.bleed, th = proof.bh + 2 * proof.bleed;
+  if(!(tw > 0 && th > 0) || !proof.w || !proof.h) return false;
+  const a1 = proof.w / proof.h, a2 = tw / th;
+  return Math.abs(a1 - a2) / a2 > 0.03;
+}
+function renderProofResult(){
+  const el = byId('proofResult');
+  if(proof.view === 'empty' || (!proof.src && proof.view !== 'vector' && proof.view !== 'error')){
+    el.className = 'proof-result idle';
+    el.innerHTML = '<b>파일을 선택하면 실제 해상도(dpi)와 가이드선을 확인할 수 있어요</b><small>JPG · PNG · WebP · PDF(1페이지) — 파일은 외부로 전송되지 않습니다.</small>';
+    return;
+  }
+  if(proof.view === 'vector'){
+    el.className = 'proof-result idle';
+    el.innerHTML = '<b>AI · CDR · EPS 원본은 카카오톡으로 보내 주세요</b><small>인쇄용 원본은 접수 후 교정 시안으로 확인해 드립니다.</small>';
+    return;
+  }
+  if(proof.view === 'error'){
+    el.className = 'proof-result bad';
+    el.innerHTML = '<b>미리보기를 표시하지 못했어요</b><small>아래 안내를 확인해 주세요.</small>';
+    return;
+  }
+  if(proof.kind === 'pdf'){
+    if(!proof.src) return;
+    const tw = proof.bw + 2 * proof.bleed, th = proof.bh + 2 * proof.bleed;
+    const matchTrim = Math.abs(proof.pdfWmm - proof.bw) <= 2.5 && Math.abs(proof.pdfHmm - proof.bh) <= 2.5;
+    const matchTotal = Math.abs(proof.pdfWmm - tw) <= 2.5 && Math.abs(proof.pdfHmm - th) <= 2.5;
+    const okSize = matchTrim || matchTotal;
+    const pages = proof.pages > 1 ? ' · ' + proof.pages + '페이지 중 1페이지만 표시' : '';
+    const bleedTxt = proof.bleed > 0 ? (matchTrim && !matchTotal ? ' (PDF는 재단 크기 — 도련 없음)' : ' + 도련 ' + proof.bleed + 'mm') : '';
+    el.className = 'proof-result ' + (okSize ? 'ok' : 'warn');
+    el.innerHTML = '<b>' + (okSize ? 'PDF 페이지 크기가 선택 규격과 맞아요' : 'PDF 페이지 크기가 선택 규격과 달라요') + '</b><small>PDF 페이지 ' + proof.pdfWmm.toFixed(0) + '×' + proof.pdfHmm.toFixed(0) + 'mm · 선택 규격 ' + proof.bw + '×' + proof.bh + 'mm' + bleedTxt + pages + ' · 글꼴 아웃라인과 이미지 300dpi는 별도 확인해 주세요.</small>';
+    return;
+  }
+  const dpi = proofDpi();
+  if(dpi == null){ el.className = 'proof-result idle'; el.innerHTML = '<b>규격을 입력해 주세요</b><small>가로·세로(mm)를 입력하면 해상도를 계산해 드려요.</small>'; return; }
+  const d = Math.floor(dpi);
+  const tw = proof.bw + 2 * proof.bleed, th = proof.bh + 2 * proof.bleed;
+  const recW = Math.ceil(tw / 25.4 * 300), recH = Math.ceil(th / 25.4 * 300);
+  let cls, title, extra = '';
+  if(d >= 300){ cls = 'ok'; title = '인쇄 적정 · 300dpi 이상 — 약 ' + d + 'dpi'; }
+  else if(d >= 150){ cls = 'warn'; title = '보통 · 주의 (150~299dpi) — 약 ' + d + 'dpi'; extra = ' 300dpi 이상 원본을 권장해요.'; }
+  else { cls = 'bad'; title = '깨짐 주의 · 저해상도 (150dpi 미만) — 약 ' + d + 'dpi'; extra = ' 인쇄하면 픽셀이 보일 수 있어요. 큰 원본 파일로 다시 보내 주세요.'; }
+  if(proofAspectOff()) extra += ' 파일 비율이 규격과 달라 채움(가장자리 잘림) 기준으로 표시합니다.';
+  el.className = 'proof-result ' + cls;
+  el.innerHTML = '<b>' + title + '</b><small>원본 ' + fmt(proof.w) + '×' + fmt(proof.h) + 'px · 인쇄 크기 ' + proofTotalLabel() + ' · 300dpi 권장 ' + fmt(recW) + '×' + fmt(recH) + 'px.' + extra + '</small>';
+}
+function drawProof(){
+  const cv = byId('proofCanvas');
+  if(proof.view !== 'image' && proof.view !== 'pdf'){ cv.hidden = true; return; }
+  if(!proof.src) return;
+  const totalW = proof.bw + 2 * proof.bleed, totalH = proof.bh + 2 * proof.bleed;
+  if(!(totalW > 0 && totalH > 0)){ cv.hidden = true; return; }
+  const stage = byId('proofStage');
+  const availW = Math.max(200, stage.clientWidth - 26);
+  const availH = Math.max(180, Math.min(520, Math.round(window.innerHeight * 0.5)) - 26);
+  const fitK = Math.min(availW / totalW, availH / totalH);
+  const k = fitK * proof.zoom;
+  const cssW = Math.max(40, Math.round(totalW * k));
+  const cssH = Math.max(40, Math.round(totalH * k));
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+  cv.style.width = cssW + 'px'; cv.style.height = cssH + 'px';
+  cv.hidden = false;
+  byId('proofNote').hidden = true;
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  const s = Math.max(cssW / proof.w, cssH / proof.h);
+  const dw = proof.w * s, dh = proof.h * s;
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cssW, cssH);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  try{ ctx.drawImage(proof.src, (cssW - dw) / 2, (cssH - dh) / 2, dw, dh); }catch(e){}
+  const kk = cssW / totalW;
+  const b = proof.bleed * kk;
+  const safe = 3 * kk;
+  const tx = b, ty = b, tw = cssW - 2 * b, th = cssH - 2 * b;
+  if(proof.showBleed && proof.bleed > 0){
+    ctx.save(); ctx.strokeStyle = '#0b6fd6'; ctx.lineWidth = 1.5; ctx.setLineDash([7, 4]);
+    ctx.strokeRect(0.75, 0.75, cssW - 1.5, cssH - 1.5); ctx.restore();
+  }
+  if(proof.showSafe){
+    ctx.save(); ctx.strokeStyle = '#0a8f4d'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+    ctx.strokeRect(tx + safe, ty + safe, Math.max(1, tw - 2 * safe), Math.max(1, th - 2 * safe)); ctx.restore();
+  }
+  if(proof.showTrim){
+    ctx.save(); ctx.strokeStyle = '#e01f2d'; ctx.lineWidth = 2;
+    ctx.strokeRect(tx, ty, tw, th); ctx.restore();
+  }
+  if(cssW >= 190){
+    ctx.font = '700 11px Pretendard, "Noto Sans KR", sans-serif';
+    ctx.textBaseline = 'middle';
+    const tag = (text, x, y, bg, align) => {
+      const w = ctx.measureText(text).width + 10;
+      let rx = align === 'right' ? x - w : x;
+      rx = Math.max(2, Math.min(cssW - w - 2, rx));
+      ctx.fillStyle = bg; ctx.fillRect(rx, y - 8, w, 16);
+      ctx.fillStyle = '#ffffff'; ctx.fillText(text, rx + 5, y + 0.5);
+    };
+    if(proof.showTrim) tag('재단선', tx + 4, ty + 12, 'rgba(224,31,45,.94)', 'left');
+    if(proof.showSafe && tw > 2 * safe + 60) tag('안전여백 3mm', tx + tw - safe - 4, ty + th - safe - 10, 'rgba(10,143,77,.94)', 'right');
+    if(proof.showBleed && proof.bleed > 0) tag('도련 ' + proof.bleed + 'mm', cssW - 4, 12, 'rgba(11,111,214,.94)', 'right');
+  }
+}
+function resetProofConfirm(){
+  const cf = byId('proofConfirm');
+  cf.checked = false;
+  byId('proofConfirmWrap').classList.remove('on');
+  byId('proofDone').hidden = true;
+}
+function handleProofFile(file){
+  if(!file) return;
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  proof.name = file.name;
+  byId('proofFileName').textContent = file.name + ' · ' + Math.max(1, Math.round(file.size / 1024)) + 'KB';
+  resetProofConfirm();
+  if(['ai', 'cdr', 'eps'].includes(ext)){
+    proof.view = 'vector'; proof.kind = null; proof.src = null;
+    setProofNote('<b>AI · CDR · EPS 원본은 브라우저에서 미리 볼 수 없어요</b>인쇄용 원본 파일은 카카오톡으로 보내 주시면 접수 후 교정 시안으로 확인해 드립니다. JPG·PNG·PDF로 저장해 미리보기를 해 보셔도 좋아요.<div class="proof-note-act"><a class="btn kakao" href="' + KAKAO + '" target="_blank" rel="noopener">카카오톡으로 파일 보내기</a></div>');
+    renderProofControls(); renderProofResult(); proofShowResultOnMobile();
+    return;
+  }
+  if(ext === 'pdf' || file.type === 'application/pdf'){ loadProofPdf(file); return; }
+  if(['jpg', 'jpeg', 'png', 'webp'].includes(ext) || /^image\/(jpeg|png|webp)$/.test(file.type)){ loadProofImage(file); return; }
+  proof.view = 'error'; proof.kind = null; proof.src = null;
+  setProofNote('<b>이 형식은 미리보기를 지원하지 않아요</b>JPG · PNG · WebP · PDF(1페이지) 파일을 올려 주세요. AI · CDR · EPS 원본은 카카오톡으로 보내 주세요.<div class="proof-note-act"><a class="btn kakao" href="' + KAKAO + '" target="_blank" rel="noopener">카카오톡으로 파일 보내기</a></div>');
+  renderProofControls(); renderProofResult(); proofShowResultOnMobile();
+}
+function loadProofImage(file){
+  if(proof.url){ try{ URL.revokeObjectURL(proof.url); }catch(e){} }
+  const url = URL.createObjectURL(file);
+  proof.url = url;
+  const img = new Image();
+  img.onload = () => {
+    if(proof.url !== url) return;
+    proof.src = img; proof.w = img.naturalWidth; proof.h = img.naturalHeight;
+    proof.kind = 'image'; proof.view = 'image'; proof.zoom = 1;
+    renderProofControls(); renderProofResult(); drawProof(); proofShowResultOnMobile();
+  };
+  img.onerror = () => {
+    if(proof.url !== url) return;
+    proof.view = 'error'; proof.kind = null; proof.src = null;
+    setProofNote('<b>이미지를 열지 못했어요</b>다른 JPG · PNG · WebP 파일로 다시 시도해 주세요.');
+    renderProofControls(); renderProofResult();
+  };
+  img.src = url;
+}
+function loadPdfLib(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if(window.__pdfLibP) return window.__pdfLibP;
+  window.__pdfLibP = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => {
+      if(!window.pdfjsLib){ rej(new Error('no lib')); return; }
+      try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }catch(e){}
+      res(window.pdfjsLib);
+    };
+    s.onerror = () => { window.__pdfLibP = null; rej(new Error('cdn')); };
+    document.head.appendChild(s);
+    setTimeout(() => rej(new Error('timeout')), 15000);
+  });
+  return window.__pdfLibP;
+}
+async function loadProofPdf(file){
+  proof.view = 'pdf'; proof.kind = 'pdf'; proof.src = null;
+  setProofNote('<b>PDF 1페이지를 불러오는 중…</b>잠시만 기다려 주세요.');
+  renderProofControls(); renderProofResult();
+  try{
+    const lib = await loadPdfLib();
+    const data = await file.arrayBuffer();
+    const pdf = await lib.getDocument({ data: data }).promise;
+    const page = await pdf.getPage(1);
+    const vp0 = page.getViewport({ scale: 1 });
+    const scale = Math.min(2.2, Math.max(1, 1200 / vp0.width));
+    const vp = page.getViewport({ scale });
+    const c = document.createElement('canvas');
+    c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    proof.src = c; proof.w = c.width; proof.h = c.height;
+    proof.pdfWmm = vp0.width * 25.4 / 72; proof.pdfHmm = vp0.height * 25.4 / 72; proof.pages = pdf.numPages;
+    proof.kind = 'pdf'; proof.view = 'pdf'; proof.zoom = 1;
+    const _mTrim = Math.abs(proof.pdfWmm - proof.bw) <= 2.5 && Math.abs(proof.pdfHmm - proof.bh) <= 2.5;
+    const _mTotal = Math.abs(proof.pdfWmm - (proof.bw + 2 * proof.bleed)) <= 2.5 && Math.abs(proof.pdfHmm - (proof.bh + 2 * proof.bleed)) <= 2.5;
+    if(_mTrim && !_mTotal && proof.bleed > 0) proof.bleed = 0;
+    renderProofControls(); renderProofResult(); drawProof(); proofShowResultOnMobile();
+  }catch(e){
+    proof.view = 'error'; proof.kind = null; proof.src = null;
+    setProofNote('<b>PDF 미리보기를 불러오지 못했어요</b>네트워크 문제일 수 있어요. JPG·PNG로 저장해 다시 올리시거나 카카오톡으로 PDF를 보내 주세요.<div class="proof-note-act"><a class="btn kakao" href="' + KAKAO + '" target="_blank" rel="noopener">카카오톡으로 파일 보내기</a></div>');
+    renderProofControls(); renderProofResult();
+  }
+}
+function proofRefresh(){ renderProofResult(); drawProof(); }
+function proofShowResultOnMobile(){
+  if(window.innerWidth <= 760){
+    const el = byId('proofResult');
+    if(el && el.scrollIntoView) try{ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }catch(e){}
+  }
+}
+byId('proofSizes').addEventListener('click', e => {
+  const b = e.target.closest('button[data-size]'); if(!b) return;
+  proof.size = b.dataset.size;
+  const pre = proofPresetOf(proof.size);
+  if(pre){ proof.bw = pre.w; proof.bh = pre.h; proof.bleed = pre.bleed; }
+  renderProofControls(); proofRefresh();
+});
+byId('proofBleed').addEventListener('click', e => {
+  const b = e.target.closest('button[data-bleed]'); if(!b) return;
+  proof.bleed = +b.dataset.bleed;
+  renderProofControls(); proofRefresh();
+});
+byId('proofW').addEventListener('input', () => {
+  proof.bw = Math.max(0, Math.min(3000, Math.round(+byId('proofW').value || 0))); proofRefresh();
+});
+byId('proofH').addEventListener('input', () => {
+  proof.bh = Math.max(0, Math.min(3000, Math.round(+byId('proofH').value || 0))); proofRefresh();
+});
+byId('proofShowBleed').addEventListener('change', e => { proof.showBleed = e.target.checked; drawProof(); });
+byId('proofShowTrim').addEventListener('change', e => { proof.showTrim = e.target.checked; drawProof(); });
+byId('proofShowSafe').addEventListener('change', e => { proof.showSafe = e.target.checked; drawProof(); });
+byId('proofZoomIn').addEventListener('click', () => { proof.zoom = Math.min(3, Math.round((proof.zoom + 0.25) * 100) / 100); renderProofControls(); drawProof(); });
+byId('proofZoomOut').addEventListener('click', () => { proof.zoom = Math.max(0.5, Math.round((proof.zoom - 0.25) * 100) / 100); renderProofControls(); drawProof(); });
+byId('proofZoomFit').addEventListener('click', () => { proof.zoom = 1; renderProofControls(); drawProof(); });
+byId('proofConfirm').addEventListener('change', e => {
+  byId('proofConfirmWrap').classList.toggle('on', e.target.checked);
+  byId('proofDone').hidden = !e.target.checked;
+});
+byId('proofClose').addEventListener('click', closeProof);
+byId('proofBack').addEventListener('click', closeProof);
+const pDrop = byId('proofDrop'), pInput = byId('proofFile');
+pDrop.addEventListener('click', e => { if(e.target === pInput || e.target.closest('a')) return; pInput.click(); });
+pInput.addEventListener('change', () => { const f = pInput.files && pInput.files[0]; pInput.value = ''; handleProofFile(f); });
+['dragenter', 'dragover'].forEach(ev => pDrop.addEventListener(ev, e => { e.preventDefault(); pDrop.classList.add('drag'); }));
+['dragleave', 'drop'].forEach(ev => pDrop.addEventListener(ev, e => { e.preventDefault(); pDrop.classList.remove('drag'); }));
+pDrop.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; handleProofFile(f); });
+window.addEventListener('dragover', e => { if(!byId('proofModal').hidden) e.preventDefault(); });
+window.addEventListener('drop', e => { if(!byId('proofModal').hidden) e.preventDefault(); });
+window.addEventListener('resize', () => { if(!byId('proofModal').hidden && proof.src) drawProof(); });
+byId('mProofBtn').addEventListener('click', () => openProof(state.cur));
+byId('proofHero').addEventListener('click', () => openProof(null));
+byId('proofShop').addEventListener('click', () => openProof(null));
+byId('dProof').addEventListener('click', () => openProof(null));
+
 /* ---------- 공통: 닫기·키보드·토스트 ---------- */
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){
-    if(!byId('nyNoticeModal').hidden) closeNyModal();
+    if(!byId('proofModal').hidden) closeProof();
+    else if(!byId('nyNoticeModal').hidden) closeNyModal();
     else if(!byId('drawer').hidden) closeDrawer();
     else if(!byId('modal').hidden) closeModal();
   }
