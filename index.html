@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
 <title>로뎀인쇄디자인 | 카탈로그·폼보드 제작·인쇄·디자인·현수막·간판</title>
 <meta name="description" content="인천 미추홀구 인쇄·디자인 전문 로뎀인쇄디자인. 25년 경력으로 명함(4+1 행사), 카탈로그·폼보드 제작, 카다록·리플렛·전단지·스티커·스탬프·쿠폰·현수막·실사출력·판촉물·간판을 기획부터 제작까지 원스톱으로 상담합니다. 전화 032-876-0405">
 <meta name="keywords" content="인천 인쇄, 미추홀구 인쇄, 주안동 명함, 명함 인쇄, 명함 4+1, 카다록, 리플렛, 전단지, 스탬프·쿠폰, 쿠폰 제작, 현수막, 실사출력, 간판, 로뎀인쇄디자인">
@@ -46,912 +45,665 @@
 @font-face{font-family:"Pretendard";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/Pretendard-Bold.otf") format("opentype")}
 @font-face{font-family:"Pretendard";font-weight:800;font-style:normal;font-display:swap;src:url("fonts/Pretendard-ExtraBold.otf") format("opentype")}
 :root{
-  --teal:#015677; --teal-d:#013c52; --teal-x:#0b2029; --teal-l:#0e80a8;
-  --teal-50:#eaf2f6; --teal-100:#d6e6ef;
-  --yellow:#ffd400; --amber:#f2a900; --coral:#ed4357; --coral-d:#d5304a;
-  --kakao:#fee500; --daangn:#ff6f0f;
-  --paper:#f5f4ef; --card:#ffffff; --ink:#11232d; --muted:#5c7280;
-  --line:#e3e9ec; --line-d:#cfd9de;
-  --r:16px;
+  --teal:#015677; --teal-d:#01435c; --teal-50:#eef5f8; --teal-100:#dcebf1;
+  --yellow:#ffd400; --kakao:#fee500; --daangn:#ff6f0f;
+  --ink:#141d22; --ink2:#3f4d55; --muted:#7d8a92;
+  --line:#e9edf0; --line2:#d8e0e5; --soft:#f6f7f9;
+  --r:14px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:140px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;font-weight:400;font-size:15px;line-height:1.6;letter-spacing:-.015em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;font-weight:400;font-size:15px;line-height:1.6;letter-spacing:-.015em;-webkit-font-smoothing:antialiased;word-break:keep-all}
 body.no-scroll{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 img{max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:0;background:var(--teal);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 10px 0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:0;background:var(--teal);color:#fff;padding:10px 16px;z-index:300;border-radius:0 0 10px 0}
 .skip:focus{left:0}
-:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 
 /* ============ util bar ============ */
-.util{background:var(--yellow);color:#152430;font-size:12.5px;font-weight:600}
-.util .wrap{display:flex;justify-content:space-between;align-items:center;min-height:36px;gap:12px}
-.util-l b{font-weight:800;letter-spacing:-.02em}
-.util-r{display:flex;gap:14px;align-items:center;white-space:nowrap}
-.util-r a{font-weight:800;letter-spacing:.01em}
-.util-r a:hover{text-decoration:underline}
+.util{background:#fff;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.util-row{display:flex;align-items:center;justify-content:space-between;min-height:38px;gap:12px}
+.util-note{white-space:nowrap}
+.util-links{display:flex;align-items:center;gap:20px;white-space:nowrap;margin-left:auto}
+.util-links a,.util-btn{font:inherit;color:var(--ink2);background:none;border:0;padding:0;cursor:pointer;font-weight:500;letter-spacing:-.01em}
+.util-links a:hover,.util-btn:hover{color:var(--teal)}
+.util-btn i{font-style:normal;display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:999px;background:var(--teal);color:#fff;font-size:10.5px;font-weight:700;margin-left:3px;padding:0 5px;vertical-align:1px}
+
+/* ============ 신정 휴무 배너 ============ */
+.ny{background:#f2f7f9;border-bottom:1px solid #e1ecf1;font-size:13px;color:#2c5160}
+.ny[hidden]{display:none}
+.ny-row{display:flex;align-items:center;justify-content:center;gap:10px;min-height:38px;padding-top:5px;padding-bottom:5px;flex-wrap:wrap;text-align:center}
+.ny b{font-weight:700;color:var(--teal-d)}
+.ny-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--teal);border-radius:5px;padding:1px 7px;font-style:normal}
+.ny-btn{border:1px solid #b4cdd9;background:#fff;color:var(--teal);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600;cursor:pointer;line-height:1.4}
+.ny-btn:hover{background:var(--teal);border-color:var(--teal);color:#fff}
 
 /* ============ header ============ */
-.hd{position:sticky;top:0;z-index:60;background:#fff;box-shadow:0 2px 12px rgba(9,35,50,.08)}
-.hd-row{display:flex;align-items:center;gap:18px;height:76px}
-.logo{flex:none;display:flex;align-items:center}
-.logo img{height:46px;width:auto;display:block}
-.search{flex:1;min-width:0;max-width:560px;margin-left:10px;position:relative}
-.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--teal);pointer-events:none}
-.search input{width:100%;height:48px;border-radius:999px;border:2px solid var(--teal);background:#fff;padding:0 46px 0 46px;font:inherit;font-size:15px;font-weight:500;color:var(--ink);letter-spacing:-.02em}
-.search input::placeholder{color:#8a9ca6;font-weight:400}
-.search input:focus{outline:none;box-shadow:0 0 0 4px rgba(255,212,0,.55)}
+.hd{position:sticky;top:0;z-index:80;background:#fff}
+.hd-main{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;gap:20px}
+.hd-left{display:flex;align-items:center;gap:14px;min-width:0}
+.hd-tel{display:flex;flex-direction:column;line-height:1.15}
+.hd-tel small{font-size:11px;color:var(--muted);font-weight:500}
+.hd-tel b{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:.005em}
+.hd-kk{display:inline-flex;align-items:center;gap:5px;background:var(--yellow);color:#1a1a1a;font-weight:700;font-size:12.5px;padding:7px 12px 7px 10px;border-radius:999px;white-space:nowrap;line-height:1.2}
+.hd-kk svg{width:15px;height:15px;flex:none}
+.hd-kk:hover{filter:brightness(.95)}
+.hd-logo{display:flex;justify-content:center}
+.hd-logo img{height:44px;width:auto;display:block}
+.hd-right{display:flex;justify-content:flex-end;min-width:0}
+.search{position:relative;width:100%;max-width:280px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:42px;border:1px solid var(--line2);border-radius:999px;background:var(--soft);padding:0 38px 0 40px;font:inherit;font-size:13.5px;color:var(--ink);letter-spacing:-.02em}
+.search input::placeholder{color:#9aa6ad}
+.search input:focus{outline:none;background:#fff;border-color:var(--teal);box-shadow:0 0 0 3px rgba(1,86,119,.10)}
 .search input::-webkit-search-cancel-button{display:none}
-.q-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:var(--teal-50);color:var(--teal);font-size:20px;line-height:1;cursor:pointer}
+.q-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:var(--teal-50);color:var(--teal);font-size:17px;line-height:1;cursor:pointer}
 .q-clear[hidden]{display:none}
-.hd-actions{display:flex;align-items:center;gap:12px;flex:none;margin-left:auto}
-.hd-tel{text-align:right;line-height:1.2}
-.hd-tel small{display:block;font-size:11px;color:var(--muted);font-weight:600}
-.hd-tel b{font-size:20px;font-weight:800;color:var(--teal);letter-spacing:.005em}
-.btn-kk{display:flex;align-items:center;gap:8px;background:var(--kakao);color:#191919;border-radius:12px;padding:8px 14px 8px 11px;line-height:1.2;box-shadow:0 4px 10px rgba(217,187,0,.25);transition:transform .15s}
-.btn-kk:hover{transform:translateY(-1px)}
-.btn-kk svg{width:22px;height:22px;flex:none}
-.btn-kk small{display:block;font-size:10.5px;font-weight:600;opacity:.75}
-.btn-kk b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em}
-.btn-cart{display:flex;align-items:center;gap:8px;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:11px 15px;cursor:pointer;position:relative;transition:background .15s}
-.btn-cart:hover{background:var(--teal-d)}
-.btn-cart svg{width:21px;height:21px}
-.btn-cart span{font-size:14px;font-weight:700}
-.btn-cart i{font-style:normal;min-width:22px;height:22px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px}
 
-nav.cats{background:var(--teal);background-image:linear-gradient(180deg,#016083,#015677)}
-.cats-row{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-.cats-row::-webkit-scrollbar{display:none}
-.cat{appearance:none;background:transparent;border:0;color:#cfe2ec;font-size:15.5px;font-weight:600;letter-spacing:-.02em;padding:15px 24px 16px;cursor:pointer;white-space:nowrap;position:relative;transition:color .15s,background .15s}
-.cat:hover{color:#fff;background:rgba(255,255,255,.07)}
-.cat.on{color:#fff;font-weight:800;background:rgba(255,255,255,.10)}
-.cat.on::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--yellow)}
-/* 명함 하위 탭 (일반지 / 고급(수입)지) */
-.subcats{background:#013c52;border-top:1px solid rgba(255,255,255,.08)}
-.subcats[hidden]{display:none}
-.subcats-row{display:flex;align-items:center;gap:6px;padding:8px 24px;overflow-x:auto;scrollbar-width:none}
-.subcats-row::-webkit-scrollbar{display:none}
-.subcats-row .sub-l{font-size:11px;font-weight:800;letter-spacing:.14em;color:#7fb0c6;margin-right:4px;white-space:nowrap}
-.subcat{appearance:none;border:1px solid rgba(255,255,255,.3);background:transparent;color:#cfe2ec;font-size:13px;font-weight:700;border-radius:999px;padding:5px 14px;cursor:pointer;white-space:nowrap;letter-spacing:-.02em;line-height:1.35;transition:background .15s,color .15s,border-color .15s}
-.subcat:hover{color:#fff;border-color:rgba(255,255,255,.55)}
-.subcat.on{background:var(--yellow);border-color:var(--yellow);color:#152430;font-weight:800}
+/* ============ 카테고리 바 + 메가메뉴 ============ */
+.gnb{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.gnb-row{display:flex;align-items:center;justify-content:center;gap:2px}
+.gnb-item{display:flex}
+.gnb-btn{appearance:none;background:none;border:0;padding:15px 22px;font-size:15.5px;font-weight:600;color:var(--ink2);letter-spacing:-.02em;cursor:pointer;position:relative;white-space:nowrap}
+.gnb-btn:hover{color:var(--teal)}
+.gnb-btn[aria-current="true"]{color:var(--teal);font-weight:700}
+.gnb-btn[aria-current="true"]::after,.gnb-item.open .gnb-btn::after{content:"";position:absolute;left:22px;right:22px;bottom:-1px;height:2px;background:var(--teal);border-radius:2px}
+.gnb-btn[aria-expanded="true"]{color:var(--teal)}
+.mega{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(980px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px;box-shadow:0 28px 56px -12px rgba(15,35,45,.18);z-index:90}
+.mega.open{display:block;animation:megaIn .16s ease}
+@keyframes megaIn{from{opacity:0;transform:translateX(-50%) translateY(-6px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes megaInM{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mega-in{display:grid;grid-template-columns:250px 1fr;padding:24px 28px 28px;gap:0}
+.mega-list{display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);padding-right:20px}
+.mega-li{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;font-family:inherit;transition:background .12s}
+.mega-li b{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.mega-li span{font-size:11.5px;color:var(--muted);line-height:1.45}
+.mega-li:hover,.mega-li.hl{background:var(--soft)}
+.mega-li.hl b{color:var(--teal)}
+.mega-all{margin-top:8px;align-self:flex-start;background:none;border:0;padding:8px 12px 0;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.mega-all:hover{color:var(--teal)}
+.mega-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-left:22px}
+.mega-card{border:0;background:none;padding:0;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;gap:3px;opacity:.5;transition:opacity .15s}
+.mega-card.hl,.mega-card:hover{opacity:1}
+.mega-card-img{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--soft);border:2px solid transparent;transition:border-color .15s, box-shadow .15s;margin-bottom:6px}
+.mega-card.hl .mega-card-img{border-color:var(--teal);box-shadow:0 12px 24px -8px rgba(1,86,119,.25)}
+.mega-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.mega-card b{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mega-card span.mega-price{font-size:13px;color:var(--teal);font-weight:700}
+.mega-card span.mega-price.ask{color:var(--muted);font-weight:500;font-size:12px}
+.mega.simple{width:min(720px,calc(100vw - 32px))}
+.mega-in.simple{grid-template-columns:250px 1fr}
+.mega-prev{display:flex;gap:20px;align-items:center;padding-left:26px}
+.mega-prev-img{width:230px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--soft);flex:none}
+.mega-prev-img img{width:100%;height:100%;object-fit:cover;display:block}
+.mega-prev-info b{display:block;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.mega-prev-info .mega-price{display:block;font-size:14px;color:var(--teal);font-weight:700;margin-top:2px}
+.mega-prev-info .mega-price.ask{color:var(--muted);font-weight:500}
+.mega-prev-info p{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.55}
 
 /* ============ hero ============ */
-.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(112deg,#01293b 0%,#014e6c 52%,#0a7196 100%)}
-.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,rgba(255,255,255,.045) 0 2px,transparent 2px 20px)}
-.hero::after{content:"";position:absolute;right:-140px;top:-160px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(255,212,0,.24) 0%,rgba(255,212,0,0) 62%)}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;padding-top:34px;padding-bottom:38px}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--yellow);padding:6px 13px;border:1px solid rgba(255,212,0,.5);border-radius:999px;background:rgba(255,212,0,.08)}
-.hero-copy h1{font-size:clamp(30px,3.3vw,46px);line-height:1.19;font-weight:800;letter-spacing:-.045em;margin:16px 0 14px}
-.hero-copy h1 em{font-style:normal;color:var(--yellow)}
-.hero-copy p{color:#c9dee9;font-size:15.5px;line-height:1.75;max-width:540px;margin:0 0 18px;font-weight:400}
-.hero-copy p b{color:#fff;font-weight:700}
-.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
-.hero-chips span{font-size:13px;font-weight:600;padding:6px 13px 6px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#ecf5f9}
-.hero-chips span::before{content:"✓";color:var(--yellow);font-weight:800;margin-right:6px}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:15px;border-radius:999px;padding:13px 26px;border:0;cursor:pointer;letter-spacing:-.02em;line-height:1.2;font-family:inherit}
-.btn.y{background:var(--yellow);color:#152430;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.btn.y:hover{background:#ffe135}
-.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);font-weight:700}
-.btn.ghost:hover{background:rgba(255,255,255,.1)}
-.hero-art{position:relative;padding:10px 12px 0 0}
-.hero-art figure{margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 28px 60px rgba(0,0,0,.42);border:4px solid rgba(255,255,255,.16);transform:rotate(1.4deg);background:#ddd}
-.hero-art img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.price-flag{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--ink);border-radius:16px;padding:11px 16px 12px;box-shadow:0 12px 26px rgba(0,0,0,.28);line-height:1.3}
-.price-flag small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
-.price-flag b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em}
-.price-flag b em{font-style:normal;color:var(--teal)}
-.price-flag i{display:inline-block;font-style:normal;margin-top:4px;font-size:11.5px;font-weight:800;color:#0a6b3e;background:#e1f4e8;padding:2px 8px;border-radius:6px}
-.hero-stick{position:absolute;right:-6px;top:-8px;z-index:2;background:var(--coral);color:#fff;font-weight:800;font-size:15px;padding:9px 17px;border-radius:999px;transform:rotate(7deg);box-shadow:0 10px 22px rgba(0,0,0,.3);letter-spacing:-.02em}
+.hero{background:linear-gradient(180deg,#f8fafb 0%,#edf4f6 100%);border-bottom:1px solid #e4edf1}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center;padding:62px 24px 68px}
+.hero-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--teal);margin-bottom:16px}
+.hero h1{font-size:clamp(30px,3.5vw,46px);line-height:1.26;font-weight:800;letter-spacing:-.04em;margin:0 0 18px;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{font-size:15.5px;line-height:1.78;color:#56666e;margin:0 0 26px;max-width:520px}
+.hero p b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-notes{font-size:12.5px;color:#74838b;margin:22px 0 0}
+.hero-art{position:relative}
+.hero-art figure{margin:0;border-radius:24px;overflow:hidden;background:#e9edef;box-shadow:0 34px 60px -34px rgba(15,45,60,.38)}
+.hero-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-cap{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.94);border-radius:999px;padding:8px 16px;font-size:12.5px;color:var(--ink2);box-shadow:0 8px 20px rgba(15,40,50,.12)}
+.hero-cap b{color:var(--ink);font-weight:700;margin-left:4px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 24px;border-radius:12px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;border:1px solid transparent;letter-spacing:-.01em;transition:background .15s,border-color .15s,color .15s;line-height:1.2}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-d)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn.kakao{background:var(--kakao);color:#191919}
+.btn.kakao:hover{filter:brightness(.96)}
+.btn.outline{background:#fff;border-color:var(--line2);color:var(--ink)}
+.btn.outline:hover{border-color:var(--teal);color:var(--teal)}
 
 /* ============ perks ============ */
 .perks{background:#fff;border-bottom:1px solid var(--line)}
-.perks-row{display:grid;grid-template-columns:repeat(4,1fr)}
-.perk{display:flex;gap:11px;align-items:center;padding:17px 14px}
-.perk+.perk{border-left:1px solid var(--line)}
-.perk i{flex:none;width:36px;height:36px;border-radius:11px;background:var(--teal-50);color:var(--teal);display:grid;place-items:center;font-style:normal;font-size:17px}
-.perk b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.03em;line-height:1.35}
-.perk span{display:block;font-size:12px;color:var(--muted);line-height:1.45}
+.perks-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 24px}
+.perk{display:flex;gap:11px;align-items:center;min-width:0}
+.perk i{font-style:normal;flex:none;width:38px;height:38px;border-radius:11px;background:var(--teal-50);color:var(--teal);display:grid;place-items:center}
+.perk i svg{width:19px;height:19px}
+.perk b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.perk span{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:1px}
 
-/* ============ shop ============ */
-.shop{padding:46px 0 62px;background:var(--paper)}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:24px;flex-wrap:wrap}
-.sec-head .en{display:block;font-size:11.5px;font-weight:800;letter-spacing:.22em;color:var(--teal-l)}
-.sec-head h2{font-size:30px;font-weight:800;letter-spacing:-.045em;margin:5px 0 6px;line-height:1.25}
-.sec-head p{margin:0;color:var(--muted);font-size:14px}
-.sec-meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);white-space:nowrap}
-.sec-meta b{color:var(--teal);font-weight:800}
-.sec-meta .dot{width:3px;height:3px;border-radius:50%;background:#b3c3cc}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.card{background:#fff;border:1px solid #e4ebee;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative;cursor:pointer;transition:transform .22s,box-shadow .22s,border-color .22s;box-shadow:0 2px 6px rgba(12,45,60,.05)}
-.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 20px 38px rgba(8,40,55,.15);border-color:#cfe0e8}
-.card-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9edef}
-.card-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
-.card:hover .card-img img{transform:scale(1.055)}
-.badge{position:absolute;left:12px;top:12px;z-index:1;background:rgba(1,70,96,.93);color:#fff;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:8px;letter-spacing:-.01em}
-.tag{position:absolute;right:12px;top:12px;z-index:1;font-size:11px;font-weight:800;padding:5px 9px;border-radius:8px;letter-spacing:-.01em}
-.tag-y{background:var(--yellow);color:#152430}
-.tag-c{background:var(--coral);color:#fff}
-.tag-w{background:#fff;color:var(--teal);border:1px solid #cfe0e8}
-.card-body{padding:14px 15px 15px;display:flex;flex-direction:column;flex:1}
-.card h3{font-size:16px;font-weight:700;letter-spacing:-.035em;margin:0 0 5px;line-height:1.38}
-.card .spec{font-size:12.5px;color:var(--muted);margin:0;line-height:1.55}
-.card .price{margin-top:auto;padding-top:11px}
-.card .price b{display:block;font-size:20px;font-weight:800;color:var(--teal);letter-spacing:-.03em;line-height:1.25}
-.card .price b.ask{font-size:15.5px;letter-spacing:-.035em;color:var(--ink)}
-.card .price small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
-.card .more{display:block;text-align:center;margin-top:11px;background:var(--teal-50);color:var(--teal);font-size:13px;font-weight:700;padding:9px 8px;border-radius:10px;transition:background .2s,color .2s;letter-spacing:-.02em}
-.card:hover .more{background:var(--teal);color:#fff}
-.empty{text-align:center;padding:70px 20px;background:#fff;border:1px dashed var(--line-d);border-radius:20px;color:var(--muted)}
-.empty b{display:block;font-size:19px;color:var(--ink);margin-bottom:6px;font-weight:800}
-.empty button{margin-top:14px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font-weight:700;border-radius:999px;padding:10px 20px;cursor:pointer;font-size:14px}
+/* ============ sections ============ */
+.sec{padding:72px 0}
+.sec.soft{background:var(--soft)}
+.sec-head{text-align:center;margin-bottom:34px}
+.sec-en{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--teal);margin-bottom:8px}
+.sec-head h2{font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-.035em;margin:0 0 8px;color:var(--ink)}
+.sec-head p{font-size:14px;color:var(--muted);margin:0}
 
-/* ============ finishing ============ */
-.finishing{padding:54px 0 58px;background:#fff;border-top:1px solid var(--line)}
-.fin-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.fin{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:11px 11px 16px;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
-.fin:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(8,40,55,.13)}
-.fin-vis{height:152px;border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center;margin-bottom:13px}
-.fin-meta{padding:0 4px}
-.fin-no{display:block;font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--teal-l);margin-bottom:2px}
-.fin h3{font-size:17px;font-weight:800;letter-spacing:-.04em;margin:0 0 5px}
-.fin p{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
-/* 01 귀도리 */
-.vis-corner{background:linear-gradient(135deg,#01658b,#013f58)}
-.vc-cut{position:absolute;left:30px;right:30px;top:36px;bottom:36px;border:1.5px dashed rgba(255,255,255,.6);border-radius:3px}
-.vc-card{position:relative;width:118px;height:74px;background:linear-gradient(150deg,#fffefb,#f1ede4);border-radius:18px;box-shadow:0 12px 22px rgba(0,15,25,.38);display:grid;place-items:center}
-.vc-card span{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--teal)}
-.vc-card::before{content:"";position:absolute;left:10px;top:10px;width:10px;height:10px;border-left:3px solid var(--yellow);border-top:3px solid var(--yellow);border-radius:7px 0 0 0}
-.vc-card::after{content:"";position:absolute;right:10px;bottom:10px;width:10px;height:10px;border-right:3px solid var(--coral);border-bottom:3px solid var(--coral);border-radius:0 0 7px 0}
-/* 02 금박·은박 */
-.vis-foil{background:linear-gradient(135deg,#0e1f28,#22333e)}
-.vf-card{position:relative;width:124px;height:78px;background:linear-gradient(140deg,#182a34,#0a151b);border-radius:8px;box-shadow:0 12px 22px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.09);display:grid;place-items:center;overflow:hidden}
-.vf-t{font-size:17px;font-weight:800;letter-spacing:.26em;padding-left:.26em;background:linear-gradient(100deg,#8d6c2c 0%,#f8e5a6 24%,#c79f49 44%,#fff4d2 54%,#b78d3f 72%,#8d6c2c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
-.vf-card::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-70%;width:44%;background:linear-gradient(100deg,transparent,rgba(255,246,214,.5),transparent);transform:rotate(16deg);animation:sheen 3.6s ease-in-out infinite}
-@keyframes sheen{0%,55%{left:-70%}100%{left:140%}}
-.vf-silver{position:absolute;right:22px;bottom:18px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#f7f9fb,#a9b6bf 55%,#eef2f5);box-shadow:0 4px 10px rgba(0,0,0,.4)}
-/* 03 형압 */
-.vis-emboss{background:linear-gradient(135deg,#016b92,#01425d)}
-.ve-card{position:relative;width:124px;height:78px;border-radius:8px;background:linear-gradient(145deg,#016287,#014a66);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 22px rgba(0,10,18,.38);display:grid;place-items:center}
-.ve-t{font-size:19px;font-weight:800;letter-spacing:.14em;color:#016183;text-shadow:0 1.5px 0 rgba(255,255,255,.3),0 -1.5px 1.5px rgba(0,20,32,.7)}
-/* 04 접지 */
-.vis-fold{background:linear-gradient(135deg,#e3eef3,#bcd7e3)}
-.vfold{display:flex;width:158px;height:86px;border-radius:3px;overflow:hidden;box-shadow:0 14px 24px rgba(8,40,55,.28);transform:rotate(-2deg)}
-.vfold i{position:relative;flex:1;background:#fbfaf6;display:block}
-.vfold i::after{content:"";position:absolute;top:0;bottom:0;right:0;width:12px;background:linear-gradient(90deg,rgba(10,35,50,0),rgba(10,35,50,.16))}
-.vfold i:last-child::after{display:none}
-.vfold i::before{content:"";position:absolute;top:0;bottom:0;left:0;width:8px;background:linear-gradient(90deg,rgba(255,255,255,.65),rgba(255,255,255,0))}
-.vfold .p1 span{position:absolute;left:10px;top:10px;right:16px;height:22px;background:var(--teal);border-radius:2px}
-.vfold .p1 em{position:absolute;left:10px;bottom:12px;width:22px;height:22px;border-radius:50%;background:var(--coral);opacity:.9}
-.vfold .p2 span{position:absolute;left:12px;top:14px;width:30px;height:30px;border-radius:50%;border:2px solid #c39d52}
-.vfold .p2 em{position:absolute;left:12px;right:14px;bottom:16px;height:4px;background:#c8d2d7;border-radius:2px}
-.vfold .p3 span{position:absolute;left:12px;right:12px;bottom:10px;height:34px;background:var(--teal);border-radius:2px;opacity:.92}
-/* 05 부분코팅 */
-.vis-spot{background:linear-gradient(135deg,#232f36,#0f171c)}
-.vs-card{position:relative;width:124px;height:78px;border-radius:8px;background:linear-gradient(140deg,#1c2830,#111a20);box-shadow:0 12px 22px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden;display:grid;place-items:center}
-.vs-gloss{position:absolute;left:14px;top:11px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.8),rgba(255,255,255,.16) 46%,rgba(255,255,255,.02) 72%);border:1px solid rgba(255,255,255,.42);box-shadow:0 0 12px rgba(255,255,255,.18)}
-.vs-gloss::after{content:"";position:absolute;right:6px;bottom:5px;width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(255,212,0,.85);opacity:.85}
-.vs-t{position:absolute;right:11px;bottom:9px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#8fa2ad}
-.fin-note{margin:18px 0 0;font-size:12.5px;color:var(--muted);text-align:right}
+/* product cards */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px}
+.pgrid.best{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pcard{cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.pcard-img{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--soft);margin-bottom:12px;border:1px solid rgba(20,40,50,.04)}
+.pcard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.pcard:hover .pcard-img img{transform:scale(1.04)}
+.pcard:focus-visible .pcard-img{outline:2px solid var(--teal);outline-offset:2px}
+.pcard-name{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard-price{font-size:14.5px;font-weight:800;color:var(--ink);margin:3px 0 0;letter-spacing:-.01em}
+.pcard-price.ask{font-weight:500;color:var(--muted);font-size:13.5px}
 
-/* ============ flow ============ */
-.flow{padding:48px 0 54px;background:var(--paper)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px;display:flex;gap:15px;align-items:flex-start}
-.step i{flex:none;width:46px;height:46px;border-radius:14px;background:var(--teal);color:var(--yellow);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px;letter-spacing:.02em}
-.step b{display:block;font-size:17px;font-weight:800;letter-spacing:-.035em;margin:1px 0 4px}
-.step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.65}
+/* category chips */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 14px}
+.chip{appearance:none;border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer;letter-spacing:-.015em;line-height:1.3;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.res-line{text-align:center;font-size:12.5px;color:var(--muted);margin:0 0 28px}
+.res-line b{color:var(--ink);font-weight:700}
+.empty{text-align:center;padding:56px 0 12px;color:var(--muted);font-size:14px}
+.empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
+.empty button{margin-top:14px;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:9px 20px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.empty button:hover{border-color:var(--teal);color:var(--teal)}
 
-/* ============ trust ============ */
-.trust{padding:54px 0 60px;background:#fff;border-top:1px solid var(--line)}
-.trust-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;align-items:stretch}
-.tcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tcard{border:1px solid var(--line);border-radius:16px;padding:16px 17px;display:flex;gap:13px;align-items:flex-start;background:#fff}
-.tc-box{flex:none;width:104px;height:44px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;padding:5px 7px;background:#fff;overflow:hidden}
-.tc-box img{max-width:100%;max-height:100%;object-fit:contain;display:block}
-.tc-box.ico{width:44px;background:var(--teal-50);border-color:var(--teal-100);color:var(--teal);font-size:20px;font-weight:800}
-.tcard small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--teal-l);margin-bottom:2px}
-.tcard b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.035em;line-height:1.4}
-.tcard p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
-.trust-lead{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.7}
-.trust-lead b{color:var(--ink)}
-.daangn{background:linear-gradient(150deg,#fff6ec,#ffe2c4);border:1px solid #ffd2a8;border-radius:20px;padding:24px 24px 22px;display:flex;flex-direction:column}
-.daangn .en{font-size:11px;font-weight:800;letter-spacing:.2em;color:#d95c00}
-.daangn h3{font-size:23px;font-weight:800;letter-spacing:-.045em;line-height:1.3;margin:8px 0 8px}
-.daangn p{margin:0 0 16px;font-size:13.5px;color:#7a5636;line-height:1.65}
-.btn-daangn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;background:var(--daangn);color:#fff;border-radius:14px;padding:15px 16px;font-weight:800;font-size:15.5px;letter-spacing:-.02em;box-shadow:0 10px 22px rgba(255,111,15,.32);transition:transform .15s}
-.btn-daangn:hover{transform:translateY(-2px)}
-.daangn small{display:block;text-align:center;font-size:11.5px;color:#9a6f4b;margin-top:9px}
-.store-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;background:var(--teal-50);border:1px solid var(--teal-100);border-radius:14px;padding:12px 14px}
-.store-line p{margin:0;font-size:13px;font-weight:600;color:var(--ink);line-height:1.55}
-.btn-map{flex:none;display:inline-flex;align-items:center;gap:4px;background:var(--teal);color:#fff;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:800;letter-spacing:-.02em}
-.btn-map:hover{background:var(--teal-d)}
+/* finishing mini strip */
+.fin-strip{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 24px;display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
+.fin-strip>b{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.fin-strip ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;font-size:13px;color:var(--ink2)}
+.fin-strip li span{color:var(--teal);font-weight:600;margin-left:4px}
+.fin-strip p{margin:0;font-size:11.5px;color:var(--muted);flex-basis:100%}
+
+/* ============ about / store ============ */
+.about{padding:72px 0}
+.about-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:stretch}
+.acard{border:1px solid var(--line);border-radius:20px;padding:30px 32px;background:#fff}
+.acard h2{font-size:21px;font-weight:800;letter-spacing:-.03em;margin:4px 0 10px}
+.acard>p{font-size:14px;color:#5d6d76;line-height:1.75;margin:0 0 20px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.badge{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:var(--soft);min-width:0}
+.badge img{height:36px;width:auto;max-width:58px;object-fit:contain;flex:none}
+.badge small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.badge b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin:1px 0;letter-spacing:-.02em}
+.badge span{display:block;font-size:11.5px;color:var(--muted)}
+.store{display:flex;flex-direction:column}
+.store h3{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
+.store dl{display:grid;grid-template-columns:74px 1fr;gap:9px 10px;font-size:13.5px;margin:0 0 18px}
+.store dt{color:var(--muted)}
+.store dd{margin:0;color:var(--ink);font-weight:500;line-height:1.55}
+.store dd small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.store-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:12px;font-size:13.5px;font-weight:600;color:var(--ink);background:#fff;white-space:nowrap}
+.btn-line:hover{border-color:var(--teal);color:var(--teal)}
+.btn-line.dg{color:#e35d00;border-color:#f3c8a6}
+.btn-line.dg:hover{background:#fff5ee;border-color:var(--daangn);color:#e35d00}
 
 /* ============ footer ============ */
-footer{background:var(--teal-x);color:#8fa5b0;font-size:13px;padding:34px 0 36px}
-.f-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
-.f-logo img{height:44px;width:auto;display:block;margin-bottom:14px}
+footer{background:var(--soft);border-top:1px solid var(--line);padding:34px 0 26px;font-size:12.5px;color:var(--muted)}
+.f-top{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+.f-logo img{height:24px;width:auto;display:block;margin-bottom:12px}
 .f-biz{line-height:1.9;margin:0}
-.f-biz b{color:#dfeaf0;font-weight:600}
-.f-links{display:flex;flex-direction:column;gap:9px;min-width:190px}
-.f-links a{display:inline-flex;align-items:center;gap:6px;color:#d3e1e8;font-weight:600}
-.f-links a:hover{color:var(--yellow)}
-.f-links a.tel{color:var(--yellow);font-weight:800;font-size:17px;letter-spacing:.01em}
-.f-note{margin-top:22px;padding-top:15px;border-top:1px solid #1d3742;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#6e8691}
+.f-biz b{color:var(--ink2);font-weight:600}
+.f-links{display:flex;flex-direction:column;gap:7px;align-items:flex-end;font-size:12.5px}
+.f-links a:hover{color:var(--teal)}
+.f-note{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:22px;padding-top:16px;font-size:12px;flex-wrap:wrap}
 
-/* ============ floating ============ */
-.float{position:fixed;right:16px;bottom:20px;z-index:40;display:flex;flex-direction:column;gap:10px}
-.fbtn{width:60px;padding:10px 4px 9px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:800;letter-spacing:-.02em;box-shadow:0 12px 26px rgba(0,0,0,.28);line-height:1.15}
-.fbtn svg{width:22px;height:22px}
-.fbtn.kk{background:var(--kakao);color:#191919}
-.fbtn.tel{background:var(--teal);color:#fff}
-body.drawer-open .float,body.modal-open .float{display:none}
+/* ============ quick menu ============ */
+.quick{position:fixed;right:16px;bottom:20px;z-index:70;display:flex;flex-direction:column;gap:8px}
+.qbtn{width:58px;height:58px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff;border:1px solid var(--line);color:var(--ink2);font-size:10.5px;font-weight:600;letter-spacing:-.02em;box-shadow:0 6px 16px rgba(15,35,45,.10);cursor:pointer;text-align:center;line-height:1}
+.qbtn svg{width:18px;height:18px}
+.qbtn.kk{background:var(--yellow);border-color:var(--yellow);color:#1a1a1a}
+.qbtn:hover{border-color:var(--teal);color:var(--teal)}
+.qbtn.kk:hover{filter:brightness(.95);color:#1a1a1a}
 
 /* ============ modal ============ */
-.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px}
 .modal[hidden]{display:none}
-.modal-back{position:absolute;inset:0;background:rgba(5,22,32,.64);backdrop-filter:blur(3px)}
-.modal-panel{position:relative;z-index:1;background:#fff;border-radius:24px;width:min(1060px,96vw);max-height:94vh;overflow:auto;box-shadow:0 34px 90px rgba(0,0,0,.5);animation:pop .22s ease}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
-.m-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;grid-template-areas:"media info" "specs info";align-items:stretch}
-.m-media{grid-area:media;position:relative;background:#eef2f4}
+.modal-back{position:absolute;inset:0;background:rgba(12,25,32,.45)}
+.modal-panel{position:relative;background:#fff;border-radius:22px;width:min(1010px,100%);max-height:94vh;overflow:auto;box-shadow:0 40px 80px -20px rgba(8,25,35,.45);padding:30px 34px 22px}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--ink2);font-size:20px;line-height:1;cursor:pointer;z-index:3}
+.x:hover{background:#e7edf0;color:var(--ink)}
+
+/* product modal — 단순화: 좌 사진 / 우 옵션·금액 */
+.m-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);grid-template-areas:"media info" "extra info";gap:0 38px;align-items:start}
+.m-media-wrap{grid-area:media;align-self:start}
+.m-media{position:relative;border-radius:16px;overflow:hidden;background:var(--soft);border:1px solid rgba(20,40,50,.05)}
 .m-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.m-media .badge{left:16px;top:16px}
-.m-specwrap{grid-area:specs;background:#eef2f4;padding:0 18px 16px}
-.m-media-cap{margin:0;padding:0;font-size:11px;color:#7c8f9a;line-height:1.5}
-.m-info{grid-area:info;padding:20px 26px 20px;min-width:0}
-.m-cat{display:inline-block;background:var(--teal-50);color:var(--teal);font-size:12px;font-weight:800;padding:5px 11px;border-radius:8px;letter-spacing:-.01em}
-.m-info h3{font-size:25px;font-weight:800;letter-spacing:-.045em;margin:9px 0 7px;line-height:1.25}
-.m-desc{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 9px}
-.m-deal{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
-.m-deal span{font-size:12px;font-weight:700;color:#8a4a00;background:#fff3d1;border:1px solid #ffe08a;border-radius:8px;padding:4px 9px}
-.m-specs{display:grid;grid-template-columns:auto 1fr;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12px;background:#fff}
-.m-specs dt{padding:5px 10px;background:var(--paper);color:var(--muted);font-weight:600;white-space:nowrap;border-top:1px solid var(--line)}
-.m-specs dd{padding:5px 10px;margin:0;border-top:1px solid var(--line);color:var(--ink);font-weight:500;line-height:1.5}
-.m-specs dt:first-of-type,.m-specs dd:first-of-type{border-top:0}
-.m-opts{display:flex;flex-direction:column;gap:7px;margin-bottom:2px}
-.opt-l{display:block;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:3px;letter-spacing:-.02em}
-.opt-l em{font-style:normal;color:var(--muted);font-weight:500;margin-left:5px}
+.m-media-note{font-size:11.5px;color:var(--muted);margin:10px 2px 0;line-height:1.5}
+.m-info{grid-area:info;min-width:0}
+.m-extra{grid-area:extra;min-width:0;margin-top:14px;align-self:end}
+.m-extra .m-compare{margin-top:0}
+.m-cat{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+.m-info h3{font-size:21px;font-weight:800;letter-spacing:-.03em;margin:4px 0 15px;color:var(--ink);line-height:1.3}
+.m-opts{margin-bottom:15px}
+.opt-cols{columns:2;column-gap:18px}
+.opt-cols .opt-g{break-inside:avoid;margin:0 0 12px}
+.m-opts .opt-g.full{margin-top:2px}
+.opt-g{display:flex;flex-direction:column;gap:6px}
+.opt-l{font-size:12.5px;font-weight:700;color:var(--ink)}
+.opt-l em{font-style:normal;font-weight:500;color:var(--muted);margin-left:6px;font-size:11.5px}
 .opt-c{display:flex;flex-wrap:wrap;gap:6px}
-.opt{appearance:none;border:1.5px solid var(--line-d);background:#fff;color:var(--ink);font-size:13px;font-weight:600;padding:5px 10px;border-radius:9px;cursor:pointer;line-height:1.3;transition:border-color .15s,color .15s,background .15s;letter-spacing:-.02em}
-.opt:hover{border-color:var(--teal-l);color:var(--teal)}
-.opt.on{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 14px rgba(1,86,119,.25)}
-.opt small{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:1px}
-.opt.on small{opacity:.9}
-.opt.addon{display:inline-flex;align-items:center;gap:7px}
-.opt.addon::before{content:"";width:16px;height:16px;border:1.5px solid var(--line-d);border-radius:4px;background:#fff;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;line-height:1;color:#152430}
-.opt.addon.on::before{content:"✓";background:var(--yellow);border-color:var(--yellow)}
-.opt.addon .ap{font-weight:700}
-.opt.addon.on .ap{color:#fff}
-.addon-note{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
-.m-pricebox{margin-top:6px;border-top:2px solid var(--ink);padding-top:9px}
-.mp-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.mp-l small{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.mp-l b{display:block;font-size:29px;font-weight:800;color:var(--teal);letter-spacing:-.04em;line-height:1.2}
-.mp-l b.ask{font-size:23px;color:var(--ink)}
-.mp-l span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
-.m-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.m-actions .btn{border-radius:12px;padding:13px 10px;font-size:14.5px;width:100%}
-.m-actions .primary{grid-column:1/-1;background:var(--teal);color:#fff}
-.m-actions .primary:hover{background:var(--teal-d)}
-.m-actions .kakao{background:var(--kakao);color:#191919}
-.m-actions .outline{background:#fff;border:1.5px solid var(--teal);color:var(--teal);font-weight:700}
-.x{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);border:1px solid var(--line);font-size:22px;line-height:1;cursor:pointer;color:var(--ink);display:grid;place-items:center;padding:0}
-.modal-panel>.x{position:absolute;right:14px;top:14px;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.opt{appearance:none;border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer;line-height:1.3;text-align:center;letter-spacing:-.01em;transition:border-color .12s,background .12s,color .12s}
+.opt small{display:block;font-size:10.5px;color:var(--muted);font-weight:400;margin-top:1px}
+.opt:hover{border-color:var(--teal)}
+.opt.on{border-color:var(--teal);background:var(--teal-50);color:var(--teal);font-weight:700;box-shadow:inset 0 0 0 1px var(--teal)}
+.opt.on small{color:var(--teal)}
+.addon-note{font-size:11.5px;color:var(--muted);margin:2px 0 0;line-height:1.5}
+.m-pricebox{border-top:1px solid var(--line);padding-top:14px}
+.mp-l small{display:block;font-size:12px;color:var(--muted)}
+.mp-l b{display:block;font-size:31px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.2;margin:2px 0}
+.mp-l b.ask{font-size:24px;color:var(--muted);font-weight:700}
+.mp-l span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+.m-actions{display:flex;gap:8px;margin-top:14px}
+.m-actions .btn{height:48px;padding:0 16px;font-size:14.5px;flex:1 1 0;white-space:nowrap;min-width:0}
+.m-sub-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.m-sub-links a,.m-sub-links button{background:none;border:0;padding:0;font:inherit;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.m-sub-links a:hover,.m-sub-links button:hover{color:var(--teal)}
+.m-compare{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfcfc}
+.m-compare[hidden]{display:none}
+.m-compare-h{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:9px}
+.m-compare-h em{font-style:normal;font-weight:500;color:var(--muted);font-size:11.5px;margin-left:6px}
+.m-compare-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-compare-c{font-size:11.5px;line-height:1.65;color:#5d6d76;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.m-compare-c b{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink);margin-bottom:3px}
+.m-compare-c b i{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:5px;padding:1px 6px}
+.m-compare-c strong{color:var(--ink)}
+.m-care{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--ink2)}
+.m-extra .m-compare + .m-care{margin-top:14px}
+.m-care summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.m-care summary::-webkit-details-marker{display:none}
+.m-care summary em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}
+.care-list{margin:8px 0 0;padding-left:18px;font-size:11.5px;line-height:1.7;color:#5d6d76}
+.care-list li{margin-bottom:3px}
+.care-list b{color:var(--ink);font-weight:600}
+.m-foot{font-size:11px;color:var(--muted);margin:14px 0 0;text-align:center}
 
-/* ============ drawer ============ */
-.drawer{position:fixed;inset:0;z-index:90}
+/* ============ cart drawer ============ */
+.drawer{position:fixed;inset:0;z-index:130}
 .drawer[hidden]{display:none}
-.drawer-back{position:absolute;inset:0;background:rgba(5,22,32,.58)}
-.drawer-panel{position:absolute;right:0;top:0;bottom:0;width:min(430px,95vw);background:#fff;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.32);animation:slide .25s ease}
-@keyframes slide{from{transform:translateX(44px);opacity:.5}to{transform:none;opacity:1}}
-.d-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);background:var(--teal);color:#fff}
-.d-head b{font-size:20px;font-weight:800;letter-spacing:-.04em;display:flex;align-items:center;gap:7px}
-.d-head i{font-style:normal;min-width:24px;height:24px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:800;display:grid;place-items:center;padding:0 7px}
-.d-head .x{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
-.d-body{flex:1;overflow:auto;padding:6px 20px 14px}
-.d-empty{text-align:center;padding:56px 12px 40px;color:var(--muted)}
-.d-empty .ico{width:70px;height:70px;border-radius:50%;background:var(--teal-50);display:grid;place-items:center;margin:0 auto 14px;color:var(--teal)}
-.d-empty b{display:block;color:var(--ink);font-size:17px;font-weight:800;margin-bottom:4px}
-.d-empty button{margin-top:14px;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;cursor:pointer;font-size:14px}
-.d-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);position:relative}
-.d-item img{width:78px;height:59px;object-fit:cover;border-radius:10px;flex:none;background:#eef2f4}
+.drawer-back{position:absolute;inset:0;background:rgba(12,25,32,.45)}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(8,25,35,.25)}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.d-head b{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-.02em}
+.d-head i{font-style:normal;font-size:12px;font-weight:700;background:var(--teal);color:#fff;border-radius:999px;padding:1px 8px;min-width:22px;text-align:center}
+.d-head .x{position:static}
+.d-body{flex:1;overflow:auto;padding:6px 22px}
+.d-empty{padding:56px 0;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+.d-empty .ico{width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 14px;color:#9fb0b9}
+.d-empty b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:4px}
+.d-empty button{margin-top:14px;border:0;background:var(--teal);color:#fff;border-radius:999px;padding:10px 20px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+.d-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.d-item img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--soft);flex:none}
 .d-info{flex:1;min-width:0}
-.d-name{font-size:14.5px;font-weight:700;letter-spacing:-.03em;margin:0 0 3px;padding-right:22px;line-height:1.35}
-.d-opt{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
-.d-price{font-size:15px;font-weight:800;color:var(--teal);margin-top:5px;letter-spacing:-.02em}
-.d-price.ask{color:var(--ink);font-size:13px;font-weight:700}
-.d-price small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;margin-top:1px}
-.d-del{position:absolute;right:0;top:13px;border:0;background:none;color:var(--muted);font-size:19px;cursor:pointer;line-height:1;padding:2px 4px}
-.d-foot{border-top:1px solid var(--line);padding:14px 20px 18px;background:var(--paper)}
-.d-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.d-total span{font-size:13px;color:var(--muted);font-weight:700}
-.d-total b{font-size:25px;font-weight:800;color:var(--teal);letter-spacing:-.03em}
-.d-total-note{font-size:11.5px;color:var(--muted);margin:3px 0 0;line-height:1.5}
-.btn.kakao.big{display:block;width:100%;margin-top:11px;padding:15px;border-radius:14px;font-size:15.5px;font-weight:800;text-align:center;border:0;cursor:pointer;background:var(--kakao);color:#191919;box-shadow:0 8px 18px rgba(224,196,0,.34)}
-.btn.kakao.big:hover{background:#ffec4d}
-.btn.kakao.big[disabled]{opacity:.45;cursor:not-allowed}
-.d-sub{display:flex;justify-content:center;gap:16px;margin-top:9px;font-size:12.5px}
-.d-sub button{border:0;background:none;color:var(--teal);font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
-.d-sub a{color:var(--teal);font-weight:700;text-decoration:underline}
-.d-msg{font-size:12.5px;color:#0a6b3e;font-weight:700;min-height:1.2em;margin:8px 0 0;text-align:center}
-.d-note{font-size:11.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.d-name{font-size:13.5px;font-weight:700;margin:0 0 2px;color:var(--ink)}
+.d-opt{font-size:11.5px;color:var(--muted);margin:0 0 4px;line-height:1.5}
+.d-price{font-size:13.5px;font-weight:700;margin:0;color:var(--ink)}
+.d-price.ask{color:var(--muted);font-weight:500}
+.d-price small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.d-del{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-size:15px;line-height:1}
+.d-del:hover{border-color:#e9a3a3;color:#d53a3a}
+.d-foot{border-top:1px solid var(--line);padding:16px 22px 18px;background:#fff}
+.d-total{display:flex;justify-content:space-between;align-items:center}
+.d-total span{font-size:13px;color:var(--ink2)}
+.d-total b{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.d-total-note{font-size:11.5px;color:var(--muted);margin:4px 0 12px}
+.btn.kakao.big{width:100%;height:48px;font-size:14.5px}
+.btn.kakao.big:disabled{opacity:.45;cursor:not-allowed}
+.d-sub{display:flex;justify-content:center;gap:18px;margin-top:10px;font-size:12.5px}
+.d-sub button{background:none;border:0;padding:0;font:inherit;color:var(--ink2);cursor:pointer;text-decoration:underline}
+.d-sub a{color:var(--ink2);text-decoration:underline}
+.d-msg{font-size:12px;color:var(--teal);margin:8px 0 0}
+.d-msg:empty{display:none}
+.d-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 10px}
+.proof-pill{width:100%;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font:inherit;font-size:12px;font-weight:600;background:#fff;cursor:pointer;color:var(--ink)}
+.proof-pill:hover{border-color:var(--teal);color:var(--teal)}
 
-/* ============ toast ============ */
-.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+/* ============ ny notice modal ============ */
+.ny-modal-panel{width:min(560px,100%);padding:20px;text-align:center}
+.ny-modal-panel img{width:100%;border-radius:12px;display:block}
+.ny-modal-cap{font-size:12px;color:var(--ink2);margin:12px 0 0}
+.ny-modal-cap b{color:var(--ink)}
+
+/* ============ proof modal ============ */
+.proof-panel{width:min(1080px,100%);padding:30px 32px 24px}
+.proof-head{margin-bottom:16px;padding-right:44px}
+.proof-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--teal)}
+.proof-head h3{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:4px 0 4px}
+.proof-sec{font-size:12px;color:var(--muted);margin:0}
+.proof-body{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px}
+.proof-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.proof-drop{border:1.5px dashed var(--line2);border-radius:14px;background:var(--soft);padding:18px 14px;text-align:center;cursor:pointer}
+.proof-drop.drag{border-color:var(--teal);background:var(--teal-50)}
+.proof-drop b{display:block;font-size:13px;color:var(--ink);margin-bottom:3px}
+.proof-drop span{display:block;font-size:11px;color:var(--muted)}
+.proof-drop em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:8px}
+.proof-drop em a{color:var(--teal);text-decoration:underline;font-weight:600}
+.btn.proof-pick{margin-top:10px;height:38px;padding:0 16px;font-size:12.5px;border:0;background:var(--teal);color:#fff;border-radius:9px;font-weight:600;cursor:pointer}
+.proof-file{font-size:11.5px;color:var(--ink2);margin:0;word-break:break-all}
+.proof-ctl h4{font-size:12px;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.proof-sizes{display:flex;flex-wrap:wrap;gap:5px}
+.proof-sizes button{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:6px 9px;font-size:11.5px;cursor:pointer;font-family:inherit;color:var(--ink2)}
+.proof-sizes button.on{border-color:var(--teal);background:var(--teal-50);color:var(--teal);font-weight:700}
+.proof-custom{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.proof-custom[hidden]{display:none}
+.proof-custom input{width:56px;height:30px;border:1px solid var(--line2);border-radius:7px;padding:0 5px;font:inherit;font-size:12px}
+.proof-toggles{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px;color:var(--ink2)}
+.proof-toggles label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.proof-legend{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);margin-top:8px}
+.proof-legend i{display:inline-block;width:14px;height:0;border-top:2px dashed currentColor;margin-left:8px}
+.proof-legend i:first-child{margin-left:0}
+.lg-b{color:#0b6fd6}
+.lg-r{color:#e01f2d;border-top-style:solid!important}
+.lg-g{color:#0a8f4d}
+.proof-zoom{display:flex;align-items:center;gap:6px}
+.proof-zoom button{width:30px;height:30px;border:1px solid var(--line2);background:#fff;border-radius:8px;cursor:pointer;font-size:15px;line-height:1;color:var(--ink2)}
+.proof-zoom button.pz-fit{width:auto;padding:0 10px;font-size:11.5px}
+.proof-zoom b{font-size:12px;min-width:44px;text-align:center}
+.proof-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.proof-result{border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.55;border:1px solid var(--line)}
+.proof-result b{display:block;font-size:13.5px}
+.proof-result small{font-size:11.5px;color:var(--muted)}
+.proof-result.idle{background:var(--soft)}
+.proof-result.ok{background:#eefaf3;border-color:#bfe5cf;color:#0a6b3a}
+.proof-result.ok small{color:#3d7a58}
+.proof-result.warn{background:#fff8e8;border-color:#f1dca6;color:#8a5b00}
+.proof-result.warn small{color:#8a6d2c}
+.proof-result.bad{background:#fff0f0;border-color:#f2c3c3;color:#b11f1f}
+.proof-result.bad small{color:#9a5a5a}
+.proof-stage{flex:1;min-height:260px;max-height:440px;border:1px solid var(--line);border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:auto;padding:12px}
+.proof-stage canvas{display:block;background:#fff;border-radius:4px;box-shadow:0 4px 14px rgba(20,40,50,.12)}
+.proof-note{font-size:12.5px;color:var(--muted);max-width:430px;text-align:center;line-height:1.65;padding:16px}
+.proof-note[hidden]{display:none}
+.proof-note b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}
+.proof-note-act{margin-top:12px}
+.proof-confirm{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.proof-confirm span{color:var(--muted)}
+.proof-confirm.disabled{opacity:.45;cursor:default}
+.proof-done{font-size:12px;color:#0a6b3a;margin:0}
+.proof-bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.proof-care h4{font-size:12.5px;margin:0 0 4px}
+.proof-foot{display:flex;flex-direction:column;justify-content:space-between;gap:10px;align-items:flex-start}
+.proof-foot-note{font-size:11.5px;color:var(--muted);line-height:1.6}
+.proof-kk{height:42px;font-size:13px;padding:0 18px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);background:#14232b;color:#fff;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:200;max-width:calc(100vw - 40px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* ===== 신정 휴무 안내 배너 (data-until 지나면 자동 숨김) ===== */
-.ny{background:#edf5f8;border-bottom:1px solid #cfe2ea;color:var(--ink)}
-.ny[hidden]{display:none}
-.ny .wrap{display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;min-height:42px;padding:7px 24px;font-size:14px;font-weight:500;line-height:1.5;letter-spacing:-.01em;text-align:center}
-.ny .ny-t b{color:var(--teal);font-weight:800}
-.ny .ny-t .ny-off{color:var(--coral-d);font-weight:800}
-.ny .ny-btn{flex:none;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:999px;padding:3px 13px;font:inherit;font-size:12.5px;font-weight:700;line-height:1.55;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
-.ny .ny-btn:hover{background:transparent;color:var(--teal)}
-.ny .ny-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-@media(max-width:640px){.ny .wrap{font-size:13px;gap:5px 10px;padding:8px 14px}.ny .ny-btn{padding:2px 11px;font-size:12px}}
-/* 신정 휴무 안내문 모달 (안내문 보기) */
-.ny-modal-panel{width:min(680px,94vw);padding:14px 14px 12px;background:#fff}
-.ny-modal-panel .x{position:absolute;right:12px;top:12px;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.16)}
-.ny-modal-panel img{display:block;width:100%;height:auto;border-radius:12px;background:#eef2f4}
-.ny-modal-cap{margin:10px 4px 2px;font-size:13px;color:var(--muted);text-align:center;line-height:1.55}
-.ny-modal-cap b{color:var(--teal)}
-
-/* ============ 교정 미리보기 · 접수 주의사항 · 합판/독판 ============ */
-.proof-pill{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font-weight:800;font-size:12.5px;letter-spacing:-.02em;border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap;line-height:1.3}
-.proof-pill:hover{background:var(--teal);color:#fff}
-.d-proof{display:flex;width:100%;justify-content:center;margin-top:9px;padding:9px 10px;font-size:12.5px}
-.m-filebox{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 6px;background:var(--teal-50);border:1px solid var(--teal-100);border-radius:12px;padding:9px 11px}
-.m-filebox-l b{display:block;font-size:12.5px;font-weight:800;color:var(--teal);letter-spacing:-.02em;line-height:1.3}
-.m-filebox-l span{display:block;font-size:11px;color:var(--muted);line-height:1.45}
-.btn-proof{flex:none;appearance:none;border:0;background:var(--teal);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:-.02em;border-radius:9px;padding:9px 12px;cursor:pointer;box-shadow:0 5px 12px rgba(1,86,119,.22);line-height:1.3}
-.btn-proof:hover{background:var(--teal-d)}
-.m-compare{margin:8px 0 6px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.m-compare-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:12px;font-weight:800;color:var(--ink);padding:7px 11px;background:var(--paper);border-bottom:1px solid var(--line);letter-spacing:-.02em}
-.m-compare-h em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted)}
-.m-compare-g{display:grid;grid-template-columns:1fr 1fr}
-.m-compare-c{padding:9px 11px 10px;font-size:11.5px;line-height:1.55;color:var(--muted)}
-.m-compare-c+.m-compare-c{border-left:1px solid var(--line)}
-.m-compare-c b{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:3px;letter-spacing:-.02em}
-.m-compare-c b i{font-style:normal;display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;line-height:1.3}
-.m-compare-c.bulk b i{background:#e1f4e8;color:#0a6b3e}
-.m-compare-c.solo b i{background:#fff3d1;color:#8a4a00}
-.m-compare-c strong{color:var(--ink);font-weight:800}
-.m-care{margin:6px 0 0;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12px}
-.m-care summary{list-style:none;cursor:pointer;padding:8px 11px;font-weight:800;font-size:12px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px;letter-spacing:-.02em}
-.m-care summary::-webkit-details-marker{display:none}
-.m-care summary em{font-style:normal;font-weight:700;font-size:11px;color:var(--teal);white-space:nowrap}
-.m-care[open] summary em{color:var(--muted)}
-.care-list{margin:0;padding:0 12px 10px 26px;color:var(--muted);font-size:11.5px;line-height:1.55}
-.care-list li{margin:4px 0;padding-left:1px}
-.care-list b{color:var(--ink);font-weight:700}
-.care-list li::marker{color:var(--teal);font-weight:800}
-.care-list.plain{padding:0 0 2px 20px;font-size:12px}
-.modal.proof-modal{z-index:110}
-.proof-panel{width:min(1040px,96vw)}
-.proof-head{padding:18px 22px 11px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f1f8fb,#fff)}
-.proof-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--teal-l)}
-.proof-head h3{margin:3px 0 3px;font-size:22px;font-weight:800;letter-spacing:-.045em;line-height:1.25;padding-right:44px}
-.proof-sec{margin:0;font-size:12px;font-weight:700;color:#0a6b3e}
-.proof-body{display:grid;grid-template-columns:278px minmax(0,1fr);gap:14px;padding:14px 22px 4px}
-.proof-side{display:flex;flex-direction:column;gap:8px;min-width:0}
-.proof-drop{position:relative;border:1.5px dashed var(--teal-l);border-radius:14px;background:var(--teal-50);padding:11px 11px 10px;text-align:center;cursor:pointer}
-.proof-drop.drag{background:#d8ecf5;border-color:var(--teal)}
-.proof-drop b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-.proof-drop span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
-.proof-pick{margin-top:8px;background:var(--teal);color:#fff;border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:800}
-.proof-pick:hover{background:var(--teal-d)}
-.proof-drop em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:7px;line-height:1.45}
-.proof-drop em a{color:var(--teal);font-weight:800;text-decoration:underline}
-.proof-file{font-size:11.5px;font-weight:700;color:var(--teal);word-break:break-all;line-height:1.4;margin:0}
-.proof-ctl{border:1px solid var(--line);border-radius:12px;padding:8px 10px 9px;background:#fff}
-.proof-ctl h4{margin:0 0 5px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em}
-.proof-sizes{display:flex;flex-wrap:wrap;gap:5px}
-.proof-sizes button{appearance:none;border:1.5px solid var(--line-d);background:#fff;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.35;letter-spacing:-.02em}
-.proof-sizes button:hover{border-color:var(--teal-l);color:var(--teal)}
-.proof-sizes button.on{background:var(--teal);border-color:var(--teal);color:#fff}
-.proof-custom{display:flex;gap:5px;align-items:center;margin-top:6px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
-.proof-custom[hidden]{display:none}
-.proof-custom input{width:60px;border:1.5px solid var(--line-d);border-radius:7px;padding:4px 6px;font:inherit;font-size:12px;text-align:right}
-.proof-toggles{display:flex;flex-wrap:wrap;gap:4px 12px}
-.proof-toggles label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer}
-.proof-toggles input{accent-color:var(--teal);width:15px;height:15px;margin:0}
-.proof-legend{margin-top:5px;font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.proof-legend i{display:inline-block;width:14px;height:0;border-top:2px solid;vertical-align:middle;margin-left:5px}
-.proof-legend i:first-child{margin-left:0}
-.proof-legend .lg-b{border-color:#0b6fd6;border-top-style:dashed}
-.proof-legend .lg-r{border-color:#e01f2d}
-.proof-legend .lg-g{border-color:#0a8f4d;border-top-style:dashed}
-.proof-zoom{display:flex;align-items:center;gap:6px}
-.proof-zoom button{min-width:30px;height:28px;border:1.5px solid var(--line-d);background:#fff;border-radius:8px;font-size:15px;font-weight:800;cursor:pointer;line-height:1;padding:0 6px;color:var(--ink)}
-.proof-zoom button:hover{border-color:var(--teal-l);color:var(--teal)}
-.proof-zoom b{font-size:12px;min-width:44px;text-align:center}
-.proof-zoom .pz-fit{font-size:11.5px;font-weight:700}
-.proof-main{min-width:0;display:flex;flex-direction:column;gap:8px}
-.proof-result{border-radius:12px;padding:8px 12px 9px;font-size:12px;line-height:1.5;border:1px solid var(--line);background:var(--paper);color:var(--muted)}
-.proof-result b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
-.proof-result small{display:block;font-size:11.5px;line-height:1.5}
-.proof-result.ok{background:#e7f6ec;border-color:#bfe3cc;color:#0a6b3e}
-.proof-result.warn{background:#fff4df;border-color:#f5d79a;color:#8a4a00}
-.proof-result.bad{background:#fdeaea;border-color:#f3bfc4;color:#b21f32}
-.proof-stage{position:relative;background:#eef2f4;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:300px;max-height:58vh;overflow:auto;display:flex}
-.proof-stage canvas{margin:auto;flex:none;display:block;border-radius:3px;box-shadow:0 6px 18px rgba(8,40,55,.2);background:#fff}
-.proof-stage canvas[hidden]{display:none}
-.proof-note{margin:auto;max-width:360px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.65;padding:10px 4px}
-.proof-note[hidden]{display:none}
-.proof-note b{display:block;color:var(--ink);font-size:14px;font-weight:800;margin-bottom:4px}
-.proof-note-act{margin-top:10px;display:flex;justify-content:center}
-.proof-note-act .btn{background:var(--kakao);color:#191919;font-size:13.5px;padding:10px 18px;border-radius:12px}
-.proof-confirm{display:flex;align-items:center;gap:8px;border:1.5px solid var(--teal-100);background:var(--teal-50);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.35}
-.proof-confirm input{width:18px;height:18px;accent-color:var(--teal);margin:0;flex:none}
-.proof-confirm span{font-weight:600;color:var(--muted);font-size:11.5px}
-.proof-confirm.on{background:#e7f6ec;border-color:#bfe3cc;color:#0a6b3e}
-.proof-confirm.disabled{opacity:.55;cursor:not-allowed}
-.proof-done{margin:0;font-size:12px;font-weight:700;color:#0a6b3e;line-height:1.5}
-.proof-done[hidden]{display:none}
-.proof-bottom{padding:10px 22px 18px}
-.proof-care{border:1px solid var(--line);border-radius:14px;background:#fff;padding:2px 13px 9px}
-.proof-care h4{margin:9px 0 2px;font-size:13px;font-weight:800;letter-spacing:-.02em}
-.proof-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
-.proof-foot-note{font-size:11px;color:var(--muted);line-height:1.5;flex:1;min-width:200px}
-.proof-kk{background:var(--kakao);color:#191919;border-radius:12px;padding:11px 18px;font-size:13.5px;font-weight:800;white-space:nowrap}
-
 /* ============ responsive ============ */
-@media(max-width:1160px){
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hd-tel{display:none}
-  .fin-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1080px){
+  .pgrid,.pgrid.best{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-grid{gap:36px}
 }
-@media(max-width:1000px){
-  .hero-grid{gap:28px}
-  .perks-row{grid-template-columns:repeat(2,1fr)}
-  .perk:nth-child(3){border-left:0}
-  .perk:nth-child(n+3){border-top:1px solid var(--line)}
-  .fin-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .trust-grid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .m-grid{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"media" "info" "specs"}
-  .m-media img{aspect-ratio:16/10}
-  .m-specwrap{padding:0 22px 18px}
-  .m-info{padding:20px 22px 20px}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding:32px 16px 40px;gap:26px}
+  .hero p{max-width:none}
+  .hero-art{order:-1}
+  .about-grid{grid-template-columns:1fr}
+  .m-grid{grid-template-columns:minmax(0,320px) minmax(0,1fr);grid-template-areas:"media info" "extra info";gap:0 24px}
+  .proof-body{grid-template-columns:230px minmax(0,1fr)}
+  .proof-bottom{grid-template-columns:1fr}
+  .mega-in{grid-template-columns:210px 1fr;padding:20px 22px 22px}
+  .mega-in.simple{grid-template-columns:240px 1fr}
+  .mega-prev-img{width:170px}
 }
-@media(max-width:760px){
+@media (max-width:900px){
+  body{padding-bottom:66px}
+  .quick{left:0;right:0;bottom:0;flex-direction:row;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(15,35,45,.07);backdrop-filter:blur(6px)}
+  .qbtn{flex:1;width:auto;height:46px;flex-direction:row;gap:7px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:none}
+  .qbtn svg{width:16px;height:16px}
+  .qbtn.blog,.qbtn.top{display:none}
+  .toast{bottom:76px}
+  .hero-art img{height:clamp(210px,46vw,410px);object-fit:cover}
+}
+@media (max-width:760px){
+  html{scroll-padding-top:120px}
   .wrap{padding:0 16px}
-  .util{display:none}
-  .hd-row{height:auto;flex-wrap:wrap;padding:10px 0 10px;gap:8px 10px;row-gap:9px}
-  .logo img{height:36px}
-  .hd-actions{gap:7px;margin-left:auto}
-  .btn-kk{padding:7px 10px 7px 8px;gap:6px}
-  .btn-kk small{display:none}
-  .btn-kk b{font-size:12.5px}
-  .btn-kk svg{width:19px;height:19px}
-  .btn-cart{padding:9px 11px;gap:6px}
-  .btn-cart span{display:none}
-  .btn-cart svg{width:20px;height:20px}
-  .search{order:3;flex:1 0 100%;max-width:none;margin:0}
-  .search input{height:44px;font-size:14.5px}
-  .cat{padding:12px 16px 13px;font-size:14.5px}
-  .subcats-row{padding:7px 16px;gap:5px}
-  .subcat{font-size:12.5px;padding:5px 12px}
-  .hero-grid{grid-template-columns:1fr;padding-top:24px;padding-bottom:28px;gap:22px}
-  .hero-copy h1{font-size:30px;margin:12px 0 10px}
-  .hero-copy p{font-size:14.5px;margin-bottom:14px}
-  .hero-art{padding:6px 6px 0 0}
-  .price-flag{left:10px;bottom:10px;padding:9px 12px 10px}
-  .price-flag b{font-size:17px}
-  .hero-stick{font-size:13px;padding:7px 13px;right:2px;top:-6px}
-  .perk{padding:13px 10px;gap:9px}
-  .perk i{width:32px;height:32px;font-size:15px}
-  .perk b{font-size:13px}
-  .perk span{font-size:11px}
-  .shop{padding:30px 0 44px}
-  .sec-head h2{font-size:24px}
-  .sec-head p{font-size:13px}
-  .sec-meta{font-size:12px;white-space:normal}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .card{border-radius:14px}
-  .card-body{padding:10px 10px 11px}
-  .card h3{font-size:13.5px;letter-spacing:-.03em;margin-bottom:3px}
-  .card .spec{font-size:11px;line-height:1.45}
-  .card .price{padding-top:8px}
-  .card .price b{font-size:16.5px}
-  .card .price b.ask{font-size:12.5px}
-  .card .price small{font-size:10px;line-height:1.4}
-  .card .more{font-size:11.5px;margin-top:8px;padding:7px 4px;border-radius:8px}
-  .badge{left:8px;top:8px;font-size:10px;padding:4px 7px;border-radius:6px}
-  .tag{right:8px;top:8px;font-size:10px;padding:4px 7px}
-  .finishing{padding:36px 0 40px}
-  .fin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .fin-vis{height:118px}
-  .fin h3{font-size:15px}
-  .fin p{font-size:11.5px}
-  .fin-note{text-align:left}
-  .flow{padding:34px 0 38px}
-  .tcards{grid-template-columns:1fr}
-  .trust{padding:36px 0 42px}
-  .daangn h3{font-size:20px}
-  .float{bottom:14px;right:10px;gap:8px}
-  .fbtn{width:52px;border-radius:15px;font-size:10.5px;padding:8px 2px 7px}
-  .fbtn svg{width:19px;height:19px}
+  .util-row{min-height:34px;font-size:11.5px}
+  .util-note{display:none}
+  .util-links{gap:14px;margin-left:0;justify-content:flex-end;width:100%}
+  .ny{font-size:12px}
+  .ny-row{min-height:34px;gap:6px}
+  .hd-main{display:flex;flex-wrap:wrap;align-items:center;height:auto;padding:10px 0 12px;row-gap:10px;gap:8px}
+  .hd-logo{order:0;justify-content:flex-start}
+  .hd-logo img{height:34px}
+  .hd-left{order:1;margin-left:auto;gap:8px}
+  .hd-tel{display:none}
+  .hd-kk{font-size:12px;padding:6px 11px 6px 9px}
+  .hd-right{order:2;flex-basis:100%}
+  .search{max-width:none}
+  .gnb-row{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .gnb-row::-webkit-scrollbar{display:none}
+  .gnb-item{flex:none}
+  .gnb-btn{padding:12px 14px;font-size:14.5px}
+  .gnb-btn[aria-current="true"]::after,.gnb-item.open .gnb-btn::after{left:14px;right:14px}
+  .mega{left:0;right:0;transform:none;width:auto;border-radius:0 0 18px 18px;max-height:calc(100vh - 150px);overflow:auto}
+  .mega.open{animation:megaInM .16s ease}
+  .mega-in,.mega-in.simple{grid-template-columns:1fr;padding:14px 16px 18px;gap:12px}
+  .mega-list{border-right:0;padding-right:0}
+  .mega-li{padding:10px 10px}
+  .mega-all{padding:8px 10px 0;margin-top:2px}
+  .mega-cards{padding-left:0;border-top:1px solid var(--line);padding-top:14px;gap:8px}
+  .mega-card b{font-size:12.5px}
+  .mega-card span.mega-price{font-size:12px}
+  .mega-prev{display:none}
+  .hero h1{font-size:30px}
+  .hero p{font-size:14px}
+  .hero-cap{left:10px;bottom:10px;font-size:11.5px;padding:6px 12px}
+  .perks-row{grid-template-columns:1fr 1fr;gap:12px 10px;padding:16px}
+  .perk i{width:32px;height:32px;border-radius:9px}
+  .perk i svg{width:17px;height:17px}
+  .perk b{font-size:12.5px}
+  .perk span{font-size:10.5px}
+  .sec{padding:48px 0}
+  .sec-head{margin-bottom:24px}
+  .pgrid,.pgrid.best{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .pcard-img{border-radius:12px;margin-bottom:9px}
+  .pcard-name{font-size:13.5px}
+  .pcard-price{font-size:13px}
+  .pcard-price.ask{font-size:12.5px}
+  .chip{padding:7px 14px;font-size:12.5px}
+  .fin-strip{padding:14px 16px;gap:8px 16px}
+  .fin-strip ul{gap:4px 14px;font-size:12px}
+  .about{padding:48px 0}
+  .acard{padding:22px 18px}
+  .badges{grid-template-columns:1fr}
+  .f-top{grid-template-columns:1fr}
+  .f-links{align-items:flex-start}
   .modal{padding:0;align-items:flex-end}
-  .modal-panel{width:100%;max-height:94vh;border-radius:22px 22px 0 0}
-  .m-media img{aspect-ratio:16/9}
-  .m-info{padding:16px 18px 18px}
-  .m-specwrap{padding:0 18px 16px}
-  .m-info h3{font-size:22px}
-  .m-desc{font-size:13.5px}
-  .mp-l b{font-size:27px}
-  .mp-l b.ask{font-size:21px}
-  .opt{padding:8px 11px;font-size:13px}
-  .m-filebox{flex-direction:column;align-items:stretch;gap:7px}
-  .btn-proof{width:100%}
+  .modal-panel{width:100%;max-height:94vh;border-radius:20px 20px 0 0;padding:22px 18px 18px}
+  .m-grid{grid-template-columns:1fr;grid-template-areas:"media" "info" "extra";gap:0}
+  .m-extra{margin-top:10px;align-self:auto}
+  .m-media{border-radius:14px}
+  .m-media img{aspect-ratio:16/10}
+  .m-info h3{font-size:19px;margin-bottom:14px}
+  .opt-cols{columns:1}
+  .mp-l b{font-size:28px}
+  .m-actions{flex-wrap:nowrap}
+  .m-actions .btn{height:46px;padding:0 10px;font-size:13.5px}
   .m-compare-g{grid-template-columns:1fr}
-  .m-compare-c+.m-compare-c{border-left:0;border-top:1px solid var(--line)}
-  .proof-head{padding:15px 15px 10px}
-  .proof-head h3{font-size:19px}
-  .proof-body{grid-template-columns:1fr;padding:11px 13px 2px;gap:10px}
-  .proof-stage{min-height:220px;max-height:46vh;padding:8px}
-  .proof-bottom{padding:8px 13px 15px}
-  .proof-pill{font-size:11.5px;padding:6px 11px}
+  .proof-panel{padding:22px 16px 18px}
+  .proof-body{grid-template-columns:1fr}
+  .proof-stage{max-height:300px;min-height:180px}
   .drawer-panel{width:100%}
-  footer{padding:26px 0 30px}
-  .f-logo img{height:36px}
+  .toast{bottom:76px}
 }
-@media(max-width:360px){
-  .card h3{font-size:12.5px}
-  .cat{padding:12px 13px 13px}
+@media (max-width:360px){
+  .pgrid,.pgrid.best{gap:18px 10px}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#shop">상품 목록 바로가기</a>
 
-<!-- util -->
+<!-- ===== 상단 유틸바 ===== -->
 <div class="util">
-  <div class="wrap">
-    <span class="util-l"><b>로뎀인쇄디자인</b> · 인쇄·디자인 25년 · 시안 포함 맞춤 견적</span>
-    <span class="util-r">
-      <span>인천 미추홀구 인주대로 336 · 평일 09:30–19:00</span>
-      <a href="tel:0328760405">032-876-0405</a>
-    </span>
+  <div class="wrap util-row">
+    <span class="util-note">로뎀인쇄디자인 · 인쇄·디자인 25년 · 인천 미추홀구 주안동</span>
+    <nav class="util-links" aria-label="바로가기">
+      <a href="https://blog.naver.com/cjwres" target="_blank" rel="noopener">블로그</a>
+      <button type="button" class="util-btn" id="proofUtil">내 파일 교정 미리보기</button>
+      <button type="button" class="util-btn" id="cartBtn" data-cafe24-ready="cart" aria-label="장바구니 열기">장바구니<i id="cartCount">0</i></button>
+    </nav>
   </div>
 </div>
 
-<!-- ===== 신정 휴무 안내 배너 (2027-01-03 별도 제거 예정 · data-until 지나면 자동 숨김) ===== -->
+<!-- ===== 신정 휴무 안내 배너 (data-until 지나면 자동 숨김) ===== -->
 <div class="ny" id="nyNotice" data-until="2027-01-05" role="region" aria-label="2027 신정 휴무 안내">
-<div class="wrap"><span class="ny-t">📢 <b>신정 휴무 안내</b>: <span class="ny-off">1월 1일(금)~2일(토) 휴무</span> · 1월 4일(월) 오전 9:30 정상영업</span><button class="ny-btn" id="nyNoticeBtn" type="button" data-src="/works/ny-notice-2027-v2.webp">안내문 보기</button></div>
+  <div class="wrap ny-row">
+    <span class="ny-tag">공지</span><span><b>신정 휴무 안내</b> · 1월 1일(금)~2일(토) 휴무 · 1월 4일(월) 오전 9:30 정상영업</span>
+    <button class="ny-btn" id="nyNoticeBtn" type="button" data-src="/works/ny-notice-2027-v2.webp">안내문 보기</button>
+  </div>
 </div>
 <script>(function(){var n=document.getElementById("nyNotice");if(!n)return;var u=n.getAttribute("data-until");if(!u)return;var e=new Date(u+"T00:00:00+09:00").getTime();if(!isNaN(e)&&Date.now()>=e)n.hidden=true;})();</script>
 
-<!-- header -->
+<!-- ===== 헤더 ===== -->
 <header class="hd" id="top">
-  <div class="wrap hd-row">
-    <a class="logo" href="#top" aria-label="로뎀인쇄디자인 처음으로"><img src="shop-assets/logo.svg" alt="로뎀인쇄디자인 RODEM PRINTING DESIGN" width="180" height="46"></a>
-    <div class="search" role="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-      <input id="q" type="search" placeholder="상품 검색 · 예) 전단 100g, 명함, 현수막" aria-label="상품명 검색" autocomplete="off" enterkeyhint="search">
-      <button type="button" class="q-clear" id="qClear" aria-label="검색어 지우기" hidden>×</button>
-    </div>
-    <div class="hd-actions">
+  <div class="wrap hd-main">
+    <div class="hd-left">
       <a class="hd-tel" href="tel:0328760405"><small>전화 상담</small><b>032-876-0405</b></a>
-      <a class="btn-kk" href="https://pf.kakao.com/_cfikX/chat" target="_blank" rel="noopener">
+      <a class="hd-kk" href="https://pf.kakao.com/_cfikX/chat" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.5 1.6 4.7 4.1 6.1l-1 3.7c-.1.4.3.7.6.5l4.4-2.9c.4 0 .7.1 1.1.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3 12 3z"/></svg>
-        <span><small>카카오톡</small><b>상담하기</b></span>
+        카톡상담
       </a>
-      <button class="btn-cart" id="cartBtn" type="button" data-cafe24-ready="cart" aria-label="장바구니 열기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.1 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg>
-        <span>장바구니</span><i id="cartCount">0</i>
-      </button>
     </div>
-  </div>
-  <nav class="cats" aria-label="상품 카테고리">
-    <div class="wrap cats-row" id="catTabs" role="tablist">
-      <button type="button" role="tab" class="cat on" data-cat="all" aria-selected="true">전체</button>
-      <button type="button" role="tab" class="cat" data-cat="card" aria-selected="false">명함</button>
-      <button type="button" role="tab" class="cat" data-cat="sticker" aria-selected="false">스티커</button>
-      <button type="button" role="tab" class="cat" data-cat="flyer" aria-selected="false">전단</button>
-      <button type="button" role="tab" class="cat" data-cat="envelope" aria-selected="false">봉투</button>
-      <button type="button" role="tab" class="cat" data-cat="banner" aria-selected="false">현수막·배너</button>
-      <button type="button" role="tab" class="cat" data-cat="large" aria-selected="false">실사출력</button>
-    </div>
-    <div class="subcats" id="cardSubTabs" hidden>
-      <div class="wrap subcats-row" role="tablist" aria-label="명함 종류">
-        <span class="sub-l">명함</span>
-        <button type="button" role="tab" class="subcat on" data-sub="all" aria-selected="true">전체</button>
-        <button type="button" role="tab" class="subcat" data-sub="basic" aria-selected="false">일반지</button>
-        <button type="button" role="tab" class="subcat" data-sub="premium" aria-selected="false">고급(수입)지</button>
+    <a class="hd-logo" href="#top" aria-label="로뎀인쇄디자인 처음으로"><img src="shop-assets/logo.svg" alt="로뎀인쇄디자인 RODEM PRINTING DESIGN" width="190" height="44"></a>
+    <div class="hd-right">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="상품 검색 · 예) 명함, 전단 100g, 현수막" aria-label="상품명 검색" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="q-clear" id="qClear" aria-label="검색어 지우기" hidden>×</button>
       </div>
     </div>
+  </div>
+  <nav class="gnb" id="gnb" aria-label="상품 카테고리">
+    <div class="wrap gnb-row" id="gnbRow">
+      <div class="gnb-item" data-cat="all"><button type="button" class="gnb-btn" data-cat="all">전체</button></div>
+      <div class="gnb-item" data-cat="card"><button type="button" class="gnb-btn" data-cat="card" aria-haspopup="true" aria-expanded="false">명함</button></div>
+      <div class="gnb-item" data-cat="sticker"><button type="button" class="gnb-btn" data-cat="sticker" aria-haspopup="true" aria-expanded="false">스티커</button></div>
+      <div class="gnb-item" data-cat="flyer"><button type="button" class="gnb-btn" data-cat="flyer" aria-haspopup="true" aria-expanded="false">전단</button></div>
+      <div class="gnb-item" data-cat="envelope"><button type="button" class="gnb-btn" data-cat="envelope" aria-haspopup="true" aria-expanded="false">봉투</button></div>
+      <div class="gnb-item" data-cat="banner"><button type="button" class="gnb-btn" data-cat="banner" aria-haspopup="true" aria-expanded="false">현수막·배너</button></div>
+      <div class="gnb-item" data-cat="large"><button type="button" class="gnb-btn" data-cat="large" aria-haspopup="true" aria-expanded="false">실사출력</button></div>
+    </div>
+    <div class="mega" id="mega" role="region" aria-label="카테고리 메뉴"></div>
   </nav>
 </header>
 
 <main>
-<!-- hero -->
+<!-- ===== 히어로 (라이트) ===== -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="hero-tag">RODEM PRINT SHOP · 인쇄 쇼핑 카탈로그</span>
+      <span class="hero-tag">RODEM PRINT SHOP</span>
       <h1>인쇄물도,<br><em>쇼핑하듯</em> 고르고 담으세요.</h1>
-      <p>명함·스티커·전단·봉투·현수막·실사출력까지 — 옵션을 고르면 가격이 바로 계산되고, 장바구니에 담아 <b>카톡으로 주문</b>하면 끝. 확인된 단가만 숫자로 보여 드리고, 나머지는 맞춤 견적으로 안내합니다.</p>
-      <div class="hero-chips"><span>시안 포함</span><span>명함 4+1</span><span>소량 전단 10장부터</span><span>도련 자동 안내</span></div>
+      <p>명함·스티커·전단·봉투·현수막·실사출력까지 — 상품을 누르면 옵션을 고르고 견적이 바로 계산되며, 장바구니에 담아 <b>카톡으로 주문</b>하면 끝.</p>
       <div class="hero-cta">
-        <a class="btn y" href="#shop">상품 보러가기 →</a>
-        <a class="btn ghost" href="#finishing">후가공 보기</a>
+        <a class="btn primary" href="#shop">상품 보러가기 →</a>
         <button class="btn ghost" id="proofHero" type="button">내 파일 교정 미리보기</button>
       </div>
+      <p class="hero-notes">시안 포함 · 명함 4+1 · 소량 전단 10장부터 · 도련 자동 안내</p>
     </div>
     <div class="hero-art">
-      <span class="hero-stick">명함 4+1</span>
       <figure>
-        <img src="shop-assets/p-flyer-small.jpg" alt="A4 합판전단 아트지 100g 단면 4,000장 예시" width="800" height="600">
-        <span class="price-flag"><small>A4 합판전단 · 아트100g · 단면</small><b>4,000장 <em>110,000원</em></b><i>시안 포함</i></span>
+        <img src="cards/card-studio-01-rodem-stack.webp" alt="스튜디오에 가지런히 쌓아 둔 로뎀인쇄디자인 일반 명함 예시" width="1200" height="900">
       </figure>
+      <span class="hero-cap">일반 명함 · 로뎀인쇄디자인</span>
     </div>
   </div>
 </section>
 
-<!-- perks -->
+<!-- ===== 안내 스트립 ===== -->
 <section class="perks" aria-label="로뎀 쇼핑 안내">
   <div class="wrap perks-row">
-    <div class="perk"><i>₩</i><div><b>확정 단가만 표시</b><span>확인된 가격만 숫자로, 나머지는 맞춤 견적</span></div></div>
-    <div class="perk"><i>✎</i><div><b>옵션 고르면 바로 계산</b><span>수량·단면·양면·코팅 선택 시 실시간 합산</span></div></div>
-    <div class="perk"><i>→</i><div><b>장바구니 → 카톡 주문</b><span>주문 내역을 복사해 카톡으로 한 번에</span></div></div>
-    <div class="perk"><i>◎</i><div><b>인천 미추홀구 직영 매장</b><span>디자인·인쇄·후가공 25년 원스톱</span></div></div>
+    <div class="perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.5 12 22l-9-9 8.5-8.5H20a.5.5 0 0 1 .5.5v8.5z"/><circle cx="16.5" cy="7.5" r="1.2"/></svg></i><div><b>투명한 견적 확인</b><span>견적창에서 옵션별 금액을 바로 확인</span></div></div>
+    <div class="perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></i><div><b>옵션 고르면 바로 계산</b><span>수량·단면·양면·후가공 선택 시 실시간 합산</span></div></div>
+    <div class="perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2 10.6a1.8 1.8 0 0 0 1.8 1.4h7.4a1.8 1.8 0 0 0 1.8-1.4L20 8H6"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="16.5" cy="19.5" r="1.2"/></svg></i><div><b>장바구니 → 카톡 주문</b><span>주문 내역을 복사해 카톡으로 한 번에</span></div></div>
+    <div class="perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4-4.4 6-7.3 6-10a6 6 0 1 0-12 0c0 2.7 2 5.6 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></i><div><b>인천 미추홀구 직영 매장</b><span>디자인·인쇄·후가공 25년 원스톱</span></div></div>
   </div>
 </section>
 
-<!-- shop -->
-<section class="shop" id="shop">
+<!-- ===== 베스트 상품 ===== -->
+<section class="sec" id="best">
   <div class="wrap">
     <div class="sec-head">
-      <div>
-        <span class="en" id="shopEn">ALL PRODUCTS</span>
-        <h2 id="shopTitle">전체 상품</h2>
-        <p id="shopDesc">쇼핑하듯 고르는 로뎀 실속 상품 16종</p>
-      </div>
-      <div class="sec-meta"><button type="button" class="proof-pill" id="proofShop">내 파일 교정 미리보기</button><b id="resCount">16</b>개 상품<span class="dot"></span><span>표시 가격은 인쇄 기준가 · 나머지는 맞춤 견적</span></div>
+      <span class="sec-en">BEST</span>
+      <h2>베스트 상품</h2>
+      <p>많이 찾는 인쇄물을 모았습니다. 사진을 누르면 옵션을 고르고 견적을 바로 볼 수 있어요.</p>
     </div>
-    <div class="grid" id="grid">
-      <article class="card" data-id="card-basic" data-cat="card" data-sub="basic" data-hay="일반 명함 카드 4+1 500장 100장 소량 단면 양면 코팅 유광 무광 비코팅 도련 2mm 90x50 86x52 귀도리 박 형압 송진엠보" tabindex="0" role="button" aria-label="일반 명함 (코팅 유·무) · 4+1 상세 보기" data-cafe24-ready="product-link" data-product-code="card-basic">
-        <div class="card-img"><img src="shop-assets/p-card-basic.jpg" alt="일반 명함 예시 — 스튜디오에 가지런히 쌓아 둔 로뎀인쇄디자인 명함" width="800" height="600" loading="eager" decoding="async"><span class="badge">명함</span><span class="tag tag-y">확정 단가</span></div>
-        <div class="card-body">
-          <h3>일반 명함 (코팅 유·무) · 4+1</h3>
-          <p class="spec">90×50 · 86×52mm · 도련 2mm · 500장 / 소량 100장 · 코팅 선택</p>
-          <div class="price"><b>13,000원~</b><small>100장 단면 인쇄 기준가 · 시안/디자인 별도 협의</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="card-premium" data-cat="card" data-sub="premium" data-hay="고급지 고급 수입지 명함 카드 4+1 16종 200장 100장 단면 양면 도련 2mm 90x50 86x52 반누보 코튼 귀도리 박 형압 송진엠보" tabindex="0" role="button" aria-label="고급지 명함 · 4+1 상세 보기" data-cafe24-ready="product-link" data-product-code="card-premium">
-        <div class="card-img"><img src="shop-assets/p-card-premium.jpg" alt="고급지 명함 예시 — 질감이 살아 있는 수입지 고급 명함" width="800" height="600" loading="eager" decoding="async"><span class="badge">명함</span><span class="tag tag-y">확정 단가</span></div>
-        <div class="card-body">
-          <h3>고급지 명함 · 4+1</h3>
-          <p class="spec">고급지 16종 · 200장 / 100장 · 도련 2mm · 4+1</p>
-          <div class="price"><b>18,000원~</b><small>100장 단면 인쇄 기준가 · 시안/디자인 별도 협의</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="card-extra" data-cat="card" data-sub="premium" data-hay="엑스트라 명함 카드 4+1 7종 200장 100장 단면 양면 도련 2mm 90x50 86x52 매트 블랙 금박 귀도리 박 형압 송진엠보" tabindex="0" role="button" aria-label="엑스트라 명함 · 4+1 상세 보기" data-cafe24-ready="product-link" data-product-code="card-extra">
-        <div class="card-img"><img src="shop-assets/p-card-foil.jpg" alt="엑스트라 명함 예시 — 매트 블랙 고급지에 샴페인 골드 박을 입힌 명함" width="800" height="600" loading="eager" decoding="async"><span class="badge">명함</span><span class="tag tag-y">확정 단가</span></div>
-        <div class="card-body">
-          <h3>엑스트라 명함 · 4+1</h3>
-          <p class="spec">엑스트라 7종 · 200장 / 100장 · 도련 2mm · 4+1</p>
-          <div class="price"><b>38,000원~</b><small>100장 단면 인쇄 기준가 · 시안/디자인 별도 협의</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="card-quick" data-cat="card" data-sub="basic" data-hay="즉석 소량 명함 카드 급한 도련 2mm 90x50 86x52" tabindex="0" role="button" aria-label="즉석·소량 명함 상세 보기" data-cafe24-ready="product-link" data-product-code="card-quick">
-        <div class="card-img"><img src="shop-assets/p-card-quick.jpg" alt="즉석·소량 명함 예시 — 깔끔한 기업·전문직 명함 6장" width="800" height="600" loading="eager" decoding="async"><span class="badge">명함</span></div>
-        <div class="card-body">
-          <h3>즉석·소량 명함</h3>
-          <p class="spec">90×50 · 86×52mm · 도련 2mm · 소량·급한 일정 상담</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="sticker-sheet" data-cat="sticker" data-sub="" data-hay="스티커 sticker 사각 원형 아트지 유포 방수 라벨 1000장 1,000장" tabindex="0" role="button" aria-label="사각·원형 스티커 상세 보기" data-cafe24-ready="product-link" data-product-code="sticker-sheet">
-        <div class="card-img"><img src="shop-assets/p-sticker-sheet.jpg" alt="사각·원형 스티커 예시 — 시트형 스티커와 원형 스티커" width="800" height="600" loading="eager" decoding="async"><span class="badge">스티커</span></div>
-        <div class="card-body">
-          <h3>사각·원형 스티커</h3>
-          <p class="spec">아트지·유포 · 보통 1,000장 단위 · 사각/원형</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="sticker-diecut" data-cat="sticker" data-sub="" data-hay="도무송 투명 스티커 sticker 모양 재단 pet 반투명 라벨 1000장" tabindex="0" role="button" aria-label="도무송·투명 스티커 상세 보기" data-cafe24-ready="product-link" data-product-code="sticker-diecut">
-        <div class="card-img"><img src="shop-assets/p-sticker-diecut.jpg" alt="도무송 스티커 예시 — 모양대로 오려낸 둥근 스티커" width="800" height="600" loading="eager" decoding="async"><span class="badge">스티커</span></div>
-        <div class="card-body">
-          <h3>도무송·투명 스티커</h3>
-          <p class="spec">모양 재단(도무송) · 투명 · 보통 1,000장 단위</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="flyer-single" data-cat="flyer" data-sub="" data-hay="전단 flyer 합판전단 독판 아트지 100g a4 b5 16절 a3 b4 8절 단면 양면 4000장 8000장 2000장 12000장 도련 3mm 미싱 접지 2등분 재단" tabindex="0" role="button" aria-label="합판전단 · 아트지 100g 상세 보기" data-cafe24-ready="product-link" data-product-code="flyer-single">
-        <div class="card-img"><img src="shop-assets/p-flyer-single.jpg" alt="합판전단 아트지 100g 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">전단</span><span class="tag tag-y">확정 단가</span></div>
-        <div class="card-body">
-          <h3>합판전단 · 아트지 100g</h3>
-          <p class="spec">A4·B5·A3·B4 · 아트지 100g · 단면/양면 · 도련 3mm · 규격별 확정 단가</p>
-          <div class="price"><b>110,000원~</b><small>A4 4,000장 단면 · 시안 포함</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="flyer-double" data-cat="flyer" data-sub="" data-hay="전단 flyer 독판전단 독판 맞춤 전단 아트지 100g 120g 150g 200g a4 b5 16절 a3 b4 8절 단면 양면 4000장 8000장 2000장 미싱 접지 2등분 재단" tabindex="0" role="button" aria-label="독판 전단지 · 맞춤 사양 상세 보기" data-cafe24-ready="product-link" data-product-code="flyer-double">
-        <div class="card-img"><img src="shop-assets/p-flyer-bulk.jpg" alt="독판 전단지 맞춤 사양 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">전단</span></div>
-        <div class="card-body">
-          <h3>독판 전단지 · 맞춤 사양</h3>
-          <p class="spec">A4·B5·A3·B4 · 내 작업만 단독 인쇄 · 원하는 용지·색감·수량 맞춤</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="flyer-small" data-cat="flyer" data-sub="" data-hay="소량 전단 포스터 10장부터 a4 b5 a3 b4 16절 8절 단면 양면 독판" tabindex="0" role="button" aria-label="소량 전단·포스터 (10장부터) 상세 보기" data-cafe24-ready="product-link" data-product-code="flyer-small">
-        <div class="card-img"><img src="shop-assets/p-flyer-small.jpg" alt="한 장씩 세워 둔 소량 전단·포스터 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">전단</span><span class="tag tag-c">10장부터</span></div>
-        <div class="card-body">
-          <h3>소량 전단·포스터 (10장부터)</h3>
-          <p class="spec">A4·B5·A3·B4 · 10장부터 · 기본 디자인·출력 포함</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="leaflet" data-cat="flyer" data-sub="" data-hay="리플렛 리플릿 2단 3단 접지 팜플렛 leaflet 브로슈어 a4 펼침" tabindex="0" role="button" aria-label="2단·3단 리플렛 상세 보기" data-cafe24-ready="product-link" data-product-code="leaflet">
-        <div class="card-img"><img src="shop-assets/p-leaflet.jpg" alt="3단으로 접어 세운 리플렛 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">전단</span></div>
-        <div class="card-body">
-          <h3>2단·3단 리플렛</h3>
-          <p class="spec">A4 펼침 · 2단/3단 접지 · 용지 선택</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="envelope-set" data-cat="envelope" data-sub="" data-hay="봉투 envelope 소봉투 대봉투 로고 인쇄 무지" tabindex="0" role="button" aria-label="소봉투·대봉투 상세 보기" data-cafe24-ready="product-link" data-product-code="envelope-set">
-        <div class="card-img"><img src="shop-assets/p-envelope-set.jpg" alt="딥틸과 크림색 소봉투·대봉투 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">봉투</span></div>
-        <div class="card-body">
-          <h3>소봉투·대봉투</h3>
-          <p class="spec">소봉투 / 대봉투 · 로고·문구 인쇄 선택</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="envelope-window" data-cat="envelope" data-sub="" data-hay="봉투 창봉투 주소창 우편 발송 안내문 청구서" tabindex="0" role="button" aria-label="창봉투 상세 보기" data-cafe24-ready="product-link" data-product-code="envelope-window">
-        <div class="card-img"><img src="shop-assets/p-envelope-window.jpg" alt="주소창이 있는 흰색 창봉투 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">봉투</span></div>
-        <div class="card-body">
-          <h3>창봉투</h3>
-          <p class="spec">주소창 · 로고·문구 인쇄 선택</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="banner" data-cat="banner" data-sub="" data-hay="현수막 실사 현수막 banner 아일렛 큐방 미싱 개업 행사" tabindex="0" role="button" aria-label="실사 현수막 상세 보기" data-cafe24-ready="product-link" data-product-code="banner">
-        <div class="card-img"><img src="shop-assets/p-banner.jpg" alt="전시 공간에 걸린 실사 현수막과 배너 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">현수막·배너</span></div>
-        <div class="card-body">
-          <h3>실사 현수막</h3>
-          <p class="spec">아일렛 · 큐방 · 미싱 마감 선택</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="xbanner" data-cat="banner" data-sub="" data-hay="x배너 엑스배너 60x180 60 180 거치대 롤업 배너 banner" tabindex="0" role="button" aria-label="X배너 (60×180cm) 상세 보기" data-cafe24-ready="product-link" data-product-code="xbanner">
-        <div class="card-img"><img src="shop-assets/p-xbanner.jpg" alt="거치대에 세운 X배너와 롤업 배너 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">현수막·배너</span><span class="tag tag-w">60×180cm</span></div>
-        <div class="card-body">
-          <h3>X배너 (60×180cm)</h3>
-          <p class="spec">60×180cm · 거치대 포함 · 실내외</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="poster" data-cat="large" data-sub="" data-hay="실사출력 대형 포스터 시트지 점착 현수막 출력" tabindex="0" role="button" aria-label="대형 실사출력 · 포스터·시트지 상세 보기" data-cafe24-ready="product-link" data-product-code="poster">
-        <div class="card-img"><img src="shop-assets/p-poster.jpg" alt="벽면에 크게 출력한 실사출력 예시" width="800" height="600" loading="eager" decoding="async"><span class="badge">실사출력</span></div>
-        <div class="card-body">
-          <h3>대형 실사출력 · 포스터·시트지</h3>
-          <p class="spec">대형 포스터 · 점착 시트지 · 크기 맞춤</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
-      <article class="card" data-id="foamboard" data-cat="large" data-sub="" data-hay="폼보드 포맥스 판넬 실사출력 거치 벽면" tabindex="0" role="button" aria-label="폼보드·포맥스 상세 보기" data-cafe24-ready="product-link" data-product-code="foamboard">
-        <div class="card-img"><img src="shop-assets/p-foamboard.svg" alt="폼보드 5mm를 쌓아 놓은 모습과 딥틸 인쇄면 일러스트" width="800" height="600" loading="eager" decoding="async"><span class="badge">실사출력</span></div>
-        <div class="card-body">
-          <h3>폼보드·포맥스</h3>
-          <p class="spec">폼보드 · 포맥스 · 크기·거치 상담</p>
-          <div class="price"><b class="ask">시안 포함 · 맞춤 견적</b><small>상담 후 안내</small></div>
-          <span class="more">옵션 고르기 →</span>
-        </div>
-      </article>
+    <div class="pgrid best" id="bestGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 카테고리별 상품 ===== -->
+<section class="sec soft" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-en" id="shopEn">CATEGORY SHOP</span>
+      <h2 id="shopTitle">카테고리별 상품</h2>
+      <p id="shopDesc">전체 상품 16종 — 사진을 누르면 옵션을 고르고 견적을 확인할 수 있어요.</p>
     </div>
+    <div class="chips" id="chips" role="tablist" aria-label="상품 카테고리">
+      <button type="button" class="chip on" role="tab" data-cat="all" aria-selected="true">전체</button>
+      <button type="button" class="chip" role="tab" data-cat="card" aria-selected="false">명함</button>
+      <button type="button" class="chip" role="tab" data-cat="sticker" aria-selected="false">스티커</button>
+      <button type="button" class="chip" role="tab" data-cat="flyer" aria-selected="false">전단</button>
+      <button type="button" class="chip" role="tab" data-cat="envelope" aria-selected="false">봉투</button>
+      <button type="button" class="chip" role="tab" data-cat="banner" aria-selected="false">현수막·배너</button>
+      <button type="button" class="chip" role="tab" data-cat="large" aria-selected="false">실사출력</button>
+    </div>
+    <p class="res-line"><b id="resCount">16</b>개 상품 · 사진을 눌러 옵션 선택 시 견적 확인</p>
+    <div class="pgrid" id="grid"></div>
     <div class="empty" id="empty" hidden>
       <b>찾으시는 상품이 없어요</b>
       <span>다른 검색어를 입력하시거나, 원하시는 인쇄물을 카톡·전화로 말씀해 주세요.</span><br>
       <button type="button" id="emptyReset">전체 상품 보기</button>
     </div>
-  </div>
-</section>
-
-<!-- finishing -->
-<section class="finishing" id="finishing">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="en">FINISHING SHOWCASE</span>
-        <h2>후가공 — 한 가지로 인상이 달라집니다</h2>
-        <p>같은 인쇄물도 후가공을 더하면 손에 닿는 느낌이 달라집니다. 상담할 때 원하시는 마감을 말씀해 주세요.</p>
-      </div>
-    </div>
-    <div class="fin-grid">
-      <article class="fin">
-        <div class="fin-vis vis-corner"><span class="vc-cut"></span><div class="vc-card"><span>RODEM</span></div></div>
-        <div class="fin-meta"><span class="fin-no">01 · ROUND CORNER</span><h3>귀도리</h3><p>모서리를 둥글게 재단해 부드럽고 고급스러운 인상을 줍니다.</p></div>
-      </article>
-      <article class="fin">
-        <div class="fin-vis vis-foil"><div class="vf-card"><span class="vf-t">RODEM</span></div><span class="vf-silver" aria-hidden="true"></span></div>
-        <div class="fin-meta"><span class="fin-no">02 · FOIL STAMPING</span><h3>금박 · 은박</h3><p>로고나 문구에 금·은 빛을 입혀 브랜드에 격을 더합니다.</p></div>
-      </article>
-      <article class="fin">
-        <div class="fin-vis vis-emboss"><div class="ve-card"><span class="ve-t">RODEM</span></div></div>
-        <div class="fin-meta"><span class="fin-no">03 · EMBOSSING</span><h3>형압</h3><p>눌러서 도드라지게 하는 마감입니다. 송진엠보 같은 입체 마감도 상담해 주세요.</p></div>
-      </article>
-      <article class="fin">
-        <div class="fin-vis vis-fold"><div class="vfold"><i class="p1"><span></span><em></em></i><i class="p2"><span></span><em></em></i><i class="p3"><span></span></i></div></div>
-        <div class="fin-meta"><span class="fin-no">04 · FOLDING</span><h3>접지</h3><p>2단·3단으로 접어 전단·리플렛·카다록을 한 손에 쏙 들어오게.</p></div>
-      </article>
-      <article class="fin">
-        <div class="fin-vis vis-spot"><div class="vs-card"><span class="vs-gloss"></span><span class="vs-t">SPOT UV</span></div></div>
-        <div class="fin-meta"><span class="fin-no">05 · SPOT COATING</span><h3>부분코팅</h3><p>로고나 문구 부분에만 광을 올려 빛 반사로 시선을 잡습니다.</p></div>
-      </article>
-    </div>
-    <p class="fin-note">※ 후가공 종류·면적·수량에 따라 견적이 달라지므로 상담 후 안내해 드립니다.</p>
-  </div>
-</section>
-
-<!-- flow -->
-<section class="flow" aria-label="주문 방법">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="en">HOW TO ORDER</span>
-      <h2>주문은 이렇게 진행됩니다</h2>
-      <p>온라인으로 고르고, 카톡으로 확인하고, 시안 받고 제작까지.</p></div>
-    </div>
-    <div class="steps">
-      <div class="step"><i>01</i><div><b>상품·옵션 고르기</b><p>카테고리나 검색으로 상품을 찾고, 수량·인쇄면·코팅·디자인 옵션을 골라 장바구니에 담습니다.</p></div></div>
-      <div class="step"><i>02</i><div><b>장바구니 → 카톡 주문</b><p>장바구니에서 주문 내역을 카톡으로 보내고, 파일(원고)은 카톡이나 방문으로 전달해 주세요.</p></div></div>
-      <div class="step"><i>03</i><div><b>시안 확인 → 제작·납품</b><p>인쇄 전 시안을 보내 드리고, 확인해 주시면 제작 후 매장에서 찾아가시거나 전달해 드립니다.</p></div></div>
+    <div class="fin-strip" aria-label="후가공 안내">
+      <b>후가공 안내</b>
+      <ul>
+        <li>귀도리(라운드)</li>
+        <li>박(금박·은박)</li>
+        <li>형압</li>
+        <li>송진엠보</li>
+        <li>전단 미싱·접지</li>
+      </ul>
+      <p>※ 후가공 종류·면적·수량에 따라 견적이 달라지므로 상담 후 안내해 드립니다. 상품을 눌러 견적창에서 후가공을 선택하면 견적에 바로 합산됩니다.</p>
     </div>
   </div>
 </section>
 
-<!-- trust -->
-<section class="trust" id="trust">
+<!-- ===== 매장·공식 등록 안내 ===== -->
+<section class="about" id="about">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="en">TRUST · LOCAL</span>
-      <h2>믿고 맡길 수 있는 동네 인쇄소</h2></div>
-    </div>
-    <div class="trust-grid">
-      <div>
-        <p class="trust-lead"><b>로뎀인쇄디자인</b>은 인천 미추홀구 주안동에서 디자인 기획부터 인쇄·후가공·납품까지 직접 챙기는 인쇄·디자인 전문점입니다. 공식 등록 확인증과 25년 경력을 바탕으로 한 번에 끝내 드립니다.</p>
-        <div class="tcards">
-          <div class="tcard"><span class="tc-box"><img src="shop-assets/badge-kidp.png" alt="한국디자인진흥원 로고"></span><div><small>한국디자인진흥원</small><b>산업디자인전문회사</b><p>신고확인증 제 23144호 · 시각디자인</p></div></div>
-          <div class="tcard"><span class="tc-box"><img src="shop-assets/badge-idsc.png" alt="인천디자인지원센터 로고"></span><div><small>인천테크노파크</small><b>인천디자인지원센터</b><p>주관기관 등록확인증 제 2026-097호</p></div></div>
-          <div class="tcard"><span class="tc-box ico">25</span><div><small>SINCE · LOCAL</small><b>인쇄·디자인 25년</b><p>명함·전단·스티커부터 현수막·실사출력까지 원스톱</p></div></div>
-          <div class="tcard"><span class="tc-box ico">◎</span><div><small>STORE</small><b>인천 미추홀구 직영 매장</b><p>평일 09:30–19:00 · 토요일 09:30–12:00 (일 휴무)<br>방문 상담 환영 · 카톡 상담 가능</p></div></div>
-        </div>
-        <div class="store-line">
-          <p>인천 미추홀구 인주대로 336, 엠버빌1차 1동 102호 · 주차장 완비(오셔서 전화 주시면 차단기 열어드립니다)</p>
-          <a class="btn-map" href="https://map.naver.com/p/entry/place/1213402260" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>
+    <div class="about-grid">
+      <div class="acard">
+        <span class="sec-en">ABOUT RODEM</span>
+        <h2>인천 미추홀구 직영 인쇄·디자인</h2>
+        <p>로뎀인쇄디자인은 인천 미추홀구 주안동에서 디자인 기획부터 인쇄·후가공·납품까지 직접 챙기는 인쇄·디자인 전문점입니다. 공식 등록 확인증과 25년 경력을 바탕으로 한 번에 끝내 드립니다.</p>
+        <div class="badges">
+          <div class="badge"><img src="shop-assets/badge-kidp.png" alt="한국디자인진흥원 로고"><div><small>한국디자인진흥원</small><b>산업디자인전문회사</b><span>신고확인증 제 23144호 · 시각디자인</span></div></div>
+          <div class="badge"><img src="shop-assets/badge-idsc.png" alt="인천디자인지원센터 로고"><div><small>인천테크노파크</small><b>인천디자인지원센터</b><span>주관기관 등록확인증 제 2026-097호</span></div></div>
         </div>
       </div>
-      <div class="daangn">
-        <span class="en">DAANGN BIZ PROFILE</span>
-        <h3>당근에서도 로뎀을<br>만나보세요</h3>
-        <p>동네 이웃과 바로 대화하는 당근 비즈프로필을 운영하고 있습니다. 당근에서도 상담·견적 문의를 받습니다.</p>
-        <a class="btn-daangn" href="https://www.daangn.com/kr/local-profile/uh4e3t33kfhr/" target="_blank" rel="noopener">당근 비즈프로필에서 로뎀 보기 ↗</a>
-        <small>당근 앱에서 ‘로뎀인쇄디자인’을 검색해도 찾을 수 있어요</small>
+      <div class="acard store">
+        <h3>매장 안내</h3>
+        <dl>
+          <dt>주소</dt><dd>인천 미추홀구 인주대로 336, 엠버빌1차 1동 102호 (주안동)</dd>
+          <dt>영업시간</dt><dd>평일 09:30–19:00 · 토요일 09:30–12:00<small>일요일 휴무</small></dd>
+          <dt>주차</dt><dd>건물 주차장 완비 — 오셔서 전화 주시면 차단기 열어드립니다</dd>
+          <dt>전화</dt><dd>032-876-0405</dd>
+        </dl>
+        <div class="store-cta">
+          <a class="btn-line" href="https://map.naver.com/p/entry/place/1213402260" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>
+          <a class="btn-line dg" href="https://www.daangn.com/kr/local-profile/uh4e3t33kfhr/" target="_blank" rel="noopener">당근 비즈프로필에서 보기 ↗</a>
+        </div>
       </div>
     </div>
   </div>
@@ -988,67 +740,69 @@ body.drawer-open .float,body.modal-open .float{display:none}
   </div>
 </footer>
 
-<!-- floating -->
-<div class="float">
-  <a class="fbtn kk" href="https://pf.kakao.com/_cfikX/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담">
+<!-- ===== 우측 퀵 메뉴 ===== -->
+<div class="quick" aria-label="빠른 메뉴">
+  <a class="qbtn kk" href="https://pf.kakao.com/_cfikX/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.5 1.6 4.7 4.1 6.1l-1 3.7c-.1.4.3.7.6.5l4.4-2.9c.4 0 .7.1 1.1.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3 12 3z"/></svg>
     카톡상담
   </a>
-  <a class="fbtn tel" href="tel:0328760405" aria-label="전화 상담 032-876-0405">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2 1.5a12.5 12.5 0 0 0 6 6l1.5-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg>
+  <a class="qbtn blog" href="https://blog.naver.com/cjwres" target="_blank" rel="noopener" aria-label="네이버 블로그">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>
+    블로그
+  </a>
+  <a class="qbtn" href="tel:0328760405" aria-label="전화 상담 032-876-0405">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2 1.5a12.5 12.5 0 0 0 6 6l1.5-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg>
     전화상담
+  </a>
+  <a class="qbtn top" href="#top" aria-label="맨 위로">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
+    TOP
   </a>
 </div>
 
-<!-- product modal -->
+<!-- ===== 상품 상세 모달 (좌: 사진 / 우: 옵션·금액) ===== -->
 <div class="modal" id="modal" hidden>
   <div class="modal-back" data-close="modal"></div>
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mName">
     <button class="x" id="mClose" type="button" aria-label="상세 닫기">×</button>
     <div class="m-grid">
-      <div class="m-media">
-        <img id="mImg" src="shop-assets/p-card-basic.jpg" alt="" width="800" height="600">
-        <span class="badge" id="mBadge">명함</span>
+      <div class="m-media-wrap">
+        <div class="m-media"><img id="mImg" src="shop-assets/p-flyer-small.jpg" alt="" width="1200" height="900"></div>
+        <p class="m-media-note" id="mMediaNote"></p>
       </div>
       <div class="m-info">
         <span class="m-cat" id="mCat">명함</span>
         <h3 id="mName">상품명</h3>
-        <p class="m-desc" id="mDesc"></p>
-        <div class="m-deal" id="mDeal"></div>
         <div class="m-opts" id="mOpts"></div>
-        <div class="m-filebox">
-          <div class="m-filebox-l"><b>파일 접수 전 교정 확인</b><span>도련·재단선·안전여백·해상도(dpi)를 내 기기에서만 미리보기</span></div>
-          <button type="button" class="btn-proof" id="mProofBtn">내 파일 교정 미리보기</button>
-        </div>
         <div class="m-pricebox">
-          <div class="mp-row">
-            <div class="mp-l">
-              <small id="mPriceLabel">주문 금액</small>
-              <b id="mPrice">맞춤 견적</b>
-              <span id="mPriceNote"></span>
-            </div>
+          <div class="mp-l">
+            <small id="mPriceLabel">주문 금액</small>
+            <b id="mPrice">맞춤 견적</b>
+            <span id="mPriceNote"></span>
           </div>
           <div class="m-actions">
             <button class="btn primary" id="mAdd" type="button" data-cafe24-ready="add-to-cart">장바구니 담기</button>
             <button class="btn kakao" id="mKakao" type="button">카톡 바로 주문</button>
-            <a class="btn outline" href="tel:0328760405">전화 상담</a>
+          </div>
+          <div class="m-sub-links">
+            <button type="button" id="mProofBtn">내 파일 교정 미리보기</button>
+            <a href="tel:0328760405">전화 상담 032-876-0405</a>
           </div>
         </div>
+      </div>
+      <div class="m-extra">
         <div class="m-compare" id="mCompare" hidden></div>
         <details class="m-care" id="mCare">
           <summary>인쇄 파일 접수 주의사항 5가지 <em>펼쳐보기 ▾</em></summary>
           <ol class="care-list plain" id="mCareList"></ol>
         </details>
       </div>
-      <div class="m-specwrap">
-        <dl class="m-specs" id="mSpecs"></dl>
-        <p class="m-media-cap">상품 이미지는 대표 예시입니다. 실제 시안은 상호·로고·연락처에 맞춰 새로 디자인해 드립니다.</p>
-      </div>
     </div>
+    <p class="m-foot">상품 이미지는 대표 예시입니다 · 실제 시안은 상호·로고·연락처에 맞춰 새로 디자인해 드립니다.</p>
   </div>
 </div>
 
-<!-- cart drawer -->
+<!-- ===== 장바구니 드로어 ===== -->
 <aside class="drawer" id="drawer" hidden>
   <div class="drawer-back" data-close="drawer"></div>
   <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="장바구니">
@@ -1072,7 +826,7 @@ body.drawer-open .float,body.modal-open .float{display:none}
   </div>
 </aside>
 
-<!-- ===== 신정 휴무 안내문 모달 (2027-01-03 별도 제거 예정) ===== -->
+<!-- ===== 신정 휴무 안내문 모달 ===== -->
 <div class="modal" id="nyNoticeModal" hidden>
   <div class="modal-back" id="nyModalBack"></div>
   <div class="modal-panel ny-modal-panel" role="dialog" aria-modal="true" aria-label="2027 신정 휴무 안내문">
@@ -1159,28 +913,66 @@ body.drawer-open .float,body.modal-open .float{display:none}
 
 <script>
 /* =====================================================================
-   로뎀 쇼핑 카탈로그 · 프런트 스크립트
-   - 상품 데이터는 빌드 스크립트가 심은 PRODUCTS 하나를 사용 (카드·모달 공통)
+   로뎀 화이트 미니멀 쇼핑 카탈로그 · 프런트 스크립트
+   - 상품 데이터는 빌드 스크립트가 심은 PRODUCTS 하나를 사용 (카드·메가메뉴·모달 공통)
    - 가격 규칙: pricing.type = 'table' | 'fixed' | null(맞춤 견적)
    ===================================================================== */
-const PRODUCTS = [{"id": "card-basic", "cat": "card", "catLabel": "명함", "name": "일반 명함 (코팅 유·무) · 4+1", "img": "shop-assets/p-card-basic.jpg", "alt": "일반 명함 예시 — 스튜디오에 가지런히 쌓아 둔 로뎀인쇄디자인 명함", "desc": "가장 많이 찾는 기본 명함입니다. 90×50mm 또는 86×52mm 규격, 도련 2mm로 500장 또는 소량 100장 단위 주문이 가능하고 코팅(유광·무광·비코팅)을 고를 수 있습니다. 4명분 주문 시 1명분 무료(4+1) 행사가 적용되며, 표시 가격은 인쇄 기준가·시안/디자인 별도 협의입니다. 후가공은 필요할 때 선택해 금액에 합산됩니다.", "deals": ["4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["도련 · 인쇄", "도련 2mm · 단면 / 양면 · 코팅 유광·무광·비코팅"], ["수량", "500장 / 소량 100장"], ["가격", "500장 단면 15,000원 · 양면 25,000원 / 100장 단면 13,000원 · 양면 23,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "500", "label": "500장", "def": true}, {"v": "100", "label": "소량 100장", "sub": "100장 단위"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "coat", "label": "코팅", "choices": [{"v": "유광", "label": "유광", "def": true}, {"v": "무광", "label": "무광"}, {"v": "비코팅", "label": "비코팅"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"500|단면": 15000, "500|양면": 25000, "100|단면": 13000, "100|양면": 23000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "card-premium", "cat": "card", "catLabel": "명함", "name": "고급지 명함 · 4+1", "img": "shop-assets/p-card-premium.jpg", "alt": "고급지 명함 예시 — 질감이 살아 있는 수입지 고급 명함", "desc": "질감과 두께가 살아 있는 고급 수입지 명함입니다. 16종 고급지 가운데 로고와 업종에 어울리는 용지를 골라 시안부터 인쇄까지 진행합니다. 200장 단위(기본)와 100장 단위로 주문할 수 있고, 4명분 주문 시 1명분 무료(4+1) 행사가 적용됩니다. 표시 가격은 인쇄 기준가이며 시안·디자인 비용은 별도 협의입니다.", "deals": ["고급지 16종 중 선택", "4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["용지 · 도련", "고급지 16종 등 · 도련 2mm"], ["수량 · 인쇄", "200장(기본) / 100장 · 단면 / 양면"], ["가격", "200장 단면 20,000원 · 양면 30,000원 / 100장 단면 18,000원 · 양면 28,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "200", "label": "200장", "sub": "기본", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"200|단면": 20000, "200|양면": 30000, "100|단면": 18000, "100|양면": 28000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "card-extra", "cat": "card", "catLabel": "명함", "name": "엑스트라 명함 · 4+1", "img": "shop-assets/p-card-foil.jpg", "alt": "엑스트라 명함 예시 — 매트 블랙 고급지에 샴페인 골드 박을 입힌 명함", "desc": "고급지보다 한 단계 더 두껍고 특별한 엑스트라 명함입니다. 7종의 엑스트라 용지 가운데 골라 고급스러운 질감을 살리고, 금박·형압 같은 후가공을 더하면 인상이 확 달라집니다. 200장 단위(기본)와 100장 단위로 주문할 수 있으며 4명분 주문 시 1명분 무료(4+1) 행사가 적용됩니다. 표시 가격은 인쇄 기준가이며 시안·디자인 비용은 별도 협의입니다.", "deals": ["엑스트라 7종 중 선택", "4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["용지 · 도련", "엑스트라 7종 등 · 도련 2mm"], ["수량 · 인쇄", "200장(기본) / 100장 · 단면 / 양면"], ["가격", "200장 단면 40,000원 · 양면 50,000원 / 100장 단면 38,000원 · 양면 48,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "200", "label": "200장", "sub": "기본", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"200|단면": 40000, "200|양면": 50000, "100|단면": 38000, "100|양면": 48000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "card-quick", "cat": "card", "catLabel": "명함", "name": "즉석·소량 명함", "img": "shop-assets/p-card-quick.jpg", "alt": "즉석·소량 명함 예시 — 깔끔한 기업·전문직 명함 6장", "desc": "명함이 갑자기 필요할 때, 적은 수량만 필요할 때 상담해 드립니다. 작업량과 용지·후가공에 따라 일정이 달라지므로 전화나 카톡으로 먼저 확인해 주세요. 로고와 연락처만 주시면 시안을 잡아 드립니다.", "deals": ["도련 2mm", "급한 일정은 전화·카톡으로 먼저 확인", "비규격 사이즈는 별도 문의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["도련 · 인쇄", "도련 2mm · 단면 / 양면 · 일정은 작업량에 따라 상담"], ["수량", "소량 · 상담 후 결정"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "small", "label": "소량(상담)", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "sticker-sheet", "cat": "sticker", "catLabel": "스티커", "name": "사각·원형 스티커", "img": "shop-assets/p-sticker-sheet.jpg", "alt": "사각·원형 스티커 예시 — 시트형 스티커와 원형 스티커", "desc": "포장·라벨·홍보용으로 가장 많이 쓰이는 스티커입니다. 사각 또는 원형 모양을 고르고, 용지(아트지·유포)와 수량을 정해 주세요. 스티커는 보통 1,000장 단위로 제작합니다.", "deals": ["보통 1,000장 단위 제작"], "specs": [["모양", "사각 / 원형"], ["재질", "아트지 / 유포(방수)"], ["수량", "보통 1,000장 단위"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "shape", "label": "모양", "choices": [{"v": "사각", "label": "사각", "def": true}, {"v": "원형", "label": "원형"}]}, {"k": "material", "label": "재질", "choices": [{"v": "아트지", "label": "아트지", "def": true}, {"v": "유포", "label": "유포(방수)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1000", "label": "1,000장", "def": true}, {"v": "2000", "label": "2,000장"}, {"v": "3000", "label": "3,000장"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "sticker-diecut", "cat": "sticker", "catLabel": "스티커", "name": "도무송·투명 스티커", "img": "shop-assets/p-sticker-diecut.jpg", "alt": "도무송 스티커 예시 — 모양대로 오려낸 둥근 스티커", "desc": "로고나 캐릭터 모양 그대로 오려내는 도무송(모양 재단) 스티커와, 배경이 비쳐 보이는 투명 스티커입니다. 용기 라벨·봉투 봉인·포장 마감에 많이 쓰이며 보통 1,000장 단위로 제작합니다.", "deals": ["모양 그대로 오려내는 도무송", "보통 1,000장 단위 제작"], "specs": [["종류", "도무송(모양 재단) / 투명 스티커"], ["수량", "보통 1,000장 단위"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "kind", "label": "종류", "choices": [{"v": "diecut", "label": "도무송(모양 재단)", "def": true}, {"v": "clear", "label": "투명 스티커"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1000", "label": "1,000장", "def": true}, {"v": "2000", "label": "2,000장"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "flyer-single", "cat": "flyer", "catLabel": "전단", "name": "합판전단 · 아트지 100g", "img": "shop-assets/p-flyer-single.jpg", "alt": "합판전단 아트지 100g 예시", "desc": "여러 작업물을 큰 판에 함께 인쇄·재단해 단가를 낮춘 합판전단입니다. 아트지 100g 기준 A4 4,000장 단면 110,000원(시안 포함)부터, 규격별 기본 수량과 단면·양면 확정 단가를 바로 확인할 수 있습니다. 용지가 120g·150g이거나 다른 수량, 독판 인쇄를 선택하시면 맞춤 견적으로 안내해 드립니다. 도련 3mm로 재단해 드립니다.", "deals": ["A4 4,000장 단면 110,000원 (시안 포함)", "도련 3mm", "2등분 재단 무료 · 미싱·접지 +50,000원~"], "specs": [["규격·기본 수량", "A4 210×297mm · 4,000장 / B5 16절 182×257mm · 8,000장 / A3 297×420mm · 2,000장 / B4 8절 257×364mm · 4,000장"], ["가격 (아트지 100g · 시안 포함)", "A4 단면 110,000원 · 양면 130,000원 / B5 단면 130,000원 · 양면 150,000원 / A3 단면 180,000원 · 양면 200,000원 / B4 단면 200,000원 · 양면 220,000원"], ["그 외 사양", "아트지 120g·150g, 다른 수량, 독판 인쇄 → 맞춤 견적"], ["도련", "3mm"], ["후가공(선택)", "2등분 재단 무료(+0원) · 미싱(절취선) +50,000원~ · 접지 +50,000원~"], ["후가공 안내", "접지·미싱 등 특수 후가공은 종류·줄 수(1~4줄 등)·사양에 따라 금액이 달라져 상담 후 안내"]], "options": [{"k": "mode", "label": "판 방식", "choices": [{"v": "합판", "label": "합판 인쇄", "sub": "여러 건 함께 · 저렴", "def": true}, {"v": "독판", "label": "독판 인쇄", "sub": "단독 인쇄 · 맞춤 견적"}]}, {"k": "size", "label": "규격", "choices": [{"v": "A4", "label": "A4 (210×297mm)", "sub": "기본", "def": true}, {"v": "B5", "label": "B5 16절 (182×257mm)"}, {"v": "A3", "label": "A3 (297×420mm)"}, {"v": "B4", "label": "B4 8절 (257×364mm)"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "2000", "label": "2,000장"}, {"v": "4000", "label": "4,000장", "def": true}, {"v": "8000", "label": "8,000장"}, {"v": "12000", "label": "12,000장"}, {"v": "other", "label": "그 외 수량", "sub": "맞춤 견적"}], "hint": "규격을 바꾸면 기본 수량이 자동 설정"}, {"k": "paper", "label": "용지", "choices": [{"v": "100g", "label": "아트지 100g", "sub": "기본", "def": true}, {"v": "120g", "label": "아트지 120g"}, {"v": "150g", "label": "아트지 150g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "시안(디자인) 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["mode", "size", "side", "qty", "paper", "design"], "table": {"합판|A4|단면|4000|100g|include": 110000, "합판|A4|양면|4000|100g|include": 130000, "합판|B5|단면|8000|100g|include": 130000, "합판|B5|양면|8000|100g|include": 150000, "합판|A3|단면|2000|100g|include": 180000, "합판|A3|양면|2000|100g|include": 200000, "합판|B4|단면|4000|100g|include": 200000, "합판|B4|양면|4000|100g|include": 220000}, "note": "아트지 100g · 시안(디자인) 포함 인쇄 기준가"}, "addons": [{"id": "cut2", "label": "2등분 재단", "price": 0}, {"id": "perf", "label": "미싱(절취선)", "price": 50000, "approx": true}, {"id": "fold", "label": "접지", "price": 50000, "approx": true}], "bulk": true, "autoQty": {"A4": "4000", "B5": "8000", "A3": "2000", "B4": "4000"}, "addonNote": "※ 접지·미싱 등 특수 후가공은 종류·줄 수(1~4줄 등)·사양에 따라 금액이 달라져 상담 후 안내해 드립니다.", "noteKeys": ["size", "side", "qty"]}, {"id": "flyer-double", "cat": "flyer", "catLabel": "전단", "name": "독판 전단지 · 맞춤 사양", "img": "shop-assets/p-flyer-bulk.jpg", "alt": "독판 전단지 맞춤 사양 예시", "desc": "내 작업물만 단독으로 인쇄하는 독판 전단지입니다. 합판의 정해진 용지·평량에 묶이지 않고 원하는 용지와 색감, 수량으로 맞춰 드립니다. 규격과 인쇄면, 수량을 고르시면 상담 후 맞춤 견적으로 안내해 드립니다. 도련 3mm로 재단해 드립니다.", "deals": ["내 작업만 단독 인쇄", "원하는 용지·색감·맞춤 사양", "단가는 별도 견적"], "specs": [["규격", "A4 210×297mm / B5 16절 182×257mm / A3 297×420mm / B4 8절 257×364mm"], ["용지", "아트지 100g / 120g / 150g / 200g 등 상담"], ["인쇄", "단면 / 양면"], ["도련", "3mm"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격", "choices": [{"v": "A4", "label": "A4 (210×297mm)", "sub": "기본", "def": true}, {"v": "B5", "label": "B5 16절 (182×257mm)"}, {"v": "A3", "label": "A3 (297×420mm)"}, {"v": "B4", "label": "B4 8절 (257×364mm)"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "2000", "label": "2,000장"}, {"v": "4000", "label": "4,000장", "def": true}, {"v": "8000", "label": "8,000장"}, {"v": "12000", "label": "12,000장"}, {"v": "other", "label": "그 외 수량", "sub": "맞춤 견적"}], "hint": "규격을 바꾸면 기본 수량이 자동 설정"}, {"k": "paper", "label": "용지", "choices": [{"v": "100g", "label": "아트지 100g", "def": true}, {"v": "120g", "label": "아트지 120g"}, {"v": "150g", "label": "아트지 150g"}, {"v": "200g", "label": "아트지 200g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [{"id": "cut2", "label": "2등분 재단", "price": 0}, {"id": "perf", "label": "미싱(절취선)", "price": 50000, "approx": true}, {"id": "fold", "label": "접지", "price": 50000, "approx": true}], "bulk": true, "autoQty": {"A4": "4000", "B5": "8000", "A3": "2000", "B4": "4000"}, "addonNote": "※ 접지·미싱 등 특수 후가공은 종류·줄 수(1~4줄 등)·사양에 따라 금액이 달라져 상담 후 안내해 드립니다.", "noteKeys": null}, {"id": "flyer-small", "cat": "flyer", "catLabel": "전단", "name": "소량 전단·포스터 (10장부터)", "img": "shop-assets/p-flyer-small.jpg", "alt": "한 장씩 세워 둔 소량 전단·포스터 예시", "desc": "전단이나 포스터가 10장만 필요한 일이 있습니다. 소량 전단·포스터는 10장부터 가능하며, A4·B5(16절)·A3·B4(8절) 규격 가운데 골라 기본 디자인과 출력을 포함해 맞춤 견적으로 안내해 드립니다. 단면·양면을 고르실 수 있습니다.", "deals": ["10장부터 가능", "기본 디자인·출력 포함 · 맞춤 견적"], "specs": [["규격", "A4 210×297mm / B5 16절 182×257mm / A3 297×420mm / B4 8절 257×364mm"], ["수량", "10장부터"], ["인쇄", "단면 / 양면"], ["디자인", "기본 디자인·출력 포함"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격", "choices": [{"v": "A4", "label": "A4 (210×297mm)", "sub": "기본", "def": true}, {"v": "B5", "label": "B5 16절 (182×257mm)"}, {"v": "A3", "label": "A3 (297×420mm)"}, {"v": "B4", "label": "B4 8절 (257×364mm)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "10", "label": "10장", "def": true}, {"v": "20", "label": "20장"}, {"v": "50", "label": "50장"}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "basic", "label": "기본 디자인 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": true, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "leaflet", "cat": "flyer", "catLabel": "전단", "name": "2단·3단 리플렛", "img": "shop-assets/p-leaflet.jpg", "alt": "3단으로 접어 세운 리플렛 예시", "desc": "접어서 한 손에 쏙 드는 홍보물입니다. A4 펼침 기준 2단 또는 3단 접지로 제작하며, 용지와 접지 방식에 따라 견적이 달라집니다. 접었을 때의 앞면·뒷면 구도까지 함께 잡아 드립니다.", "deals": ["2단·3단 접지", "접지·용지에 따라 맞춤 견적"], "specs": [["형태", "2단 접지 / 3단 접지"], ["규격", "A4 펼침"], ["용지", "아트지 120g / 150g"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "fold", "label": "접지", "choices": [{"v": "3단", "label": "3단 접지", "def": true}, {"v": "2단", "label": "2단 접지"}]}, {"k": "paper", "label": "용지", "choices": [{"v": "120g", "label": "아트지 120g", "def": true}, {"v": "150g", "label": "아트지 150g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "envelope-set", "cat": "envelope", "catLabel": "봉투", "name": "소봉투·대봉투", "img": "shop-assets/p-envelope-set.jpg", "alt": "딥틸과 크림색 소봉투·대봉투 예시", "desc": "명함·전단을 담아 보내는 봉투입니다. 소봉투와 대봉투 가운데 고르고, 로고·문구 인쇄 여부를 정해 주세요. 인쇄 여부와 수량에 따라 맞춤 견적으로 안내합니다.", "deals": ["로고·문구 인쇄 또는 무지 선택"], "specs": [["종류", "소봉투 / 대봉투"], ["인쇄", "로고·문구 인쇄 / 무지(인쇄 없음)"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "type", "label": "종류", "choices": [{"v": "소봉투", "label": "소봉투", "def": true}, {"v": "대봉투", "label": "대봉투"}]}, {"k": "print", "label": "인쇄", "choices": [{"v": "print", "label": "로고·문구 인쇄", "def": true}, {"v": "plain", "label": "무지(인쇄 없음)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "100", "label": "100매", "def": true}, {"v": "300", "label": "300매"}, {"v": "500", "label": "500매"}, {"v": "1000", "label": "1,000매"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "envelope-window", "cat": "envelope", "catLabel": "봉투", "name": "창봉투", "img": "shop-assets/p-envelope-window.jpg", "alt": "주소창이 있는 흰색 창봉투 예시", "desc": "받는 분의 주소가 창으로 보이는 창봉투입니다. 안내문·청구서·우편 발송에 많이 쓰이며, 로고와 문구를 인쇄해 보낼 수 있습니다.", "deals": ["주소창 타입", "로고·문구 인쇄 또는 무지 선택"], "specs": [["종류", "창봉투(주소창)"], ["인쇄", "로고·문구 인쇄 / 무지(인쇄 없음)"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "print", "label": "인쇄", "choices": [{"v": "print", "label": "로고·문구 인쇄", "def": true}, {"v": "plain", "label": "무지(인쇄 없음)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "100", "label": "100매", "def": true}, {"v": "300", "label": "300매"}, {"v": "500", "label": "500매"}, {"v": "1000", "label": "1,000매"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "banner", "cat": "banner", "catLabel": "현수막·배너", "name": "실사 현수막", "img": "shop-assets/p-banner.jpg", "alt": "전시 공간에 걸린 실사 현수막과 배너 예시", "desc": "개업·행사·안내용 실사 현수막입니다. 거는 방식에 따라 아일렛·큐방·미싱 마감을 고를 수 있습니다. 크기와 문구를 알려 주시면 시안까지 함께 맞춰 드립니다.", "deals": ["아일렛 · 큐방 · 미싱 마감", "크기·문구 상담 후 맞춤 견적"], "specs": [["마감", "아일렛 / 큐방 / 미싱"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "finish", "label": "마감", "choices": [{"v": "아일렛", "label": "아일렛", "def": true}, {"v": "큐방", "label": "큐방"}, {"v": "미싱", "label": "미싱"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1", "label": "1장", "def": true}, {"v": "2", "label": "2장"}, {"v": "3", "label": "3장 이상"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "xbanner", "cat": "banner", "catLabel": "현수막·배너", "name": "X배너 (60×180cm)", "img": "shop-assets/p-xbanner.jpg", "alt": "거치대에 세운 X배너와 롤업 배너 예시", "desc": "매장 앞과 행사장에서 자주 쓰는 60×180cm X배너입니다. 거치대 포함 여부를 고르고, 매장 구조에 맞는 문구·디자인을 함께 잡아 드립니다.", "deals": ["60×180cm", "거치대 포함 여부 선택"], "specs": [["규격", "60×180cm"], ["구성", "거치대 포함 / 배너만"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "stand", "label": "거치대", "choices": [{"v": "with", "label": "거치대 포함", "def": true}, {"v": "only", "label": "거치대 없이(배너만)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1", "label": "1개", "def": true}, {"v": "2", "label": "2개"}, {"v": "3", "label": "3개 이상"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "poster", "cat": "large", "catLabel": "실사출력", "name": "대형 실사출력 · 포스터·시트지", "img": "shop-assets/p-poster.jpg", "alt": "벽면에 크게 출력한 실사출력 예시", "desc": "벽면·유리창·행사장에 붙이는 대형 출력물입니다. 포스터 용지와 점착 시트지 가운데 고르고, 원하는 크기로 재단해 드립니다. 크기와 소재에 따라 견적이 달라집니다.", "deals": ["크기·소재 상담 후 맞춤 견적"], "specs": [["소재", "포스터 용지 / 시트지(점착)"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "material", "label": "소재", "choices": [{"v": "paper", "label": "포스터 용지", "def": true}, {"v": "sheet", "label": "시트지(점착)"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}, {"id": "foamboard", "cat": "large", "catLabel": "실사출력", "name": "폼보드·포맥스", "img": "shop-assets/p-foamboard.svg", "alt": "폼보드 5mm를 쌓아 놓은 모습과 딥틸 인쇄면 일러스트", "desc": "가볍고 단단한 판에 출력물을 붙여 세우거나 벽에 거는 실사 제작입니다. 폼보드와 포맥스 가운데 용도에 맞게 골라 드리고, 크기·재단·거치 방법을 함께 상담해 드립니다.", "deals": ["폼보드 · 포맥스", "크기·거치 상담 후 맞춤 견적"], "specs": [["소재", "폼보드 / 포맥스"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "material", "label": "소재", "choices": [{"v": "foam", "label": "폼보드", "def": true}, {"v": "pvc", "label": "포맥스"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null}];
+const PRODUCTS = [{"id": "card-basic", "cat": "card", "catLabel": "명함", "name": "일반 명함 (코팅 유·무) · 4+1", "img": "cards/card-studio-01-rodem-stack.webp", "alt": "일반 명함 예시 — 스튜디오에 가지런히 쌓아 둔 로뎀인쇄디자인 명함", "desc": "가장 많이 찾는 기본 명함입니다. 90×50mm 또는 86×52mm 규격, 도련 2mm로 500장 또는 소량 100장 단위 주문이 가능하고 코팅(유광·무광·비코팅)을 고를 수 있습니다. 4명분 주문 시 1명분 무료(4+1) 행사가 적용되며, 표시 가격은 인쇄 기준가·시안/디자인 별도 협의입니다. 후가공은 필요할 때 선택해 금액에 합산됩니다.", "deals": ["4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["도련 · 인쇄", "도련 2mm · 단면 / 양면 · 코팅 유광·무광·비코팅"], ["수량", "500장 / 소량 100장"], ["가격", "500장 단면 15,000원 · 양면 25,000원 / 100장 단면 13,000원 · 양면 23,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "500", "label": "500장", "def": true}, {"v": "100", "label": "소량 100장", "sub": "100장 단위"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "coat", "label": "코팅", "choices": [{"v": "유광", "label": "유광", "def": true}, {"v": "무광", "label": "무광"}, {"v": "비코팅", "label": "비코팅"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"500|단면": 15000, "500|양면": 25000, "100|단면": 13000, "100|양면": 23000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "일반 명함 (코팅 유·무)", "mediaNote": "시안 별도 협의 · 4+1 행사 · 인쇄 기준가", "hay": "일반 명함 카드 4+1 500장 100장 소량 단면 양면 코팅 유광 무광 비코팅 도련 2mm 90x50 86x52 귀도리 박 형압 송진엠보"}, {"id": "card-premium", "cat": "card", "catLabel": "명함", "name": "고급지 명함 · 4+1", "img": "cards/card-studio-02-soyo-duo.webp", "alt": "고급지 명함 예시 — 질감이 살아 있는 수입지 고급 명함", "desc": "질감과 두께가 살아 있는 고급 수입지 명함입니다. 16종 고급지 가운데 로고와 업종에 어울리는 용지를 골라 시안부터 인쇄까지 진행합니다. 200장 단위(기본)와 100장 단위로 주문할 수 있고, 4명분 주문 시 1명분 무료(4+1) 행사가 적용됩니다. 표시 가격은 인쇄 기준가이며 시안·디자인 비용은 별도 협의입니다.", "deals": ["고급지 16종 중 선택", "4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["용지 · 도련", "고급지 16종 등 · 도련 2mm"], ["수량 · 인쇄", "200장(기본) / 100장 · 단면 / 양면"], ["가격", "200장 단면 20,000원 · 양면 30,000원 / 100장 단면 18,000원 · 양면 28,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "200", "label": "200장", "sub": "기본", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"200|단면": 20000, "200|양면": 30000, "100|단면": 18000, "100|양면": 28000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "고급지 명함", "mediaNote": "시안 별도 협의 · 4+1 행사 · 인쇄 기준가", "hay": "고급지 고급 수입지 명함 카드 4+1 16종 200장 100장 단면 양면 도련 2mm 90x50 86x52 반누보 코튼 귀도리 박 형압 송진엠보"}, {"id": "card-extra", "cat": "card", "catLabel": "명함", "name": "엑스트라 명함 · 4+1", "img": "cards/card-studio-03-noir-foil-closeup.webp", "alt": "엑스트라 명함 예시 — 매트 블랙 고급지에 샴페인 골드 박을 입힌 명함", "desc": "고급지보다 한 단계 더 두껍고 특별한 엑스트라 명함입니다. 7종의 엑스트라 용지 가운데 골라 고급스러운 질감을 살리고, 금박·형압 같은 후가공을 더하면 인상이 확 달라집니다. 200장 단위(기본)와 100장 단위로 주문할 수 있으며 4명분 주문 시 1명분 무료(4+1) 행사가 적용됩니다. 표시 가격은 인쇄 기준가이며 시안·디자인 비용은 별도 협의입니다.", "deals": ["엑스트라 7종 중 선택", "4명분 주문 시 1명분 무료 (4+1)", "도련 2mm", "인쇄 기준가 · 시안/디자인 별도 협의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["용지 · 도련", "엑스트라 7종 등 · 도련 2mm"], ["수량 · 인쇄", "200장(기본) / 100장 · 단면 / 양면"], ["가격", "200장 단면 40,000원 · 양면 50,000원 / 100장 단면 38,000원 · 양면 48,000원 (인쇄 기준가)"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["행사 · 디자인", "4명분 주문 시 1명분 무료 (4+1) · 시안/디자인 별도 협의"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "200", "label": "200장", "sub": "기본", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["qty", "side"], "table": {"200|단면": 40000, "200|양면": 50000, "100|단면": 38000, "100|양면": 48000}}, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "엑스트라 명함", "mediaNote": "시안 별도 협의 · 4+1 행사 · 인쇄 기준가", "hay": "엑스트라 명함 카드 4+1 7종 200장 100장 단면 양면 도련 2mm 90x50 86x52 매트 블랙 금박 귀도리 박 형압 송진엠보"}, {"id": "card-quick", "cat": "card", "catLabel": "명함", "name": "즉석·소량 명함", "img": "cards/card-studio-04-corporate-grid.webp", "alt": "즉석·소량 명함 예시 — 깔끔한 기업·전문직 명함 6장", "desc": "명함이 갑자기 필요할 때, 적은 수량만 필요할 때 상담해 드립니다. 작업량과 용지·후가공에 따라 일정이 달라지므로 전화나 카톡으로 먼저 확인해 주세요. 로고와 연락처만 주시면 시안을 잡아 드립니다.", "deals": ["도련 2mm", "급한 일정은 전화·카톡으로 먼저 확인", "비규격 사이즈는 별도 문의"], "specs": [["규격", "90×50mm / 86×52mm (비규격 사이즈는 별도 문의)"], ["도련 · 인쇄", "도련 2mm · 단면 / 양면 · 일정은 작업량에 따라 상담"], ["수량", "소량 · 상담 후 결정"], ["후가공(선택)", "귀도리(라운드) +5,000원 · 박 +15,000원~ · 형압 +15,000원~ · 송진엠보 +15,000원~"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격(사이즈)", "choices": [{"v": "90x50", "label": "90×50mm", "def": true}, {"v": "86x52", "label": "86×52mm"}], "hint": "비규격 사이즈는 별도 문의"}, {"k": "qty", "label": "수량", "choices": [{"v": "small", "label": "소량(상담)", "def": true}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [{"id": "round", "label": "귀도리(라운드)", "price": 5000}, {"id": "foil", "label": "박 (금박/은박 등)", "price": 15000, "approx": true}, {"id": "emboss", "label": "형압", "price": 15000, "approx": true}, {"id": "resin", "label": "송진엠보", "price": 15000, "approx": true}], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "즉석·소량 명함", "mediaNote": "급한 일정·소량 상담 · 도련 2mm", "hay": "즉석 소량 명함 카드 급한 도련 2mm 90x50 86x52"}, {"id": "sticker-sheet", "cat": "sticker", "catLabel": "스티커", "name": "사각·원형 스티커", "img": "shop-assets/p-sticker-sheet.jpg", "alt": "사각·원형 스티커 예시 — 시트형 스티커와 원형 스티커", "desc": "포장·라벨·홍보용으로 가장 많이 쓰이는 스티커입니다. 사각 또는 원형 모양을 고르고, 용지(아트지·유포)와 수량을 정해 주세요. 스티커는 보통 1,000장 단위로 제작합니다.", "deals": ["보통 1,000장 단위 제작"], "specs": [["모양", "사각 / 원형"], ["재질", "아트지 / 유포(방수)"], ["수량", "보통 1,000장 단위"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "shape", "label": "모양", "choices": [{"v": "사각", "label": "사각", "def": true}, {"v": "원형", "label": "원형"}]}, {"k": "material", "label": "재질", "choices": [{"v": "아트지", "label": "아트지", "def": true}, {"v": "유포", "label": "유포(방수)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1000", "label": "1,000장", "def": true}, {"v": "2000", "label": "2,000장"}, {"v": "3000", "label": "3,000장"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "사각·원형 스티커", "mediaNote": "시안 포함 · 보통 1,000장 단위", "hay": "스티커 sticker 사각 원형 아트지 유포 방수 라벨 1000장 1,000장"}, {"id": "sticker-diecut", "cat": "sticker", "catLabel": "스티커", "name": "도무송·투명 스티커", "img": "shop-assets/p-sticker-diecut.jpg", "alt": "도무송 스티커 예시 — 모양대로 오려낸 둥근 스티커", "desc": "로고나 캐릭터 모양 그대로 오려내는 도무송(모양 재단) 스티커와, 배경이 비쳐 보이는 투명 스티커입니다. 용기 라벨·봉투 봉인·포장 마감에 많이 쓰이며 보통 1,000장 단위로 제작합니다.", "deals": ["모양 그대로 오려내는 도무송", "보통 1,000장 단위 제작"], "specs": [["종류", "도무송(모양 재단) / 투명 스티커"], ["수량", "보통 1,000장 단위"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "kind", "label": "종류", "choices": [{"v": "diecut", "label": "도무송(모양 재단)", "def": true}, {"v": "clear", "label": "투명 스티커"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1000", "label": "1,000장", "def": true}, {"v": "2000", "label": "2,000장"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "도무송·투명 스티커", "mediaNote": "시안 포함 · 보통 1,000장 단위", "hay": "도무송 투명 스티커 sticker 모양 재단 pet 반투명 라벨 1000장"}, {"id": "flyer-single", "cat": "flyer", "catLabel": "전단", "name": "합판전단 · 아트지 100g", "img": "shop-assets/p-flyer-single.jpg", "alt": "합판전단 아트지 100g 예시", "desc": "여러 작업물을 큰 판에 함께 인쇄·재단해 단가를 낮춘 합판전단입니다. 아트지 100g 기준 A4 4,000장 단면 110,000원(시안 포함)부터, 규격별 기본 수량과 단면·양면 확정 단가를 바로 확인할 수 있습니다. 용지가 120g·150g이거나 다른 수량, 독판 인쇄를 선택하시면 맞춤 견적으로 안내해 드립니다. 도련 3mm로 재단해 드립니다.", "deals": ["A4 4,000장 단면 110,000원 (시안 포함)", "도련 3mm", "2등분 재단 무료 · 미싱·접지 +50,000원~"], "specs": [["규격·기본 수량", "A4 210×297mm · 4,000장 / B5 16절 182×257mm · 8,000장 / A3 297×420mm · 2,000장 / B4 8절 257×364mm · 4,000장"], ["가격 (아트지 100g · 시안 포함)", "A4 단면 110,000원 · 양면 130,000원 / B5 단면 130,000원 · 양면 150,000원 / A3 단면 180,000원 · 양면 200,000원 / B4 단면 200,000원 · 양면 220,000원"], ["그 외 사양", "아트지 120g·150g, 다른 수량, 독판 인쇄 → 맞춤 견적"], ["도련", "3mm"], ["후가공(선택)", "2등분 재단 무료(+0원) · 미싱(절취선) +50,000원~ · 접지 +50,000원~"], ["후가공 안내", "접지·미싱 등 특수 후가공은 종류·줄 수(1~4줄 등)·사양에 따라 금액이 달라져 상담 후 안내"]], "options": [{"k": "mode", "label": "판 방식", "choices": [{"v": "합판", "label": "합판 인쇄", "sub": "여러 건 함께 · 저렴", "def": true}, {"v": "독판", "label": "독판 인쇄", "sub": "단독 인쇄 · 맞춤 견적"}]}, {"k": "size", "label": "규격", "choices": [{"v": "A4", "label": "A4 (210×297mm)", "sub": "기본", "def": true}, {"v": "B5", "label": "B5 16절 (182×257mm)"}, {"v": "A3", "label": "A3 (297×420mm)"}, {"v": "B4", "label": "B4 8절 (257×364mm)"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "2000", "label": "2,000장"}, {"v": "4000", "label": "4,000장", "def": true}, {"v": "8000", "label": "8,000장"}, {"v": "12000", "label": "12,000장"}, {"v": "other", "label": "그 외 수량", "sub": "맞춤 견적"}], "hint": "규격을 바꾸면 기본 수량이 자동 설정"}, {"k": "paper", "label": "용지", "choices": [{"v": "100g", "label": "아트지 100g", "sub": "기본", "def": true}, {"v": "120g", "label": "아트지 120g"}, {"v": "150g", "label": "아트지 150g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "시안(디자인) 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": {"type": "table", "keys": ["mode", "size", "side", "qty", "paper", "design"], "table": {"합판|A4|단면|4000|100g|include": 110000, "합판|A4|양면|4000|100g|include": 130000, "합판|B5|단면|8000|100g|include": 130000, "합판|B5|양면|8000|100g|include": 150000, "합판|A3|단면|2000|100g|include": 180000, "합판|A3|양면|2000|100g|include": 200000, "합판|B4|단면|4000|100g|include": 200000, "합판|B4|양면|4000|100g|include": 220000}, "note": "아트지 100g · 시안(디자인) 포함 인쇄 기준가"}, "addons": [{"id": "cut2", "label": "2등분 재단", "price": 0}, {"id": "perf", "label": "미싱(절취선)", "price": 50000, "approx": true}, {"id": "fold", "label": "접지", "price": 50000, "approx": true}], "bulk": true, "autoQty": {"A4": "4000", "B5": "8000", "A3": "2000", "B4": "4000"}, "addonNote": "※ 접지·미싱 등 특수 후가공은 종류·줄 수(1~4줄 등)·사양에 따라 금액이 달라져 상담 후 안내해 드립니다.", "noteKeys": ["size", "side", "qty"], "cardName": "합판전단 · 아트지 100g", "mediaNote": "시안 포함 · 도련 3mm · 2등분 재단 무료", "hay": "전단 flyer 합판전단 독판 아트지 100g a4 b5 16절 a3 b4 8절 단면 양면 4000장 8000장 2000장 12000장 도련 3mm 미싱 접지 2등분 재단"}, {"id": "flyer-double", "cat": "flyer", "catLabel": "전단", "name": "독판 전단지 · 맞춤 사양", "img": "shop-assets/p-flyer-bulk.jpg", "alt": "독판 전단지 맞춤 사양 예시", "desc": "내 작업물만 단독으로 인쇄하는 독판 전단지입니다. 합판의 정해진 용지·평량에 묶이지 않고 원하는 용지와 색감, 수량으로 맞춰 드립니다. 규격과 인쇄면, 수량을 고르시면 상담 후 맞춤 견적으로 안내해 드립니다. 도련 3mm로 재단해 드립니다.", "deals": ["내 작업만 단독 인쇄", "원하는 용지·색감·맞춤 사양", "단가는 별도 견적"], "specs": [["규격", "A4 210×297mm / B5 16절 182×257mm / A3 297×420mm / B4 8절 257×364mm"], ["용지", "아트지 100g / 120g / 150g / 200g 등 상담"], ["인쇄", "단면 / 양면"], ["도련", "3mm"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격", "choices": [{"v": "A4", "label": "A4 (210×297mm)", "sub": "기본", "def": true}, {"v": "B5", "label": "B5 16절 (182×257mm)"}, {"v": "A3", "label": "A3 (297×420mm)"}, {"v": "B4", "label": "B4 8절 (257×364mm)"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "2000", "label": "2,000장"}, {"v": "4000", "label": "4,000장", "def": true}, {"v": "8000", "label": "8,000장"}, {"v": "12000", "label": "12,000장"}, {"v": "other", "label": "그 외 수량", "sub": "맞춤 견적"}], "hint": "규격을 바꾸면 기본 수량이 자동 설정"}, {"k": "paper", "label": "용지", "choices": [{"v": "100g", "label": "아트지 100g", "def": true}, {"v": "120g", "label": "아트지 120g"}, {"v": "150g", "label": "아트지 150g"}, {"v": "200g", "label": "아트지 200g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [{"id": "cut2", "label": "2등분 재단", "price": 0}, {"id": "perf", "label": "미싱(절취선)", "price": 50000, "approx": true}, {"id": "fold", "label": "접지", "price": 50000, "approx": true}], "bulk": true, "autoQty": {"A4": "4000", "B5": "8000", "A3": "2000", "B4": "4000"}, "addonNote": "※ 접지·미싱 등 특수 후가공은 종류·줄 수(1~4줄 등)·사양에 따라 금액이 달라져 상담 후 안내해 드립니다.", "noteKeys": null, "cardName": "독판 전단지", "mediaNote": "맞춤 사양 · 도련 3mm · 별도 견적", "hay": "전단 flyer 독판전단 독판 맞춤 전단 아트지 100g 120g 150g 200g a4 b5 16절 a3 b4 8절 단면 양면 4000장 8000장 2000장 미싱 접지 2등분 재단"}, {"id": "flyer-small", "cat": "flyer", "catLabel": "전단", "name": "소량 전단·포스터 (10장부터)", "img": "shop-assets/p-flyer-small.jpg", "alt": "한 장씩 세워 둔 소량 전단·포스터 예시", "desc": "전단이나 포스터가 10장만 필요한 일이 있습니다. 소량 전단·포스터는 10장부터 가능하며, A4·B5(16절)·A3·B4(8절) 규격 가운데 골라 기본 디자인과 출력을 포함해 맞춤 견적으로 안내해 드립니다. 단면·양면을 고르실 수 있습니다.", "deals": ["10장부터 가능", "기본 디자인·출력 포함 · 맞춤 견적"], "specs": [["규격", "A4 210×297mm / B5 16절 182×257mm / A3 297×420mm / B4 8절 257×364mm"], ["수량", "10장부터"], ["인쇄", "단면 / 양면"], ["디자인", "기본 디자인·출력 포함"], ["가격", "맞춤 견적"]], "options": [{"k": "size", "label": "규격", "choices": [{"v": "A4", "label": "A4 (210×297mm)", "sub": "기본", "def": true}, {"v": "B5", "label": "B5 16절 (182×257mm)"}, {"v": "A3", "label": "A3 (297×420mm)"}, {"v": "B4", "label": "B4 8절 (257×364mm)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "10", "label": "10장", "def": true}, {"v": "20", "label": "20장"}, {"v": "50", "label": "50장"}, {"v": "100", "label": "100장"}]}, {"k": "side", "label": "인쇄면", "choices": [{"v": "단면", "label": "단면", "def": true}, {"v": "양면", "label": "양면"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "basic", "label": "기본 디자인 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": true, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "소량 전단·포스터", "mediaNote": "10장부터 · 기본 디자인·출력 포함", "hay": "소량 전단 포스터 10장부터 a4 b5 a3 b4 16절 8절 단면 양면 독판"}, {"id": "leaflet", "cat": "flyer", "catLabel": "전단", "name": "2단·3단 리플렛", "img": "shop-assets/p-leaflet.jpg", "alt": "3단으로 접어 세운 리플렛 예시", "desc": "접어서 한 손에 쏙 드는 홍보물입니다. A4 펼침 기준 2단 또는 3단 접지로 제작하며, 용지와 접지 방식에 따라 견적이 달라집니다. 접었을 때의 앞면·뒷면 구도까지 함께 잡아 드립니다.", "deals": ["2단·3단 접지", "접지·용지에 따라 맞춤 견적"], "specs": [["형태", "2단 접지 / 3단 접지"], ["규격", "A4 펼침"], ["용지", "아트지 120g / 150g"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "fold", "label": "접지", "choices": [{"v": "3단", "label": "3단 접지", "def": true}, {"v": "2단", "label": "2단 접지"}]}, {"k": "paper", "label": "용지", "choices": [{"v": "120g", "label": "아트지 120g", "def": true}, {"v": "150g", "label": "아트지 150g"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "2단·3단 리플렛", "mediaNote": "A4 펼침 · 2단/3단 접지", "hay": "리플렛 리플릿 2단 3단 접지 팜플렛 leaflet 브로슈어 a4 펼침"}, {"id": "envelope-set", "cat": "envelope", "catLabel": "봉투", "name": "소봉투·대봉투", "img": "shop-assets/p-envelope-set.jpg", "alt": "딥틸과 크림색 소봉투·대봉투 예시", "desc": "명함·전단을 담아 보내는 봉투입니다. 소봉투와 대봉투 가운데 고르고, 로고·문구 인쇄 여부를 정해 주세요. 인쇄 여부와 수량에 따라 맞춤 견적으로 안내합니다.", "deals": ["로고·문구 인쇄 또는 무지 선택"], "specs": [["종류", "소봉투 / 대봉투"], ["인쇄", "로고·문구 인쇄 / 무지(인쇄 없음)"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "type", "label": "종류", "choices": [{"v": "소봉투", "label": "소봉투", "def": true}, {"v": "대봉투", "label": "대봉투"}]}, {"k": "print", "label": "인쇄", "choices": [{"v": "print", "label": "로고·문구 인쇄", "def": true}, {"v": "plain", "label": "무지(인쇄 없음)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "100", "label": "100매", "def": true}, {"v": "300", "label": "300매"}, {"v": "500", "label": "500매"}, {"v": "1000", "label": "1,000매"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "소봉투·대봉투", "mediaNote": "로고·문구 인쇄 선택 · 무지 가능", "hay": "봉투 envelope 소봉투 대봉투 로고 인쇄 무지"}, {"id": "envelope-window", "cat": "envelope", "catLabel": "봉투", "name": "창봉투", "img": "shop-assets/p-envelope-window.jpg", "alt": "주소창이 있는 흰색 창봉투 예시", "desc": "받는 분의 주소가 창으로 보이는 창봉투입니다. 안내문·청구서·우편 발송에 많이 쓰이며, 로고와 문구를 인쇄해 보낼 수 있습니다.", "deals": ["주소창 타입", "로고·문구 인쇄 또는 무지 선택"], "specs": [["종류", "창봉투(주소창)"], ["인쇄", "로고·문구 인쇄 / 무지(인쇄 없음)"], ["수량", "상담 후 결정"], ["가격", "맞춤 견적"]], "options": [{"k": "print", "label": "인쇄", "choices": [{"v": "print", "label": "로고·문구 인쇄", "def": true}, {"v": "plain", "label": "무지(인쇄 없음)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "100", "label": "100매", "def": true}, {"v": "300", "label": "300매"}, {"v": "500", "label": "500매"}, {"v": "1000", "label": "1,000매"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "창봉투", "mediaNote": "주소창 · 로고·문구 인쇄 선택", "hay": "봉투 창봉투 주소창 우편 발송 안내문 청구서"}, {"id": "banner", "cat": "banner", "catLabel": "현수막·배너", "name": "실사 현수막", "img": "shop-assets/p-banner.jpg", "alt": "전시 공간에 걸린 실사 현수막과 배너 예시", "desc": "개업·행사·안내용 실사 현수막입니다. 거는 방식에 따라 아일렛·큐방·미싱 마감을 고를 수 있습니다. 크기와 문구를 알려 주시면 시안까지 함께 맞춰 드립니다.", "deals": ["아일렛 · 큐방 · 미싱 마감", "크기·문구 상담 후 맞춤 견적"], "specs": [["마감", "아일렛 / 큐방 / 미싱"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "finish", "label": "마감", "choices": [{"v": "아일렛", "label": "아일렛", "def": true}, {"v": "큐방", "label": "큐방"}, {"v": "미싱", "label": "미싱"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1", "label": "1장", "def": true}, {"v": "2", "label": "2장"}, {"v": "3", "label": "3장 이상"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "실사 현수막", "mediaNote": "아일렛 · 큐방 · 미싱 마감", "hay": "현수막 실사 현수막 banner 아일렛 큐방 미싱 개업 행사"}, {"id": "xbanner", "cat": "banner", "catLabel": "현수막·배너", "name": "X배너 (60×180cm)", "img": "shop-assets/p-xbanner.jpg", "alt": "거치대에 세운 X배너와 롤업 배너 예시", "desc": "매장 앞과 행사장에서 자주 쓰는 60×180cm X배너입니다. 거치대 포함 여부를 고르고, 매장 구조에 맞는 문구·디자인을 함께 잡아 드립니다.", "deals": ["60×180cm", "거치대 포함 여부 선택"], "specs": [["규격", "60×180cm"], ["구성", "거치대 포함 / 배너만"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "stand", "label": "거치대", "choices": [{"v": "with", "label": "거치대 포함", "def": true}, {"v": "only", "label": "거치대 없이(배너만)"}]}, {"k": "qty", "label": "수량", "choices": [{"v": "1", "label": "1개", "def": true}, {"v": "2", "label": "2개"}, {"v": "3", "label": "3개 이상"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "X배너 (60×180cm)", "mediaNote": "60×180cm · 거치대 포함", "hay": "x배너 엑스배너 60x180 60 180 거치대 롤업 배너 banner"}, {"id": "poster", "cat": "large", "catLabel": "실사출력", "name": "대형 실사출력 · 포스터·시트지", "img": "shop-assets/p-poster.jpg", "alt": "벽면에 크게 출력한 실사출력 예시", "desc": "벽면·유리창·행사장에 붙이는 대형 출력물입니다. 포스터 용지와 점착 시트지 가운데 고르고, 원하는 크기로 재단해 드립니다. 크기와 소재에 따라 견적이 달라집니다.", "deals": ["크기·소재 상담 후 맞춤 견적"], "specs": [["소재", "포스터 용지 / 시트지(점착)"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "material", "label": "소재", "choices": [{"v": "paper", "label": "포스터 용지", "def": true}, {"v": "sheet", "label": "시트지(점착)"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "대형 실사출력", "mediaNote": "크기·소재 맞춤 · 점착 시트지", "hay": "실사출력 대형 포스터 시트지 점착 현수막 출력"}, {"id": "foamboard", "cat": "large", "catLabel": "실사출력", "name": "폼보드·포맥스", "img": "shop-assets/p-foamboard.svg", "alt": "폼보드 5mm를 쌓아 놓은 모습과 딥틸 인쇄면 일러스트", "desc": "가볍고 단단한 판에 출력물을 붙여 세우거나 벽에 거는 실사 제작입니다. 폼보드와 포맥스 가운데 용도에 맞게 골라 드리고, 크기·재단·거치 방법을 함께 상담해 드립니다.", "deals": ["폼보드 · 포맥스", "크기·거치 상담 후 맞춤 견적"], "specs": [["소재", "폼보드 / 포맥스"], ["크기", "상담 후 결정"], ["디자인", "로뎀 시안 포함 / 내 파일 사용"], ["가격", "맞춤 견적"]], "options": [{"k": "material", "label": "소재", "choices": [{"v": "foam", "label": "폼보드", "def": true}, {"v": "pvc", "label": "포맥스"}]}, {"k": "design", "label": "디자인", "choices": [{"v": "include", "label": "로뎀 시안 포함", "def": true}, {"v": "mine", "label": "내 파일 사용"}]}, {"k": "file", "label": "파일(원고) 접수", "choices": [{"v": "kakao", "label": "카톡으로 보내기", "def": true}, {"v": "visit", "label": "방문(USB) 제출"}, {"v": "later", "label": "시안 확정 후 전달"}]}], "pricing": null, "addons": [], "bulk": false, "autoQty": null, "addonNote": null, "noteKeys": null, "cardName": "폼보드·포맥스", "mediaNote": "폼보드 · 포맥스 · 크기 상담", "hay": "폼보드 포맥스 판넬 실사출력 거치 벽면"}];
+
 const KAKAO = 'https://pf.kakao.com/_cfikX/chat';
 const byId = id => document.getElementById(id);
 const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
 const fmt = n => n.toLocaleString('ko-KR');
 const won = n => fmt(n) + '원';
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const P_BY_ID = {}; PRODUCTS.forEach(p => { P_BY_ID[p.id] = p; });
 
-/* ---------- 카테고리 탭 ---------- */
-const TABS = [
-  {k:'all', label:'전체', en:'ALL PRODUCTS', title:'전체 상품', desc:'쇼핑하듯 고르는 로뎀 실속 상품 16종'},
-  {k:'card', label:'명함', en:'BUSINESS CARD', title:'명함', desc:'명함 4+1 · 도련 2mm · 90×50 / 86×52mm · 규격·수량·후가공까지 바로 계산'},
-  {k:'sticker', label:'스티커', en:'STICKER', title:'스티커', desc:'보통 1,000장 단위 · 사각·원형·도무송·투명'},
-  {k:'flyer', label:'전단', en:'FLYER', title:'전단', desc:'합판전단 A4·B5·A3·B4 확정 단가 · 독판·소량 전단·포스터는 10장부터'},
-  {k:'envelope', label:'봉투', en:'ENVELOPE', title:'봉투', desc:'소봉투·대봉투·창봉투 · 로고·문구 인쇄 선택'},
-  {k:'banner', label:'현수막·배너', en:'BANNER', title:'현수막·배너', desc:'실사 현수막(아일렛·큐방·미싱) · X배너 60×180cm'},
-  {k:'large', label:'실사출력', en:'LARGE FORMAT', title:'실사출력', desc:'대형 포스터·시트지 · 폼보드·포맥스'}
+/* ---------- 카테고리 정의 ---------- */
+const CATS = [
+  {k:'all', label:'전체', desc:'전체 상품 16종 — 사진을 누르면 옵션을 고르고 견적을 확인할 수 있어요.'},
+  {k:'card', label:'명함', desc:'명함 4종 · 4+1 · 도련 2mm · 90×50 / 86×52mm — 옵션을 고르면 견적이 바로 계산됩니다.'},
+  {k:'sticker', label:'스티커', desc:'스티커 2종 · 사각·원형·도무송·투명 · 아트지·유포'},
+  {k:'flyer', label:'전단', desc:'전단 4종 · 합판전단 확정 단가 · 독판·소량 전단·포스터 10장부터 · 2단·3단 리플렛'},
+  {k:'envelope', label:'봉투', desc:'봉투 2종 · 소봉투·대봉투·창봉투 · 로고·문구 인쇄 선택'},
+  {k:'banner', label:'현수막·배너', desc:'현수막·배너 2종 · 실사 현수막(아일렛·큐방·미싱) · X배너 60×180cm'},
+  {k:'large', label:'실사출력', desc:'실사출력 2종 · 대형 포스터·시트지 · 폼보드·포맥스'}
 ];
-const state = {cat:'all', sub:'all', q:'', cart:[], cur:null, sel:{}, addons:[]};
+const BEST_IDS = ['card-basic', 'card-premium', 'flyer-single', 'sticker-sheet'];
+
+/* ---------- 메가메뉴 데이터 ---------- */
+const MEGA = {
+  card: {items: [
+    {pid:'card-basic', name:'일반지 명함', sub:'코팅 유·무 · 4+1'},
+    {pid:'card-premium', name:'고급(수입)지 명함', sub:'수입지 16종 · 4+1'},
+    {pid:'card-extra', name:'엑스트라 명함', sub:'특수지 7종 · 4+1'},
+    {pid:'card-quick', name:'즉석·소량 명함', sub:'소량·급한 일정'}
+  ]},
+  sticker: {items: [
+    {pid:'sticker-sheet', sub:'사각·원형 · 아트지·유포'},
+    {pid:'sticker-diecut', sub:'도무송(모양 재단) · 투명 스티커'}
+  ]},
+  flyer: {items: [
+    {pid:'flyer-single', name:'합판전단 아트지 100g', sub:'아트지 100g · 규격별 확정 단가'},
+    {pid:'flyer-double', name:'독판 전단지', sub:'내 작업만 단독 인쇄 · 맞춤 사양'},
+    {pid:'flyer-small', name:'소량 전단·포스터', sub:'10장부터 · 기본 디자인·출력 포함'},
+    {pid:'leaflet', name:'2단·3단 리플렛', sub:'A4 펼침 · 접지 선택'}
+  ]},
+  envelope: {items: [
+    {pid:'envelope-set', sub:'소봉투·대봉투 · 로고·문구 인쇄 선택'},
+    {pid:'envelope-window', sub:'주소창 · 로고·문구 인쇄 선택'}
+  ]},
+  banner: {items: [
+    {pid:'banner', sub:'아일렛 · 큐방 · 미싱 마감'},
+    {pid:'xbanner', sub:'60×180cm · 거치대 포함'}
+  ]},
+  large: {items: [
+    {pid:'poster', sub:'대형 포스터 · 점착 시트지'},
+    {pid:'foamboard', sub:'폼보드 · 포맥스 · 크기 상담'}
+  ]}
+};
+
+const state = {cat:'all', q:'', cart:[], cur:null, sel:{}, addons:[], mega:null};
+const HOVER = (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
 
 /* ---------- 가격 계산 (인쇄 기준가 + 후가공 추가) ---------- */
 const PRICED_CARDS = ['card-basic', 'card-premium', 'card-extra'];
@@ -1244,49 +1036,150 @@ function selText(p, sel, addonIds){
   return t;
 }
 
-/* ---------- 렌더: 그리드 필터 ---------- */
-function renderGrid(){
-  const q = state.q.toLowerCase().replace(/\s+/g, '');
-  let shown = 0;
-  $$('#grid .card').forEach(card => {
-    const catOk = state.cat === 'all' || card.dataset.cat === state.cat;
-    const subOk = !(state.cat === 'card' && state.sub !== 'all') || card.dataset.sub === state.sub;
-    const hay = card.dataset.hay || '';
-    const qOk = !q || q.split('').every(()=>true) && (q.split(/\s+/).every(t => hay.includes(t)) || hay.includes(q));
-    const ok = catOk && subOk && qOk;
-    card.hidden = !ok;
-    if(ok) shown++;
-  });
-  byId('resCount').textContent = shown;
-  byId('empty').hidden = shown !== 0;
-  byId('grid').style.display = shown === 0 ? 'none' : '';
-  const tab = TABS.find(t => t.k === state.cat);
-  byId('shopEn').textContent = tab.en; byId('shopTitle').textContent = tab.title; byId('shopDesc').textContent = tab.desc;
-  $$('#catTabs .cat').forEach(b => { const on = b.dataset.cat === state.cat; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-  byId('cardSubTabs').hidden = state.cat !== 'card';
-  $$('#cardSubTabs .subcat').forEach(b => { const on = b.dataset.sub === state.sub; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+/* ---------- 상품 카드 렌더 ---------- */
+function cardHTML(p){
+  return '<article class="pcard" data-id="' + p.id + '" data-cat="' + p.cat + '" tabindex="0" role="button" aria-label="' + esc(p.name) + ' 상세 보기">' +
+    '<div class="pcard-img"><img src="' + p.img + '" alt="' + esc(p.alt) + '" decoding="async" width="800" height="600"></div>' +
+    '<h3 class="pcard-name">' + esc(p.cardName) + '</h3>' +
+    '</article>';
 }
-$$('#catTabs .cat').forEach(btn => btn.addEventListener('click', () => { state.cat = btn.dataset.cat; state.sub = 'all'; renderGrid(); }));
-$$('#cardSubTabs .subcat').forEach(btn => btn.addEventListener('click', () => { state.sub = btn.dataset.sub; renderGrid(); }));
+function renderBest(){
+  const el = byId('bestGrid'); if(!el) return;
+  el.innerHTML = BEST_IDS.map(id => P_BY_ID[id]).filter(Boolean).map(cardHTML).join('');
+}
+function renderGrid(){
+  const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = PRODUCTS.filter(p => {
+    if(state.cat !== 'all' && p.cat !== state.cat) return false;
+    if(tokens.length){ const h = (p.hay || '').toLowerCase(); return tokens.every(t => h.includes(t)); }
+    return true;
+  });
+  byId('grid').innerHTML = list.map(cardHTML).join('');
+  byId('resCount').textContent = list.length;
+  byId('empty').hidden = list.length !== 0;
+  byId('grid').style.display = list.length === 0 ? 'none' : '';
+  const tab = CATS.find(t => t.k === state.cat) || CATS[0];
+  byId('shopDesc').textContent = tab.desc;
+  $$('#chips .chip').forEach(b => { const on = b.dataset.cat === state.cat; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  $$('#gnb .gnb-btn').forEach(b => { if(b.dataset.cat === state.cat) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  const hideBest = state.cat !== 'all' || tokens.length > 0;
+  byId('best').hidden = hideBest;
+}
+function setCategory(cat){ state.cat = cat; renderGrid(); }
+function scrollShop(){
+  const el = byId('shop');
+  if(el && el.scrollIntoView) try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+}
+$$('#chips .chip').forEach(btn => btn.addEventListener('click', () => { setCategory(btn.dataset.cat); closeMega(); }));
 const qInput = byId('q');
 qInput.addEventListener('input', () => { state.q = qInput.value.trim(); byId('qClear').hidden = !state.q; renderGrid(); });
 byId('qClear').addEventListener('click', () => { qInput.value = ''; state.q = ''; byId('qClear').hidden = true; renderGrid(); qInput.focus(); });
-byId('emptyReset').addEventListener('click', () => { qInput.value=''; state.q=''; state.cat='all'; state.sub='all'; byId('qClear').hidden=true; renderGrid(); });
+byId('emptyReset').addEventListener('click', () => { qInput.value = ''; state.q = ''; state.cat = 'all'; byId('qClear').hidden = true; renderGrid(); });
 
-/* ---------- 모달 ---------- */
+/* ---------- 메가메뉴 (마우스 오버 / 모바일 탭) ---------- */
+const mega = byId('mega');
+const gnb = byId('gnb');
+let megaTimer = null;
+function megaItemsOf(cat){
+  return (MEGA[cat] ? MEGA[cat].items : []).map(it => {
+    const p = P_BY_ID[it.pid];
+    return Object.assign({}, it, {p, name: it.name || p.name});
+  }).filter(x => x.p);
+}
+function buildMega(cat){
+  const items = megaItemsOf(cat);
+  if(!items.length) return '';
+  const list = items.map((it, idx) => '<button type="button" class="mega-li' + (idx === 0 ? ' hl' : '') + '" data-pid="' + it.pid + '"><b>' + esc(it.name) + '</b><span>' + esc(it.sub || '') + '</span></button>').join('') +
+    '<button type="button" class="mega-all" data-cat="' + cat + '">' + esc(cat === 'card' ? '명함' : CATS.find(c => c.k === cat).label) + ' 전체 보기 →</button>';
+  if(cat === 'card'){
+    const cards = items.slice(0, 3).map((it, i) => {
+      return '<button type="button" class="mega-card' + (i === 0 ? ' hl' : '') + '" data-pid="' + it.pid + '">' +
+        '<span class="mega-card-img"><img src="' + it.p.img + '" alt="' + esc(it.p.alt) + '" width="1200" height="900"></span>' +
+        '<b>' + esc(it.name) + '</b></button>';
+    }).join('');
+    return '<div class="mega-in"><div class="mega-list">' + list + '</div><div class="mega-cards">' + cards + '</div></div>';
+  }
+  const first = items[0];
+  return '<div class="mega-in simple"><div class="mega-list">' + list + '</div>' +
+    '<div class="mega-prev"><div class="mega-prev-img"><img src="' + first.p.img + '" alt="' + esc(first.p.alt) + '" width="800" height="600"></div>' +
+    '<div class="mega-prev-info"><b>' + esc(first.name) + '</b><p>' + esc(first.sub || '') + '</p></div></div></div>';
+}
+function megaHover(pid){
+  $$('.mega-li', mega).forEach(b => b.classList.toggle('hl', b.dataset.pid === pid));
+  $$('.mega-card', mega).forEach(b => b.classList.toggle('hl', b.dataset.pid === pid));
+  if(state.mega && state.mega !== 'card'){
+    const it = megaItemsOf(state.mega).find(x => x.pid === pid);
+    const prev = mega.querySelector('.mega-prev');
+    if(it && prev){
+      const img = prev.querySelector('img'); img.src = it.p.img; img.alt = it.p.alt;
+      prev.querySelector('b').textContent = it.name;
+      prev.querySelector('p').textContent = it.sub || '';
+    }
+  }
+}
+function openMega(cat){
+  if(!MEGA[cat]){ closeMega(); return; }
+  clearTimeout(megaTimer);
+  if(state.mega === cat) return;
+  state.mega = cat;
+  mega.innerHTML = buildMega(cat);
+  mega.classList.toggle('simple', cat !== 'card');
+  mega.classList.add('open');
+  $$('.gnb-item', gnb).forEach(it => it.classList.toggle('open', it.dataset.cat === cat));
+  $$('.gnb-btn', gnb).forEach(b => b.setAttribute('aria-expanded', b.dataset.cat === cat ? 'true' : 'false'));
+  const first = mega.querySelector('.mega-li'); if(first) megaHover(first.dataset.pid);
+}
+function closeMega(){
+  if(state.mega === null) return;
+  state.mega = null;
+  mega.classList.remove('open'); mega.innerHTML = '';
+  $$('.gnb-item', gnb).forEach(it => it.classList.remove('open'));
+  $$('.gnb-btn', gnb).forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+function closeMegaSoon(){ clearTimeout(megaTimer); megaTimer = setTimeout(closeMega, 160); }
+gnb.addEventListener('mouseenter', () => { clearTimeout(megaTimer); });
+gnb.addEventListener('mouseover', e => {
+  if(!HOVER) return;
+  const btn = e.target.closest('.gnb-btn');
+  if(btn){ clearTimeout(megaTimer); if(btn.dataset.cat === 'all') closeMega(); else openMega(btn.dataset.cat); }
+});
+gnb.addEventListener('mouseleave', () => { if(HOVER) closeMegaSoon(); });
+gnb.addEventListener('mouseover', e => {
+  const it = e.target.closest('.mega-li,.mega-card');
+  if(it && it.dataset.pid) megaHover(it.dataset.pid);
+});
+gnb.addEventListener('click', e => {
+  const btn = e.target.closest('.gnb-btn');
+  if(btn){
+    const cat = btn.dataset.cat;
+    if(HOVER){
+      setCategory(cat); closeMega(); scrollShop();
+    } else if(cat === 'all'){
+      setCategory('all'); closeMega(); scrollShop();
+    } else if(state.mega === cat){
+      closeMega();
+    } else {
+      openMega(cat);
+    }
+    return;
+  }
+  const it = e.target.closest('.mega-li,.mega-card');
+  if(it && it.dataset.pid){ closeMega(); openModal(it.dataset.pid); return; }
+  const all = e.target.closest('.mega-all');
+  if(all){ setCategory(all.dataset.cat); closeMega(); scrollShop(); }
+});
+document.addEventListener('click', e => { if(state.mega && !e.target.closest('#gnb')) closeMega(); });
+
+/* ---------- 모달 (좌: 사진 / 우: 옵션·금액) ---------- */
 let lastFocus = null;
 function openModal(id){
-  const p = PRODUCTS.find(x => x.id === id); if(!p) return;
+  const p = P_BY_ID[id]; if(!p) return;
   state.cur = p; state.sel = defaultSel(p); state.addons = [];
   lastFocus = document.activeElement;
   byId('mImg').src = p.img; byId('mImg').alt = p.alt;
-  byId('mBadge').textContent = p.catLabel;
-  byId('mCat').textContent = p.catLabel + (p.sub ? ' · ' + p.sub : '');
+  byId('mCat').textContent = p.catLabel;
   byId('mName').textContent = p.name;
-  byId('mDesc').textContent = p.desc;
-  byId('mDeal').innerHTML = (p.deals || []).map(d => '<span>' + d + '</span>').join('');
-  byId('mDeal').hidden = !(p.deals && p.deals.length);
-  byId('mSpecs').innerHTML = p.specs.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('');
+  byId('mMediaNote').textContent = p.mediaNote || '';
   byId('mCompare').hidden = !p.bulk;
   renderOpts();
   byId('modal').hidden = false;
@@ -1302,14 +1195,14 @@ function closeModal(){
 function renderOpts(){
   const p = state.cur;
   const box = byId('mOpts');
-  let html = p.options.map(o =>
+  let html = '<div class="opt-cols">' + p.options.map(o =>
     '<div class="opt-g"><span class="opt-l">' + o.label + (o.hint ? '<em>' + o.hint + '</em>' : '') + '</span><div class="opt-c" role="group" aria-label="' + o.label + '">' +
     o.choices.map(c => '<button type="button" class="opt' + (state.sel[o.k] === c.v ? ' on' : '') + '" data-k="' + o.k + '" data-v="' + c.v + '" aria-pressed="' + (state.sel[o.k] === c.v) + '">' + c.label + (c.sub ? '<small>' + c.sub + '</small>' : '') + '</button>').join('') +
     '</div></div>'
-  ).join('');
+  ).join('') + '</div>';
   const ads = p.addons || [];
   if(ads.length){
-    html += '<div class="opt-g"><span class="opt-l">후가공 추가<em>선택 · 여러 개 가능</em></span><div class="opt-c" role="group" aria-label="후가공 추가">' +
+    html += '<div class="opt-g full"><span class="opt-l">후가공 추가<em>선택 · 여러 개 가능</em></span><div class="opt-c" role="group" aria-label="후가공 추가">' +
       ads.map(a => '<button type="button" class="opt addon' + (state.addons.includes(a.id) ? ' on' : '') + '" data-addon="' + a.id + '" aria-pressed="' + state.addons.includes(a.id) + '"><span class="ap">' + a.label + ' ' + addonPriceStr(a) + '</span></button>').join('') +
       '</div><p class="addon-note">' + (p.addonNote || '※ 박·형압·송진엠보는 수량 및 작업 변수에 따라 금액이 달라질 수 있습니다.') + '</p></div>';
   }
@@ -1362,7 +1255,7 @@ byId('mAdd').addEventListener('click', addCurrentToCart);
 
 function cartItems(){
   return state.cart.map(i => {
-    const p = PRODUCTS.find(x => x.id === i.pid);
+    const p = P_BY_ID[i.pid];
     if(!p) return null;
     return {i, p, ev: evalItem(p, i.sel, i.addons || [])};
   }).filter(Boolean);
@@ -1373,11 +1266,11 @@ function renderCart(){
   byId('dCount').textContent = items.length;
   const body = byId('dBody');
   if(items.length === 0){
-    body.innerHTML = '<div class="d-empty"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.4l2.1 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg></div><b>장바구니가 비어 있어요</b>마음에 드는 인쇄물을 담아 보세요.<br><button type="button" id="dBrowse">상품 보러가기</button></div>';
+    body.innerHTML = '<div class="d-empty"><div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.4l2.1 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg></div><b>장바구니가 비어 있어요</b>마음에 드는 인쇄물을 담아 보세요.<br><button type="button" id="dBrowse">상품 보러가기</button></div>';
     byId('dCheckout').disabled = true;
     byId('dTotal').textContent = '—';
     byId('dTotalNote').textContent = '맞춤 견적 품목은 상담 후 금액을 안내해 드립니다.';
-    const b = byId('dBrowse'); if(b) b.addEventListener('click', () => { closeDrawer(); document.getElementById('shop').scrollIntoView({behavior:'smooth'}); });
+    const b = byId('dBrowse'); if(b) b.addEventListener('click', () => { closeDrawer(); byId('shop').scrollIntoView({behavior:'smooth'}); });
     return;
   }
   byId('dCheckout').disabled = false;
@@ -1393,14 +1286,11 @@ function renderCart(){
   const total = known.reduce((s, x) => s + x.ev.amount, 0);
   const approxAny = known.some(x => x.ev.approx);
   byId('dTotal').textContent = won(total) + (approxAny ? '~' : '');
-  if(items.length === 0) byId('dTotalNote').textContent = '';
-  else {
-    const notes = [];
-    if(approxAny) notes.push('‘~’ 금액은 수량·작업 변수에 따라 달라질 수 있습니다.');
-    if(askCnt > 0) notes.push('맞춤 견적 품목 ' + askCnt + '건은 상담 후 금액을 안내해 드립니다.');
-    if(!notes.length) notes.push('확인된 단가 기준 합계입니다.');
-    byId('dTotalNote').textContent = notes.join(' ');
-  }
+  const notes = [];
+  if(approxAny) notes.push('‘~’ 금액은 수량·작업 변수에 따라 달라질 수 있습니다.');
+  if(askCnt > 0) notes.push('맞춤 견적 품목 ' + askCnt + '건은 상담 후 금액을 안내해 드립니다.');
+  if(!notes.length) notes.push('확인된 단가 기준 합계입니다.');
+  byId('dTotalNote').textContent = notes.join(' ');
 }
 function openDrawer(){ byId('drawer').hidden = false; document.body.classList.add('no-scroll','drawer-open'); byId('dClose').focus(); }
 function closeDrawer(){ byId('drawer').hidden = true; document.body.classList.remove('drawer-open'); if(byId('modal').hidden) document.body.classList.remove('no-scroll'); }
@@ -1434,7 +1324,6 @@ function orderText(items){
   return lines.join('\n');
 }
 function copyText(text){
-  const done = ok => { /* noop */ };
   if(navigator.clipboard && navigator.clipboard.writeText){
     return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
   }
@@ -1448,7 +1337,7 @@ function fallbackCopy(text){
     const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
   }catch(e){ return false; }
 }
-function sendOrder(items, msgEl, viaButton){
+function sendOrder(items, msgEl){
   const text = orderText(items);
   copyText(text).then(ok => {
     const msg = ok ? '주문 내역을 복사했어요! 열리는 카톡 채팅창에 붙여넣기(Ctrl+V)만 해 주세요.'
@@ -1463,7 +1352,7 @@ byId('dCheckout').addEventListener('click', () => {
   byId('dMsg').textContent = ''; sendOrder(items, byId('dMsg'));
 });
 byId('dCopy').addEventListener('click', () => {
-  const items = cartItems(); if(items.length === 0){ return; }
+  const items = cartItems(); if(items.length === 0) return;
   copyText(orderText(items)).then(ok => { byId('dMsg').textContent = ok ? '주문 내역을 클립보드에 복사했어요.' : '복사에 실패했어요. 화면의 내역을 직접 선택해 복사해 주세요.'; });
 });
 byId('mKakao').addEventListener('click', () => {
@@ -1659,7 +1548,7 @@ function drawProof(){
     ctx.strokeRect(tx, ty, tw, th); ctx.restore();
   }
   if(cssW >= 190){
-    ctx.font = '700 11px Pretendard, "Noto Sans KR", sans-serif';
+    ctx.font = '700 11px Pretendard, sans-serif';
     ctx.textBaseline = 'middle';
     const tag = (text, x, y, bg, align) => {
       const w = ctx.measureText(text).width + 10;
@@ -1809,7 +1698,7 @@ window.addEventListener('drop', e => { if(!byId('proofModal').hidden) e.preventD
 window.addEventListener('resize', () => { if(!byId('proofModal').hidden && proof.src) drawProof(); });
 byId('mProofBtn').addEventListener('click', () => openProof(state.cur));
 byId('proofHero').addEventListener('click', () => openProof(null));
-byId('proofShop').addEventListener('click', () => openProof(null));
+byId('proofUtil').addEventListener('click', () => openProof(null));
 byId('dProof').addEventListener('click', () => openProof(null));
 
 /* ---------- 공통: 닫기·키보드·토스트 ---------- */
@@ -1819,6 +1708,10 @@ document.addEventListener('keydown', e => {
     else if(!byId('nyNoticeModal').hidden) closeNyModal();
     else if(!byId('drawer').hidden) closeDrawer();
     else if(!byId('modal').hidden) closeModal();
+    else if(state.mega) closeMega();
+  }
+  if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('pcard')){
+    e.preventDefault(); openModal(e.target.dataset.id);
   }
 });
 $$('[data-close]').forEach(el => el.addEventListener('click', () => { el.dataset.close === 'modal' ? closeModal() : closeDrawer(); }));
@@ -1827,10 +1720,10 @@ function toast(msg){
   const t = byId('toast'); t.textContent = msg; t.classList.add('on');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2600);
 }
-/* 카드 클릭 */
-$$('#grid .card').forEach(card => {
-  card.addEventListener('click', () => openModal(card.dataset.id));
-  card.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openModal(card.dataset.id); } });
+/* 카드 클릭 (베스트·카테고리 그리드 공통) */
+document.addEventListener('click', e => {
+  const card = e.target.closest('.pcard');
+  if(card) openModal(card.dataset.id);
 });
 
 /* 신정 휴무 안내 배너 → 안내문 모달 */
@@ -1855,7 +1748,8 @@ byId('nyModalClose').addEventListener('click', closeNyModal);
 byId('nyModalBack').addEventListener('click', closeNyModal);
 
 /* init */
-loadCart(); renderCart(); renderGrid();
+loadCart(); renderCart(); renderBest(); renderGrid();
+
 </script>
 
 <!-- NAVER Analytics -->
