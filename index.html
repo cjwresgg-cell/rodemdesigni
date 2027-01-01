@@ -749,6 +749,19 @@ body::selection{background:#01567722}
 .ed-ticker span{white-space:nowrap}
 .ed-ticker span + span::before{content:"·";color:var(--copper);margin-right:10px}
 
+/* ============ 무료 가이드 스트립 (/guide/) ============ */
+.ed-guide{display:block;background:var(--paper);border-bottom:1px solid var(--line);transition:background .25s}
+.ed-guide-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;padding:19px 0}
+.ed-guide-tag{font-family:"Noto Serif CJK KR",Georgia,serif;font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--teal);border:1px solid var(--teal);border-radius:3px;padding:6px 9px 5px;line-height:1;white-space:nowrap}
+.ed-guide-txt{min-width:0}
+.ed-guide-txt b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.025em;color:var(--ink);line-height:1.45;transition:color .2s}
+.ed-guide-txt small{display:block;font-size:12px;color:var(--stone);letter-spacing:.01em;margin-top:2px;line-height:1.5}
+.ed-guide-go{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--teal);white-space:nowrap;letter-spacing:-.01em}
+.ed-guide-go i{font-style:normal;display:inline-block;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.ed-guide:hover{background:var(--paper2)}
+.ed-guide:hover .ed-guide-txt b{color:var(--teal)}
+.ed-guide:hover .ed-guide-go i{transform:translateX(4px)}
+
 /* ============ section scaffolding ============ */
 .ed-sec{padding:92px 0;position:relative}
 .ed-sec.alt{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -1296,6 +1309,11 @@ body::selection{background:#01567722}
   .ed-hero-meta dd{font-size:12px}
   .ed-ticker-in{gap:4px 14px;font-size:11.5px;padding:11px 0}
   .ed-ticker span + span::before{margin-right:6px}
+  .ed-guide-in{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding:15px 0}
+  .ed-guide-tag{grid-column:1/-1;justify-self:start;font-size:10px;padding:5px 8px 4px}
+  .ed-guide-txt b{font-size:14px}
+  .ed-guide-txt small{font-size:11.5px}
+  .ed-guide-go{font-size:12px;gap:5px}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
   .bcard{min-height:170px}
   .b1{grid-column:span 2;grid-row:auto;min-height:420px}
@@ -1428,6 +1446,17 @@ body::selection{background:#01567722}
     </div>
   </div>
 </section>
+
+<!-- ===== 무료 가이드 (전자책 · /guide/) ===== -->
+<a class="ed-guide" id="freeGuide" href="/guide/" aria-label="무료 가이드 — 명함·전단지·현수막, 실패 없이 주문하는 법 (24쪽 PDF) 보기">
+  <div class="ed-wrap">
+    <div class="ed-guide-in">
+      <span class="ed-guide-tag">FREE GUIDE</span>
+      <span class="ed-guide-txt"><b>무료 가이드 · 명함·전단지·현수막, 실패 없이 주문하는 법 (24쪽 PDF)</b><small>인쇄·디자인 25년 대표가 주문 전에 확인할 것만 모은 무료 전자책</small></span>
+      <span class="ed-guide-go">무료로 보기 <i aria-hidden="true">→</i></span>
+    </div>
+  </div>
+</a>
 
 <!-- ===== 01 BENTO ===== -->
 <section class="ed-sec" id="work" aria-labelledby="workTitle">
